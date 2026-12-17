@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101611">
+  <link rel="icon" href="data:,">
+  <title>Last Light — A survival game foundation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Last Light game">
+    <canvas id="game" width="480" height="270" aria-label="Top-down pixel art game scene"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="topbar" id="topbar" hidden>
+      <button class="icon-button" id="pause-button" aria-label="Pause game">Ⅱ</button>
+      <div class="location"><span class="live-dot"></span><span>CEDAR COUNTY</span><i>—</i><b>OUTSKIRTS</b></div>
+      <div class="day-tag">DAY <b>01</b></div>
+    </header>
+
+    <section class="screen menu-screen" id="main-menu">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span></span><span></span><span></span><span></span></div>
+        <div class="eyebrow">A WORLD AFTER THE FALL</div>
+        <h1>LAST<span>LIGHT</span></h1>
+        <p class="brand-subtitle">THE QUIET BEFORE</p>
+      </div>
+      <div class="menu-card">
+        <div class="card-kicker"><span>01</span> &nbsp;YOUR STORY BEGINS</div>
+        <button class="menu-button primary" id="new-game"><span>New Game</span><b>→</b></button>
+        <button class="menu-button" id="continue-game"><span>Continue</span><b>↗</b></button>
+        <button class="menu-button" id="settings-button"><span>Settings</span><b>＋</b></button>
+        <button class="menu-button quit-button" id="quit-button"><span>Quit</span><b>×</b></button>
+        <div class="menu-footer"><span>BUILD 0.1.0</span><span>NO ONE LEFT BEHIND</span></div>
+      </div>
+      <div class="menu-caption"><span class="caption-line"></span><span>THE END OF THE WORLD IS ONLY THE BEGINNING.</span></div>
+    </section>
+
+    <section class="screen selection-screen" id="character-select" hidden>
+      <button class="back-button" id="back-to-menu"><span>←</span> BACK</button>
+      <div class="selection-heading"><div class="eyebrow">CHOOSE YOUR SURVIVOR</div><h2>ONE LAST <em>CHANCE.</em></h2><p>Two lives. Same odds. Your story starts here.</p></div>
+      <div class="character-grid">
+        <button class="character-card selected" data-character="male" aria-pressed="true">
+          <span class="character-number">01 / SURVIVOR</span><span class="portrait male-portrait"><span class="portrait-glow"></span><canvas width="64" height="88"></canvas></span>
+          <span class="character-info"><b>Male Survivor</b><i>STEADY · RESOURCEFUL</i></span><span class="card-check">✓</span>
+        </button>
+        <button class="character-card" data-character="female" aria-pressed="false">
+          <span class="character-number">02 / SURVIVOR</span><span class="portrait female-portrait"><span class="portrait-glow"></span><canvas width="64" height="88"></canvas></span>
+          <span class="character-info"><b>Female Survivor</b><i>STEADY · RESOURCEFUL</i></span><span class="card-check">✓</span>
+        </button>
+      </div>
+      <div class="selection-bottom"><span>IDENTICAL ABILITIES &amp; ATTRIBUTES</span><button id="start-survival" class="start-button">START SURVIVING <b>→</b></button></div>
+    </section>
+
+    <section class="screen settings-screen" id="settings-panel" hidden>
+      <div class="settings-card"><button class="back-button" id="close-settings"><span>←</span> BACK</button><div class="eyebrow">MAKE YOURSELF AT HOME</div><h2>SETTINGS</h2>
+        <div class="setting-row"><div><b>Environmental audio</b><span>Wind &amp; distant ambience · no music</span></div><button class="toggle on" id="audio-toggle" aria-pressed="true"><i></i><span>ON</span></button></div>
+        <div class="setting-row"><div><b>Touch controls</b><span>On-screen movement pad</span></div><button class="toggle on" id="touch-toggle" aria-pressed="true"><i></i><span>ON</span></button></div>
+        <p class="settings-note">Use WASD or arrow keys to move. On mobile, use the directional pad.</p>
+      </div>
+    </section>
+
+    <section class="screen pause-screen" id="pause-panel" hidden><div class="pause-card"><div class="eyebrow">TAKE A BREATH</div><h2>PAUSED</h2><button class="menu-button primary" id="resume-game"><span>Resume</span><b>→</b></button><button class="menu-button" id="return-menu"><span>Main Menu</span><b>↗</b></button></div></section>
+
+    <div class="touch-controls" id="touch-controls" hidden aria-label="Touch movement controls">
+      <button class="dpad up" data-dir="up" aria-label="Move up">▲</button><button class="dpad left" data-dir="left" aria-label="Move left">◀</button><button class="dpad center" aria-label="Movement controls">✣</button><button class="dpad right" data-dir="right" aria-label="Move right">▶</button><button class="dpad down" data-dir="down" aria-label="Move down">▼</button>
+    </div>
+    <div class="game-hint" id="game-hint" hidden><span>WASD</span> MOVE <i>·</i> <span>Ⅱ</span> PAUSE</div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="corner-label">CEDAR COUNTY <span>·</span> 1997</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
