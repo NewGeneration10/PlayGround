@@ -151,12 +151,12 @@
       rect(x-6,y+2+stride*dir,5,7,'#302f2a');rect(x+1,y+2-stride*dir,5,7,'#302f2a');
       rect(x-5,y-2+stride*dir,4,7,pants);rect(x+1,y-2-stride*dir,4,7,pants);
       rect(x-7,y-14+bob,14,16,jacket);rect(x-5,y-12+bob,10,3,jacketLight);rect(x-1,y-10+bob,2,10,'#c2a876');
-      rect(x+(dir===-1?-9:6),y-11+bob,3,8,jacket);
+      rect(x+(dir===-1?6:-9),y-11+bob,3,8,jacket);
       rect(x-3,y-17+bob,6,4,skin);
       rect(x-6,y-25+bob,12,10,skin);rect(x-7,y-26+bob,14,5,hairShade);
       rect(x+(dir===-1?-7:-1),y-22+bob,8,3,hair);
       if(player.character==='female'){rect(x+(dir===-1?-7:4),y-22+bob,3,9,hair);}
-      rect(x+(dir===-1?fx-6:fx+9),y-19+bob,2,2,'#292a24');
+      rect(x+(dir===-1?-7:5),y-19+bob,2,2,'#292a24');
       rect(x+(dir===-1?-8:6),y-17+bob,3,1,'#9b674d');
     }else{
       // Front view remains the familiar base pose.
