@@ -18,6 +18,11 @@
       <div class="topbar-actions">
         <button class="icon-button" id="pause-button" aria-label="Pause game">Ⅱ</button>
         <button class="icon-button inventory-button" id="inventory-button" aria-label="Open inventory"><span aria-hidden="true">▤</span><b>PACK</b></button>
+        <div class="health-status" role="status" aria-live="polite" aria-label="Health: 100 out of 100">
+          <span class="health-label">HP</span>
+          <div class="health-bar" aria-hidden="true"><span id="health-fill"></span></div>
+          <b id="health-value">100</b>
+        </div>
       </div>
       <div class="location"><span class="live-dot"></span><span>CEDAR COUNTY</span><i>—</i><b>OUTSKIRTS</b></div>
       <div class="day-tag">DAY <b>01</b></div>
@@ -82,6 +87,6 @@
     <div class="toast" id="toast" aria-live="polite"></div>
     <div class="corner-label">CEDAR COUNTY <span>·</span> 1997</div>
   </main>
-  <script src="game.js?v=soft-shadows-1"></script>
+  <script src="game.js?v=hp-bar-1"></script>
 </body>
 </html>

@@ -20,6 +20,15 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .primary{background:linear-gradient(90deg,rgba(205,211,143,.2),rgba(71,88,52,.12));border-color:rgba(211,223,145,.38)}
 .start-button{box-shadow:0 10px 28px rgba(177,190,116,.18),inset 0 0 0 1px rgba(241,242,207,.12)}
 .topbar{background:linear-gradient(180deg,rgba(11,18,13,.82),rgba(11,18,13,.12));box-shadow:0 4px 12px rgba(7,12,9,.14)}
+.health-status{height:42px;min-width:150px;padding:0 9px;display:flex;align-items:center;gap:7px;background:rgba(13,21,16,.82);border:1px solid rgba(220,225,190,.24);box-shadow:0 3px 8px rgba(5,11,7,.22)}
+.health-label{font:600 10px Oswald,sans-serif;letter-spacing:.12em;color:#f2b0a0}
+.health-bar{width:88px;height:8px;padding:1px;background:#0a100c;border:1px solid rgba(232,224,192,.18);box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+.health-bar span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#9c4d43,#df8063);box-shadow:0 0 6px rgba(220,128,96,.28);transition:width .25s ease,background .25s ease}
+.health-status>b{min-width:24px;font:500 11px DM Mono,monospace;text-align:right;color:#f7efd9}
+.health-status.low .health-bar span{background:linear-gradient(90deg,#b42e32,#ef6957);box-shadow:0 0 8px rgba(239,105,87,.5)}
+.health-status.low .health-label{color:#ff9a86}
+@media(max-width:700px){.health-status{height:38px;min-width:108px;padding:0 7px}.health-bar{width:54px}.health-status>b{font-size:10px}.health-label{font-size:9px}}
+@media(max-width:420px){.health-status{min-width:96px}.health-bar{width:42px}.health-status>span.health-label{display:none}}
 .icon-button,.dpad{box-shadow:0 3px 8px rgba(5,11,7,.22),inset 0 1px 0 rgba(224,230,191,.12)}
 .dpad:active{background:#31432f;color:#dce6a2;box-shadow:0 2px 5px rgba(5,11,7,.28),inset 0 0 12px rgba(194,211,133,.12)}
 .inventory-screen,.pause-screen,.settings-screen,.selection-screen{background:linear-gradient(135deg,rgba(7,13,9,.42),rgba(19,31,23,.58))}

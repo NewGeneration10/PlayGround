@@ -10,7 +10,7 @@
   let sprintDirection = null;
   const directionForKey = {arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};
   const doubleTapWindow = 450;
-  const player = { x: 1030, y: 680, speed: 94, facing: 'down', moving: false, walk: 0, character: 'male' };
+  const player = { x: 1030, y: 680, speed: 94, facing: 'down', moving: false, walk: 0, character: 'male', health: 100, maxHealth: 100 };
   const camera = { x: 0, y: 0 };
   let viewW = 480, viewH = 270, scale = 1, started = false, paused = false, selected = 'male', touchEnabled = true, audioEnabled = true;
   let toastTimer = 0, audioCtx = null, windGain = null;
@@ -48,12 +48,21 @@
   function showScreen(id){ screens.forEach(s=>$(s).hidden=s!==id); }
   function notify(text){const t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100);}
   function setGameUI(on){$('topbar').hidden=!on;$('game-hint').hidden=!on;$('touch-controls').hidden=!(on&&touchEnabled);}
-  function saveJourney(){try{localStorage.setItem('lastlight-save',JSON.stringify({x:player.x,y:player.y,character:player.character}));}catch(e){}}
-  function beginGame(){started=true;paused=false;player.x=1030;player.y=680;player.walk=0;camera.x=player.x-viewW/2;camera.y=player.y-viewH/2;showScreen(null);setGameUI(true);saveJourney();}
+  function updateHealth(){
+    const health=Math.max(0,Math.min(player.maxHealth,player.health));
+    const percent=player.maxHealth>0?(health/player.maxHealth)*100:0;
+    $('health-fill').style.width=`${percent}%`;
+    $('health-value').textContent=Math.ceil(health);
+    const status=document.querySelector('.health-status');
+    status.setAttribute('aria-label',`Health: ${Math.ceil(health)} out of ${player.maxHealth}`);
+    status.classList.toggle('low',percent<=30);
+  }
+  function saveJourney(){try{localStorage.setItem('lastlight-save',JSON.stringify({x:player.x,y:player.y,character:player.character,health:player.health,maxHealth:player.maxHealth}));}catch(e){}}
+  function beginGame(){started=true;paused=false;player.x=1030;player.y=680;player.health=player.maxHealth;player.walk=0;camera.x=player.x-viewW/2;camera.y=player.y-viewH/2;showScreen(null);setGameUI(true);updateHealth();saveJourney();}
   $('new-game').onclick=()=>showScreen('character-select');
   $('continue-game').onclick=()=>{
     if(started){paused=false;showScreen(null);setGameUI(true);return;}
-    try{const save=JSON.parse(localStorage.getItem('lastlight-save')||'null');if(save&&Number.isFinite(save.x)&&Number.isFinite(save.y)){player.x=save.x;player.y=save.y;player.character=save.character==='female'?'female':'male';selected=player.character;started=true;paused=false;camera.x=player.x-viewW/2;camera.y=player.y-viewH/2;showScreen(null);setGameUI(true);startWind();return;}}catch(e){}
+    try{const save=JSON.parse(localStorage.getItem('lastlight-save')||'null');if(save&&Number.isFinite(save.x)&&Number.isFinite(save.y)){player.x=save.x;player.y=save.y;player.character=save.character==='female'?'female':'male';player.maxHealth=Number.isFinite(save.maxHealth)?Math.max(1,save.maxHealth):100;player.health=Number.isFinite(save.health)?Math.max(0,Math.min(player.maxHealth,save.health)):player.maxHealth;selected=player.character;started=true;paused=false;camera.x=player.x-viewW/2;camera.y=player.y-viewH/2;showScreen(null);setGameUI(true);updateHealth();startWind();return;}}catch(e){}
     notify('NO SAVED JOURNEY YET');
   };
   $('settings-button').onclick=()=>showScreen('settings-panel');
