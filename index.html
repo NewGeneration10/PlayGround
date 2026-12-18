@@ -15,7 +15,10 @@
     <div class="vignette" aria-hidden="true"></div>
 
     <header class="topbar" id="topbar" hidden>
-      <button class="icon-button" id="pause-button" aria-label="Pause game">Ⅱ</button>
+      <div class="topbar-actions">
+        <button class="icon-button" id="pause-button" aria-label="Pause game">Ⅱ</button>
+        <button class="icon-button inventory-button" id="inventory-button" aria-label="Open inventory"><span aria-hidden="true">▤</span><b>PACK</b></button>
+      </div>
       <div class="location"><span class="live-dot"></span><span>CEDAR COUNTY</span><i>—</i><b>OUTSKIRTS</b></div>
       <div class="day-tag">DAY <b>01</b></div>
     </header>
@@ -63,6 +66,14 @@
     </section>
 
     <section class="screen pause-screen" id="pause-panel" hidden><div class="pause-card"><div class="eyebrow">TAKE A BREATH</div><h2>PAUSED</h2><button class="menu-button primary" id="resume-game"><span>Resume</span><b>→</b></button><button class="menu-button" id="return-menu"><span>Main Menu</span><b>↗</b></button></div></section>
+    <section class="screen inventory-screen" id="inventory-panel" hidden aria-labelledby="inventory-title">
+      <div class="inventory-card">
+        <button class="back-button" id="close-inventory"><span>×</span> CLOSE</button>
+        <div class="eyebrow">YOUR SUPPLIES</div>
+        <h2 id="inventory-title">INVENTORY</h2>
+        <div class="inventory-empty"><span aria-hidden="true">▤</span><b>Your pack is empty</b><p>Items you find will be stored here.</p></div>
+      </div>
+    </section>
 
     <div class="touch-controls" id="touch-controls" hidden aria-label="Touch movement controls">
       <button class="dpad up" data-dir="up" aria-label="Move up">▲</button><button class="dpad left" data-dir="left" aria-label="Move left">◀</button><button class="dpad center" aria-label="Movement controls">✣</button><button class="dpad right" data-dir="right" aria-label="Move right">▶</button><button class="dpad down" data-dir="down" aria-label="Move down">▼</button>
@@ -71,6 +82,6 @@
     <div class="toast" id="toast" aria-live="polite"></div>
     <div class="corner-label">CEDAR COUNTY <span>·</span> 1997</div>
   </main>
-  <script src="game.js?v=double-tap-sprint-1"></script>
+  <script src="game.js?v=inventory-larger-buttons-1"></script>
 </body>
 </html>

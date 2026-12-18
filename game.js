@@ -4,7 +4,7 @@
   const ctx = canvas.getContext('2d', { alpha: false });
   ctx.imageSmoothingEnabled = false;
   const $ = (id) => document.getElementById(id);
-  const screens = ['main-menu', 'character-select', 'settings-panel', 'pause-panel'];
+  const screens = ['main-menu', 'character-select', 'settings-panel', 'pause-panel', 'inventory-panel'];
   const keys = new Set(), heldTouch = new Set();
   const lastDirectionTap = Object.create(null);
   let sprintDirection = null;
@@ -60,6 +60,8 @@
   $('back-to-menu').onclick=()=>showScreen('main-menu'); $('close-settings').onclick=()=>showScreen('main-menu');
   $('start-survival').onclick=()=>{player.character=selected;beginGame();startWind();};
   $('pause-button').onclick=()=>togglePause(); $('resume-game').onclick=()=>togglePause(false);
+  $('inventory-button').onclick=()=>{if(!started||paused)return;paused=true;showScreen('inventory-panel');setGameUI(false);};
+  $('close-inventory').onclick=()=>{if(!started)return;paused=false;showScreen(null);setGameUI(true);};
   $('return-menu').onclick=()=>{started=false;paused=false;setGameUI(false);showScreen('main-menu');};
   $('quit-button').onclick=()=>{try{window.close();}catch(e){}notify('YOU CAN CLOSE THIS TAB TO LEAVE');};
   document.querySelectorAll('.character-card').forEach(card=>card.addEventListener('click',()=>{selected=card.dataset.character;document.querySelectorAll('.character-card').forEach(c=>{const on=c.dataset.character===selected;c.classList.toggle('selected',on);c.setAttribute('aria-pressed',String(on));});}));
