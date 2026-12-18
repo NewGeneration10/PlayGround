@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = __dirname;
+const root = path.resolve(process.env.STATIC_DIR || __dirname);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
   let pathname;
@@ -16,5 +16,5 @@ const server = http.createServer((req, res) => {
     res.end(data);
   });
 });
-const port = Number(process.env.PORT || 3002);
+const port = Number(process.env.PORT || 3000);
 server.listen(port, '0.0.0.0', () => console.log(`TurboTrek ready at http://localhost:${port}`));

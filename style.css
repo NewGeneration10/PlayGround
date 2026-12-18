@@ -3,3 +3,4 @@
 .paint-swatch{width:30px;height:30px;border:2px solid rgba(255,255,255,.45);padding:0;min-width:30px}.paint-swatch:hover{outline:2px solid var(--green);outline-offset:2px}.track-choice{cursor:pointer}
 .ability-btn{height:35px;align-self:flex-end;margin-left:auto;margin-right:auto;padding:0 9px;border:1px solid rgba(196,237,85,.6);background:rgba(20,43,38,.9);color:var(--green);font:6px var(--mono);touch-action:none}.ability-btn:disabled{opacity:.45}.drive-controls{margin-left:0}
 @media(max-width:620px){.ability-btn{height:31px;font-size:5px;padding:0 5px}.drive-controls{margin-left:auto}}
+@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr)}.hero-copy,.hero-art{min-width:0;width:100%}.hero-actions{flex-wrap:wrap}}
