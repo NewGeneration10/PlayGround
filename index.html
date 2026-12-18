@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111914">
+  <meta name="description" content="A cozy little pixel-art survival demo. Pick your survivor and explore.">
+  <title>AFTERLIGHT — The Quiet Before</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231c2921'/%3E%3Cpath d='M50 13 68 37 88 44 73 63 70 84 50 75 30 84 27 63 12 44 32 37Z' fill='%23dfae62'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game" id="game">
+    <canvas class="world" id="world" aria-label="A playable top-down pixel-art survival game"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#game" aria-label="Afterlight home"><span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>AFTERLIGHT<span class="brand-dot">.</span><small>FIELD NOTES&nbsp; NO. 01</small></span></a>
+      <div class="chapter"><span class="live-dot"></span> THE QUIET BEFORE</div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle sound" title="Toggle sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
+    </header>
+    <section class="intro" aria-label="Game introduction"><p class="eyebrow"><span></span> A SMALL SURVIVAL STORY <span></span></p><h1>The world went quiet.<br><span>You kept walking.</span></h1><p class="lede">One survivor. One sleepy clearing. Take a little walk.</p></section>
+    <section class="status" aria-label="Game status"><div class="status-location"><span class="location-icon">✳</span><span><strong>THE OVERGROWN CLEARING</strong><small>GREENHOLLOW · DAY 01</small></span></div><div class="status-divider"></div><div class="status-condition"><span class="weather-icon">☀</span><span><strong>72°</strong><small>FAIR SKIES</small></span></div><div class="status-divider"></div><div class="status-time"><span class="sun-icon">◷</span><span><strong id="clock">08:42 AM</strong><small>A GOOD DAY TO BEGIN</small></span></div></section>
+    <section class="character-panel" id="characterPanel" aria-label="Choose your character"><p class="eyebrow panel-eyebrow">FIRST, THE IMPORTANT QUESTION</p><h2>Who are you, out here?</h2><p class="panel-copy">Pick who feels like you. The rest is just walking.</p><div class="character-choices" role="group" aria-label="Choose your character"><button class="character-card selected" data-character="female" aria-pressed="true"><span class="portrait female-portrait" aria-hidden="true"><span class="portrait-art"></span><span class="portrait-sparkle">✳</span></span><span class="character-info"><span class="character-name">MAYA</span><span class="character-detail">The quietly stubborn one</span><span class="character-tag"><span></span> YOUR SURVIVOR</span></span><span class="checkmark" aria-hidden="true">✓</span></button><button class="character-card" data-character="male" aria-pressed="false"><span class="portrait male-portrait" aria-hidden="true"><span class="portrait-art"></span><span class="portrait-sparkle">✳</span></span><span class="character-info"><span class="character-name">ELI</span><span class="character-detail">The one who keeps going</span><span class="character-tag"><span></span> PICK YOUR PERSON</span></span><span class="checkmark" aria-hidden="true">✓</span></button></div><button class="begin-button" id="beginButton"><span class="begin-label">LET'S GET OUT THERE</span><span class="begin-arrow">→</span></button><p class="privacy-note"><span>✳</span> No rush. The morning is all yours.</p></section>
+    <section class="walk-panel" id="walkPanel" aria-label="Movement instructions" hidden><p class="walk-kicker"><span class="live-dot"></span> YOU'RE OUT THERE NOW</p><h2>Find your footing.</h2><p class="walk-instructions">Take a wander. The clearing is yours.</p><div class="walk-controls"><span class="mini-dpad" aria-hidden="true">↑<br>← ↓ →</span><span>MOVE WITH <strong>W A S D</strong> OR <strong>↑ ↓ ← →</strong><br><span class="mobile-hint">DRAG THE JOYSTICK TO WANDER</span></span></div><button class="change-button" id="changeButton">←&nbsp; CHANGE YOUR SURVIVOR</button></section>
+    <div class="onboarding-label"><span class="label-line"></span><span>YOUR STORY STARTS HERE</span><span class="label-star">✳</span><span class="label-line"></span></div>
+    <footer class="footer"><span>MADE FOR THE LONG WAY HOME <span class="footer-heart">♥</span></span><span class="footer-version">A POCKET-SIZED APOCALYPSE &nbsp;·&nbsp; 00.01</span></footer>
+    <div class="joystick" id="joystick" aria-label="Movement joystick" role="application"><div class="joystick-ring"><span class="joy-arrow joy-up">·</span><span class="joy-arrow joy-right">·</span><span class="joy-arrow joy-down">·</span><span class="joy-arrow joy-left">·</span><div class="joystick-knob" id="joystickKnob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></div></div><span class="joystick-caption">HOLD &amp; WANDER</span></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
