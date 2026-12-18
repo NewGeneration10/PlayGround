@@ -145,19 +145,24 @@
       rect(x-5,y-22+bob,10,3,hair);
       if(player.character==='female'){rect(x-7,y-22+bob,3,9,hair);rect(x+4,y-22+bob,3,9,hair);}
     }else if(player.facing==='left'||player.facing==='right'){
-      const dir=player.facing==='left'?-1:1;
-      const fx=dir===-1?-1:0;
-      // Side profile: one narrow torso and head with mirrored face and limbs.
-      rect(x-6,y+2+stride*dir,5,7,'#302f2a');rect(x+1,y+2-stride*dir,5,7,'#302f2a');
-      rect(x-5,y-2+stride*dir,4,7,pants);rect(x+1,y-2-stride*dir,4,7,pants);
+      const west=player.facing==='left';
+      const legFar=west?stride:-stride;
+      const legNear=west?-stride:stride;
+      // Side profile: mirrored torso and narrow profile in exactly the facing direction.
+      rect(x-6,y+2+legFar,5,7,'#302f2a');rect(x+1,y+2+legNear,5,7,'#302f2a');
+      rect(x-5,y-2+legFar,4,7,pants);rect(x+1,y-2+legNear,4,7,pants);
       rect(x-7,y-14+bob,14,16,jacket);rect(x-5,y-12+bob,10,3,jacketLight);rect(x-1,y-10+bob,2,10,'#c2a876');
-      rect(x+(dir===-1?6:-9),y-11+bob,3,8,jacket);
+      rect(west?x+6:x-9,y-11+bob,3,8,jacket);
       rect(x-3,y-17+bob,6,4,skin);
-      rect(x-6,y-25+bob,12,10,skin);rect(x-7,y-26+bob,14,5,hairShade);
-      rect(x+(dir===-1?-7:-1),y-22+bob,8,3,hair);
-      if(player.character==='female'){rect(x+(dir===-1?-7:4),y-22+bob,3,9,hair);}
-      rect(x+(dir===-1?-7:5),y-19+bob,2,2,'#292a24');
-      rect(x+(dir===-1?-8:6),y-17+bob,3,1,'#9b674d');
+      if(west){
+        rect(x-8,y-25+bob,10,10,skin);rect(x-9,y-26+bob,12,5,hairShade);rect(x-8,y-23+bob,3,8,hair);rect(x-6,y-21+bob,8,2,skin);
+        rect(x-7,y-19+bob,2,1,'#292a24');rect(x-10,y-17+bob,3,1,'#9b674d');
+        if(player.character==='female')rect(x-9,y-22+bob,3,10,hair);
+      }else{
+        rect(x-2,y-25+bob,10,10,skin);rect(x-3,y-26+bob,12,5,hairShade);rect(x+5,y-23+bob,3,8,hair);rect(x-2,y-21+bob,8,2,skin);
+        rect(x+5,y-19+bob,2,1,'#292a24');rect(x+7,y-17+bob,3,1,'#9b674d');
+        if(player.character==='female')rect(x+6,y-22+bob,3,10,hair);
+      }
     }else{
       // Front view remains the familiar base pose.
       rect(x-7,y+2+stride,5,7,'#302f2a');rect(x+2,y+2-stride,5,7,'#302f2a');
