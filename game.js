@@ -110,8 +110,8 @@
     // boarded/broken section
     rect(x+15,y+71,22,3,'#976e48');rect(x+17,y+75,18,3,'#a7804d');rect(x+w-27,y+62,6,3,'#c3b28a');
   }
-  function drawCar(car,camX,camY){ctx.save();ctx.translate(Math.round(car.x-camX),Math.round(car.y-camY));if(car.angle)ctx.rotate(Math.PI/2);
-    // compact top-down abandoned sedan with a broken windshield and rust patches
+  function drawCar(car,camX,camY){ctx.save();ctx.translate(Math.round(car.x-camX),Math.round(car.y-camY));if(car.angle)ctx.rotate(Math.PI/2);ctx.scale(1.65,1.65);
+    // Enlarged top-down abandoned sedan, scaled consistently with its collision footprint.
     rect(-22,-7,44,16,'#202920');rect(-19,-8,38,16,car.color);rect(-16,-7,30,14,car.rust);rect(-12,-6,23,12,car.color);
     rect(-6,-6,13,12,'#273b38');rect(-4,-5,9,10,'#52665b');rect(-15,-6,7,12,'#514f40');rect(9,-6,6,12,'#514f40');
     rect(-18,-9,7,3,'#222720');rect(11,-9,7,3,'#222720');rect(-18,6,7,3,'#222720');rect(11,6,7,3,'#222720');
@@ -180,7 +180,7 @@
   function collides(x,y){const radius=7; if(x<18||y<18||x>1982||y>1582)return true;
     for(const b of buildings){if(x+radius>b.x+5&&x-radius<b.x+b.w-5&&y+radius>b.y+8&&y-radius<b.y+b.h-5)return true;}
     for(const t of trees){const dx=x-t.x,dy=y-t.y;if(dx*dx+dy*dy<(t.r*.72+radius)*(t.r*.72+radius))return true;}
-    for(const c of cars){const dx=x-c.x,dy=y-c.y;if(Math.abs(dx)<(c.angle?13:24)+radius&&Math.abs(dy)<(c.angle?24:13)+radius)return true;}
+    for(const c of cars){const dx=x-c.x,dy=y-c.y;if(Math.abs(dx)<(c.angle?15:36)+radius&&Math.abs(dy)<(c.angle?36:15)+radius)return true;}
     return false;
   }
   function update(dt,time){if(!started||paused)return;let dx=0,dy=0;if(keys.has('w')||keys.has('arrowup')||heldTouch.has('up'))dy--;if(keys.has('s')||keys.has('arrowdown')||heldTouch.has('down'))dy++;if(keys.has('a')||keys.has('arrowleft')||heldTouch.has('left'))dx--;if(keys.has('d')||keys.has('arrowright')||heldTouch.has('right'))dx++;
