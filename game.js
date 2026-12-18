@@ -13,6 +13,7 @@
   const player = { x: 1030, y: 680, speed: 94, facing: 'down', moving: false, walk: 0, character: 'male', health: 100, maxHealth: 100 };
   const camera = { x: 0, y: 0 };
   let viewW = 480, viewH = 270, scale = 1, started = false, paused = false, selected = 'male', touchEnabled = true, audioEnabled = true;
+  let interiorBuilding = null;
   let toastTimer = 0, audioCtx = null, windGain = null;
 
   const buildings = [
@@ -48,6 +49,44 @@
   function showScreen(id){ screens.forEach(s=>$(s).hidden=s!==id); }
   function notify(text){const t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100);}
   function setGameUI(on){$('topbar').hidden=!on;$('game-hint').hidden=!on;$('touch-controls').hidden=!(on&&touchEnabled);}
+  function nearbyBuilding(){
+    if(interiorBuilding)return interiorBuilding;
+    for(const b of buildings){
+      const doorX=b.x+b.w/2, doorY=b.y+b.h+4;
+      if(Math.hypot(player.x-doorX,player.y-doorY)<42)return b;
+    }
+    return null;
+  }
+  function enterBuilding(b){
+    if(!b)return;
+    interiorBuilding=b;
+    player.x=b.x+b.w/2;
+    player.y=b.y+b.h/2+18;
+    camera.x=Math.max(0,Math.min(2000-viewW,b.x+b.w/2-viewW/2));
+    camera.y=Math.max(0,Math.min(1600-viewH,b.y+b.h/2-viewH/2));
+    player.facing='down';
+    player.moving=false;
+    $('door-prompt').hidden=false;
+    $('door-prompt').innerHTML='EXIT <b>E</b>';
+    notify(b.type==='store'?'STORE INTERIOR':'HOUSE INTERIOR');
+  }
+  function exitBuilding(){
+    if(!interiorBuilding)return;
+    const b=interiorBuilding;
+    player.x=b.x+b.w/2;
+    player.y=b.y+b.h+32;
+    player.facing='down';
+    interiorBuilding=null;
+    updateDoorPrompt();
+    notify('BACK OUTSIDE');
+  }
+  function toggleBuilding(){if(interiorBuilding)exitBuilding();else enterBuilding(nearbyBuilding());}
+  function updateDoorPrompt(){
+    const prompt=$('door-prompt');
+    const nearby=!!nearbyBuilding();
+    prompt.hidden=!(started&&!paused&&(nearby||interiorBuilding));
+    if(!interiorBuilding){prompt.innerHTML='ENTER <b>E</b>';prompt.setAttribute('aria-label','Enter building');}
+  }
   function updateHealth(){
     const health=Math.max(0,Math.min(player.maxHealth,player.health));
     const percent=player.maxHealth>0?(health/player.maxHealth)*100:0;
@@ -73,6 +112,7 @@
   $('close-inventory').onclick=()=>{if(!started)return;paused=false;showScreen(null);setGameUI(true);};
   $('return-menu').onclick=()=>{started=false;paused=false;setGameUI(false);showScreen('main-menu');};
   $('quit-button').onclick=()=>{try{window.close();}catch(e){}notify('YOU CAN CLOSE THIS TAB TO LEAVE');};
+  $('door-prompt').onclick=toggleBuilding;
   document.querySelectorAll('.character-card').forEach(card=>card.addEventListener('click',()=>{selected=card.dataset.character;document.querySelectorAll('.character-card').forEach(c=>{const on=c.dataset.character===selected;c.classList.toggle('selected',on);c.setAttribute('aria-pressed',String(on));});}));
   function togglePause(force){if(!started)return;paused=typeof force==='boolean'?force:!paused;showScreen(paused?'pause-panel':null);setGameUI(!paused);}
   function flip(button, enabled){button.classList.toggle('on',enabled);button.setAttribute('aria-pressed',String(enabled));button.querySelector('span').textContent=enabled?'ON':'OFF';}
@@ -81,7 +121,7 @@
   function clearSprintIfReleased(){if(sprintDirection&&!directionHeld(sprintDirection))sprintDirection=null;}
   $('audio-toggle').onclick=()=>{audioEnabled=!audioEnabled;flip($('audio-toggle'),audioEnabled);if(!audioEnabled&&audioCtx)windGain.gain.setTargetAtTime(0,audioCtx.currentTime,.25);else if(audioEnabled)startWind();};
   $('touch-toggle').onclick=()=>{touchEnabled=!touchEnabled;flip($('touch-toggle'),touchEnabled);setGameUI(started&&!paused);};
-  window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(!e.repeat&&directionForKey[k])recordDirectionTap(directionForKey[k]);keys.add(k);if(k==='escape'||k==='p'){if(started)togglePause();}});
+  window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(!e.repeat&&directionForKey[k])recordDirectionTap(directionForKey[k]);keys.add(k);if(k==='escape'||k==='p'){if(started)togglePause();}if(k==='e'&&!e.repeat&&started&&!paused)toggleBuilding();});
   window.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());clearSprintIfReleased();});
   window.addEventListener('blur',()=>{keys.clear();heldTouch.clear();sprintDirection=null;document.querySelectorAll('.dpad.pressed').forEach(button=>button.classList.remove('pressed'));});
   document.querySelectorAll('.dpad[data-dir]').forEach(button=>{
@@ -112,6 +152,20 @@
     rect(x-r+4,y-r+8,r*2-8,r*2-10,palettes[0]);rect(x-r+1,y-r+6,r*2-2,r*2-12,palettes[1]);
     rect(x-r+5,y-r+2,r*2-10,6,palettes[2]);rect(x-r+7,y-r+1,7,4,palettes[3]);rect(x+2,y-r+8,6,3,palettes[2]);
     if(t.seed>.5)rect(x-r+7,y+2,4,3,'#74864a');if(t.seed>.73)rect(x+4,y+5,4,3,'#1d3025');
+  }
+  function drawInterior(b,camX,camY){const x=Math.round(b.x-camX),y=Math.round(b.y-camY),w=b.w,h=b.h;
+    rect(x,y,w,h,'#282d27');rect(x+8,y+8,w-16,h-16,'#5f604d');
+    rect(x+11,y+11,w-22,7,'#7b755b');rect(x+11,y+h-18,w-22,7,'#45483b');
+    rect(x+11,y+18,6,h-36,'#44483d');rect(x+w-17,y+18,6,h-36,'#44483d');
+    // floorboards
+    for(let py=y+24;py<y+h-18;py+=18){rect(x+17,py,w-34,2,'#6b6852');rect(x+17,py+7,w-34,1,'#4f503f');}
+    // window, table, chairs, cabinet, and door
+    rect(x+27,y+28,34,22,'#343b34');rect(x+30,y+31,28,16,'#718176');rect(x+43,y+31,2,16,'#41483f');rect(x+30,y+38,28,2,'#41483f');
+    rect(x+w-66,y+34,38,18,'#4b4033');rect(x+w-62,y+38,30,10,'#75684f');rect(x+w-57,y+31,3,5,'#b29b69');
+    rect(x+w/2-31,y+h/2-12,62,30,'#6c5138');rect(x+w/2-27,y+h/2-8,54,22,'#80603e');rect(x+w/2-23,y+h/2-4,46,3,'#9a7952');
+    rect(x+w/2-38,y+h/2-9,10,26,'#4c4032');rect(x+w/2+28,y+h/2-9,10,26,'#4c4032');
+    rect(x+w/2-9,y+h-33,18,24,'#292d28');rect(x+w/2-6,y+h-30,12,21,'#76583d');rect(x+w/2+4,y+h-20,2,2,'#cbb275');
+    rect(x+w/2-14,y+h-9,28,5,'#9a8b69');
   }
   function drawBuilding(b,camX,camY){const x=Math.round(b.x-camX),y=Math.round(b.y-camY),{w,h}=b;
     // long hard shadow, warm foundation, cool roof and broken details
@@ -196,7 +250,13 @@
     }
   }
 
-  function collides(x,y){const radius=7; if(x<18||y<18||x>1982||y>1582)return true;
+  function collides(x,y){const radius=7;
+    if(interiorBuilding){
+      const b=interiorBuilding, left=b.x+18, right=b.x+b.w-18, top=b.y+24, bottom=b.y+b.h-18;
+      if(x-radius<left||x+radius>right||y-radius<top||y+radius>bottom)return true;
+      return false;
+    }
+    if(x<18||y<18||x>1982||y>1582)return true;
     for(const b of buildings){if(x+radius>b.x+5&&x-radius<b.x+b.w-5&&y+radius>b.y+8&&y-radius<b.y+b.h-5)return true;}
     for(const t of trees){const dx=x-t.x,dy=y-t.y;if(dx*dx+dy*dy<(t.r*.72+radius)*(t.r*.72+radius))return true;}
     for(const c of cars){const dx=x-c.x,dy=y-c.y;if(Math.abs(dx)<(c.angle?15:36)+radius&&Math.abs(dy)<(c.angle?36:15)+radius)return true;}
@@ -204,11 +264,17 @@
   }
   function update(dt,time){if(!started||paused)return;let dx=0,dy=0;if(keys.has('w')||keys.has('arrowup')||heldTouch.has('up'))dy--;if(keys.has('s')||keys.has('arrowdown')||heldTouch.has('down'))dy++;if(keys.has('a')||keys.has('arrowleft')||heldTouch.has('left'))dx--;if(keys.has('d')||keys.has('arrowright')||heldTouch.has('right'))dx++;
     const len=Math.hypot(dx,dy);player.moving=len>0;if(len){dx/=len;dy/=len;const facing=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');if(sprintDirection&&facing!==sprintDirection)sprintDirection=null;const sprinting=sprintDirection===facing;const speed=player.speed*(sprinting?1.75:1);const nx=player.x+dx*speed*dt,ny=player.y+dy*speed*dt;if(!collides(nx,player.y))player.x=nx;if(!collides(player.x,ny))player.y=ny;player.walk+=dt*(sprinting?1.65:1);player.facing=facing;saveJourney();}
-    const tx=player.x-viewW/2,ty=player.y-viewH/2;camera.x+=(tx-camera.x)*Math.min(1,dt*4);camera.y+=(ty-camera.y)*Math.min(1,dt*4);camera.x=Math.max(0,Math.min(2000-viewW,camera.x));camera.y=Math.max(0,Math.min(1600-viewH,camera.y));
+    const tx=player.x-viewW/2,ty=player.y-viewH/2;camera.x+=(tx-camera.x)*Math.min(1,dt*4);camera.y+=(ty-camera.y)*Math.min(1,dt*4);
+    if(interiorBuilding){const b=interiorBuilding;camera.x=Math.max(0,Math.min(2000-viewW,b.x+b.w/2-viewW/2));camera.y=Math.max(0,Math.min(1600-viewH,b.y+b.h/2-viewH/2));}
+    else{camera.x=Math.max(0,Math.min(2000-viewW,camera.x));camera.y=Math.max(0,Math.min(1600-viewH,camera.y));}
+    updateDoorPrompt();
   }
   function render(time){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#283c2d';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.setTransform(scale,0,0,scale,0,0);
-    const cx=started?camera.x:760,cy=started?camera.y:470;drawTerrain(cx,cy);
-    const things=[];trees.forEach(t=>things.push({y:t.y,draw:()=>drawTree(t,cx,cy)}));buildings.forEach(b=>things.push({y:b.y+b.h,draw:()=>drawBuilding(b,cx,cy)}));cars.forEach(c=>things.push({y:c.y+12,draw:()=>drawCar(c,cx,cy)}));if(started)things.push({y:player.y,draw:()=>drawPlayer(Math.round(player.x-cx),Math.round(player.y-cy),player.walk)});else things.push({y:690,draw:()=>drawPlayer(Math.round(1030-cx),Math.round(690-cy),time*.35)});
+    const cx=started?camera.x:760,cy=started?camera.y:470;
+    drawTerrain(cx,cy);
+    const things=[];
+    if(interiorBuilding){drawInterior(interiorBuilding,cx,cy);if(started)things.push({y:player.y,draw:()=>drawPlayer(Math.round(player.x-cx),Math.round(player.y-cy),player.walk)});}
+    else{trees.forEach(t=>things.push({y:t.y,draw:()=>drawTree(t,cx,cy)}));buildings.forEach(b=>things.push({y:b.y+b.h,draw:()=>drawBuilding(b,cx,cy)}));cars.forEach(c=>things.push({y:c.y+12,draw:()=>drawCar(c,cx,cy)}));if(started)things.push({y:player.y,draw:()=>drawPlayer(Math.round(player.x-cx),Math.round(player.y-cy),player.walk)});else things.push({y:690,draw:()=>drawPlayer(Math.round(1030-cx),Math.round(690-cy),time*.35)});}
     things.sort((a,b)=>a.y-b.y);for(const thing of things){if(thing.y<cy-100||thing.y>cy+viewH+100)continue;thing.draw();}
     // warm atmospheric haze, cool edge shade and stronger corner depth
     const haze=ctx.createLinearGradient(0,0,0,viewH);haze.addColorStop(0,'rgba(173,183,120,.10)');haze.addColorStop(.55,'rgba(91,112,74,.02)');haze.addColorStop(1,'rgba(20,31,25,.12)');ctx.fillStyle=haze;ctx.fillRect(0,0,viewW,viewH);
