@@ -118,22 +118,58 @@
     rect(-20,-4,3,3,'#d0b77a');rect(-20,3,3,2,'#98634a');rect(18,-4,3,3,'#aa6549');rect(18,3,3,2,'#d3b479');
     rect(-2,-4,4,3,'#9b7955');rect(5,2,4,2,'#a56543');rect(-13,-3,3,2,'#b0794e');ctx.restore();
   }
-  function drawPlayer(x,y,time){const walk=player.moving?Math.sin(time*12):0, leg=Math.round(walk*3), bob=player.moving?Math.abs(Math.round(walk)):0;
-    // ground shadow
-    rect(x-9,y+8,18,5,'#1d2c24');rect(x-6,y+9,12,2,'#141f1a');
-    // shoes and legs
-    const pants=player.character==='female'?'#454b43':'#4a4b40', jacket=player.character==='female'?'#8f5b49':'#526b55', skin='#c49a70';
-    rect(x-7,y+2+leg,5,7,'#302f2a');rect(x+2,y+2-leg,5,7,'#302f2a');rect(x-6,y-2+leg,4,7,pants);rect(x+2,y-2-leg,4,7,pants);
-    // backpack behind torso
-    rect(x-9,y-12+bob,5,12,'#74543a');rect(x-8,y-11+bob,3,8,'#98714a');
-    rect(x-7,y-14+bob,14,16,jacket);rect(x-5,y-12+bob,10,3,player.character==='female'?'#a56b53':'#698364');rect(x-1,y-10+bob,2,10,'#c2a876');
-    rect(x-9,y-11+bob,3,8,jacket);rect(x+6,y-11+bob,3,8,jacket);
-    // neck and head, with hair silhouette
-    rect(x-3,y-17+bob,6,4,skin);rect(x-6,y-25+bob,12,10,skin);rect(x-7,y-26+bob,14,5,player.character==='female'?'#382d27':'#433a2b');rect(x-6,y-22+bob,12,3,player.character==='female'?'#493228':'#594732');
-    if(player.character==='female'){rect(x-7,y-22+bob,3,7,'#583a2e');rect(x+4,y-22+bob,3,7,'#583a2e');}
-    rect(x-4,y-20+bob,2,1,'#292a24');rect(x+2,y-20+bob,2,1,'#292a24');rect(x-2,y-17+bob,4,1,'#9b674d');
-    // facing accent
-    if(player.facing==='up')rect(x-2,y-26+bob,4,2,'#d0ad73');else if(player.facing==='left')rect(x-7,y-19+bob,2,2,'#e0bd8a');else if(player.facing==='right')rect(x+5,y-19+bob,2,2,'#e0bd8a');
+  function drawPlayer(x,y,time){
+    const walk=player.moving?Math.sin(time*12):0;
+    const stride=Math.round(walk*3);
+    const bob=player.moving?Math.abs(Math.round(walk)):0;
+    const pants=player.character==='female'?'#454b43':'#4a4b40';
+    const jacket=player.character==='female'?'#8f5b49':'#526b55';
+    const jacketLight=player.character==='female'?'#a56b53':'#698364';
+    const hair=player.character==='female'?'#382d27':'#433a2b';
+    const hairShade=player.character==='female'?'#493228':'#594732';
+    const skin='#c49a70';
+
+    // Shared ground shadow and walking bob keep every direction consistent.
+    rect(x-9,y+8,18,5,'#1d2c24');
+    rect(x-6,y+9,12,2,'#141f1a');
+
+    if(player.facing==='up'){
+      // Back view: backpack, head silhouette, and alternating rear legs.
+      rect(x-7,y+2+stride,5,7,'#302f2a');rect(x+2,y+2-stride,5,7,'#302f2a');
+      rect(x-6,y-2+stride,4,7,pants);rect(x+2,y-2-stride,4,7,pants);
+      rect(x-9,y-12+bob,5,12,'#74543a');rect(x-8,y-11+bob,3,8,'#98714a');
+      rect(x-7,y-14+bob,14,16,jacket);rect(x-5,y-12+bob,10,3,jacketLight);rect(x-1,y-10+bob,2,10,'#c2a876');
+      rect(x-9,y-11+bob,3,8,jacket);rect(x+6,y-11+bob,3,8,jacket);
+      rect(x-3,y-17+bob,6,4,skin);
+      rect(x-6,y-25+bob,12,10,hair);rect(x-7,y-26+bob,14,5,hairShade);
+      rect(x-5,y-22+bob,10,3,hair);
+      if(player.character==='female'){rect(x-7,y-22+bob,3,9,hair);rect(x+4,y-22+bob,3,9,hair);}
+    }else if(player.facing==='left'||player.facing==='right'){
+      const dir=player.facing==='left'?-1:1;
+      const fx=dir===-1?-1:0;
+      // Side profile: one narrow torso and head with mirrored face and limbs.
+      rect(x-6,y+2+stride*dir,5,7,'#302f2a');rect(x+1,y+2-stride*dir,5,7,'#302f2a');
+      rect(x-5,y-2+stride*dir,4,7,pants);rect(x+1,y-2-stride*dir,4,7,pants);
+      rect(x-7,y-14+bob,14,16,jacket);rect(x-5,y-12+bob,10,3,jacketLight);rect(x-1,y-10+bob,2,10,'#c2a876');
+      rect(x+(dir===-1?-9:6),y-11+bob,3,8,jacket);
+      rect(x-3,y-17+bob,6,4,skin);
+      rect(x-6,y-25+bob,12,10,skin);rect(x-7,y-26+bob,14,5,hairShade);
+      rect(x+(dir===-1?-7:-1),y-22+bob,8,3,hair);
+      if(player.character==='female'){rect(x+(dir===-1?-7:4),y-22+bob,3,9,hair);}
+      rect(x+(dir===-1?fx-6:fx+9),y-19+bob,2,2,'#292a24');
+      rect(x+(dir===-1?-8:6),y-17+bob,3,1,'#9b674d');
+    }else{
+      // Front view remains the familiar base pose.
+      rect(x-7,y+2+stride,5,7,'#302f2a');rect(x+2,y+2-stride,5,7,'#302f2a');
+      rect(x-6,y-2+stride,4,7,pants);rect(x+2,y-2-stride,4,7,pants);
+      rect(x-9,y-12+bob,5,12,'#74543a');rect(x-8,y-11+bob,3,8,'#98714a');
+      rect(x-7,y-14+bob,14,16,jacket);rect(x-5,y-12+bob,10,3,jacketLight);rect(x-1,y-10+bob,2,10,'#c2a876');
+      rect(x-9,y-11+bob,3,8,jacket);rect(x+6,y-11+bob,3,8,jacket);
+      rect(x-3,y-17+bob,6,4,skin);rect(x-6,y-25+bob,12,10,skin);
+      rect(x-7,y-26+bob,14,5,hair);rect(x-6,y-22+bob,12,3,hairShade);
+      if(player.character==='female'){rect(x-7,y-22+bob,3,7,hair);rect(x+4,y-22+bob,3,7,hair);}
+      rect(x-4,y-20+bob,2,1,'#292a24');rect(x+2,y-20+bob,2,1,'#292a24');rect(x-2,y-17+bob,4,1,'#9b674d');
+    }
   }
 
   function collides(x,y){const radius=7; if(x<18||y<18||x>1982||y>1582)return true;
