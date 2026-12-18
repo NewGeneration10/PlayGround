@@ -16,3 +16,9 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/NewGeneration10).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## TurboTrek
+
+Run the game locally with `npm run dev`, then open [http://localhost:3002](http://localhost:3002). No build step or third-party runtime dependencies are required.
+
+**Controls:** Arrow keys or WASD to steer, accelerate, and brake. On touchscreens, use the on-screen controls. Press Escape or the pause icon for race options. Player progress is saved in browser local storage.
