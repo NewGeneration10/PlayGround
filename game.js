@@ -98,7 +98,7 @@
     for(const r of rubble){if(r.x<camX-10||r.x>camX+viewW+10||r.y<camY-10||r.y>camY+viewH+10)continue;const x=r.x-camX,y=r.y-camY;rect(x,y,r.s,r.s,['#a89a70','#59634a','#b47752','#c1aa78'][r.c]);}
   }
   function drawTree(t,camX,camY){const x=Math.round(t.x-camX),y=Math.round(t.y-camY),r=t.r;const palettes=[['#1d3327','#2c5034','#46683f','#6f9250'],['#21382b','#365941','#557948','#86985a'],['#24382d','#416047','#5d7548','#94a064']][t.tone];
-    rect(x-r*.45,y+r*.2,r*1.5,5,'#1d3027');rect(x-r*.35,y+r*.35,r*1.15,3,'#26382b');
+    rect(x-r*.35,y+r*.18,r*1.05,3,'#2a3a30');rect(x-r*.25,y+r*.28,r*.75,2,'#34483a');
     rect(x-5,y+5,10,9,'#514532');rect(x-9,y+9,18,4,'#293a2b');
     rect(x-r+4,y-r+8,r*2-8,r*2-10,palettes[0]);rect(x-r+1,y-r+6,r*2-2,r*2-12,palettes[1]);
     rect(x-r+5,y-r+2,r*2-10,6,palettes[2]);rect(x-r+7,y-r+1,7,4,palettes[3]);rect(x+2,y-r+8,6,3,palettes[2]);
@@ -106,7 +106,7 @@
   }
   function drawBuilding(b,camX,camY){const x=Math.round(b.x-camX),y=Math.round(b.y-camY),{w,h}=b;
     // long hard shadow, warm foundation, cool roof and broken details
-    rect(x+12,y+15,w+15,h+8,'#15251d');rect(x+8,y+12,w,h,'#243529');rect(x+5,y+7,w,h,'#c1ad7c');rect(x+8,y+10,w-8,h-8,'#806f57');
+    rect(x+12,y+15,w+7,h+4,'#26362c');rect(x+8,y+12,w,h,'#243529');rect(x+5,y+7,w,h,'#c1ad7c');rect(x+8,y+10,w-8,h-8,'#806f57');
     rect(x+11,y+12,w-14,h-14,b.type==='store'?'#716d59':'#75694f');
     rect(x+4,y+4,w-2,7,'#c1b18a');rect(x+2,y+2,w-5,4,'#d0bd8e');rect(x+4,y+h-5,w-7,4,'#4e4b3b');
     // roof patchwork panels
@@ -122,7 +122,7 @@
   }
   function drawCar(car,camX,camY){ctx.save();ctx.translate(Math.round(car.x-camX),Math.round(car.y-camY));if(car.angle)ctx.rotate(Math.PI/2);ctx.scale(1.65,1.65);
     // Enlarged top-down abandoned sedan, scaled consistently with its collision footprint.
-    rect(-19,-4,45,21,'#14251b');rect(-22,-7,44,16,'#26362b');rect(-19,-8,38,16,car.color);rect(-16,-7,30,14,car.rust);rect(-12,-6,23,12,car.color);
+    rect(-17,-3,39,17,'#26372b');rect(-22,-7,44,16,'#26362b');rect(-19,-8,38,16,car.color);rect(-16,-7,30,14,car.rust);rect(-12,-6,23,12,car.color);
     rect(-6,-6,13,12,'#273b38');rect(-4,-5,9,10,'#52665b');rect(-15,-6,7,12,'#514f40');rect(9,-6,6,12,'#514f40');
     rect(-18,-9,7,3,'#222720');rect(11,-9,7,3,'#222720');rect(-18,6,7,3,'#222720');rect(11,6,7,3,'#222720');
     rect(-20,-4,3,3,'#d0b77a');rect(-20,3,3,2,'#98634a');rect(18,-4,3,3,'#aa6549');rect(18,3,3,2,'#d3b479');
@@ -140,8 +140,8 @@
     const skin='#c49a70';
 
     // Shared soft ground shadow and walking bob keep every direction consistent.
-    rect(x-11,y+7,22,7,'#1a2d22');rect(x-8,y+10,16,3,'#16241c');
-    rect(x-6,y+9,12,2,'#102019');
+    rect(x-9,y+7,18,5,'#2a3a30');rect(x-7,y+10,14,2,'#2f4336');
+    rect(x-5,y+9,10,2,'#35473a');
 
     if(player.facing==='up'){
       // Back view: backpack, head silhouette, and alternating rear legs.
@@ -203,7 +203,7 @@
     things.sort((a,b)=>a.y-b.y);for(const thing of things){if(thing.y<cy-100||thing.y>cy+viewH+100)continue;thing.draw();}
     // warm atmospheric haze, cool edge shade and stronger corner depth
     const haze=ctx.createLinearGradient(0,0,0,viewH);haze.addColorStop(0,'rgba(173,183,120,.10)');haze.addColorStop(.55,'rgba(91,112,74,.02)');haze.addColorStop(1,'rgba(20,31,25,.12)');ctx.fillStyle=haze;ctx.fillRect(0,0,viewW,viewH);
-    const grad=ctx.createRadialGradient(viewW*.5,viewH*.45,viewH*.15,viewW*.5,viewH*.45,Math.max(viewW,viewH)*.75);grad.addColorStop(0,'rgba(20,25,17,0)');grad.addColorStop(.72,'rgba(12,18,15,.12)');grad.addColorStop(1,'rgba(8,16,12,.52)');ctx.fillStyle=grad;ctx.fillRect(0,0,viewW,viewH);
+    const grad=ctx.createRadialGradient(viewW*.5,viewH*.45,viewH*.15,viewW*.5,viewH*.45,Math.max(viewW,viewH)*.75);grad.addColorStop(0,'rgba(20,25,17,0)');grad.addColorStop(.72,'rgba(12,18,15,.07)');grad.addColorStop(1,'rgba(8,16,12,.32)');ctx.fillStyle=grad;ctx.fillRect(0,0,viewW,viewH);
   }
   let previous=performance.now();function frame(now){const dt=Math.min(.04,(now-previous)/1000);previous=now;update(dt,now/1000);render(now/1000);requestAnimationFrame(frame);}requestAnimationFrame(frame);
 
