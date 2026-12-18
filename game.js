@@ -51,11 +51,20 @@
   function setGameUI(on){$('topbar').hidden=!on;$('game-hint').hidden=!on;$('touch-controls').hidden=!(on&&touchEnabled);}
   function nearbyBuilding(){
     if(interiorBuilding)return interiorBuilding;
+    let nearest=null, nearestDistance=Infinity;
     for(const b of buildings){
-      const doorX=b.x+b.w/2, doorY=b.y+b.h+4;
-      if(Math.hypot(player.x-doorX,player.y-doorY)<42)return b;
+      const doorX=b.x+b.w/2;
+      // Doorways live in the steps just below the footprint.  The larger,
+      // vertical interaction zone is forgiving on touch screens and is not
+      // blocked by the player's 7-unit collision radius.
+      const doorY=b.y+b.h+18;
+      const dx=player.x-doorX, dy=player.y-doorY;
+      if(Math.abs(dx)<=b.w*.28&&dy>=-18&&dy<=68){
+        const distance=Math.hypot(dx,dy);
+        if(distance<nearestDistance){nearest=b;nearestDistance=distance;}
+      }
     }
-    return null;
+    return nearest;
   }
   function enterBuilding(b){
     if(!b)return;
@@ -89,6 +98,9 @@
     const nearby=!!nearbyBuilding(), relevant=started&&!paused&&(nearby||interiorBuilding);
     prompt.hidden=!relevant;
     interact.hidden=!relevant;
+    // Keep the contextual control visible without relying on CSS pointer
+    // detection: coarse pointers and narrow touch layouts use the same state.
+    interact.setAttribute('aria-hidden',String(!relevant));
     if(!interiorBuilding){
       prompt.innerHTML='ENTER <b>E</b>';prompt.setAttribute('aria-label','Enter building');
       interact.innerHTML='<span>ENTER</span>';interact.setAttribute('aria-label','Enter building');
