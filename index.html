@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101813">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317231c'/%3E%3Ctext x='5' y='25' font-size='25' fill='%23db7644'%3E✳%3C/text%3E%3C/svg%3E">
+  <title>Last Light — Survivor Field Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Last Light home"><span class="brand-mark">✳</span><span>LAST<span class="brand-light">LIGHT</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span>FIELD SIMULATION <b>01</b></span><i></i><span>DAY 18 · 06:42 AM</span></div>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle ambient sound" title="Sound effects on/off"><span class="sound-icon">♪</span><span>SOUND <b id="soundState">OFF</b></span></button>
+    </header>
+
+    <section class="intro-row">
+      <div><p class="eyebrow"><span>01</span> &nbsp; SURVIVOR FIELD TEST</p><h1>Make it <em>through.</em></h1></div>
+      <p class="intro-copy">The world went quiet. Your feet didn't.<br>Choose a survivor and find your way through.</p>
+    </section>
+
+    <section class="game-layout">
+      <div class="play-column">
+        <div class="game-frame" id="gameFrame">
+          <div class="frame-top"><span><span class="frame-dot"></span> OUTSKIRTS · NORTH CHECKPOINT</span><span class="frame-coords" id="coords">GRID 08 : 12</span></div>
+          <div class="canvas-wrap">
+            <canvas id="game" width="480" height="320" aria-label="Top-down survivor movement game"></canvas>
+            <div class="start-screen" id="startScreen">
+              <div class="start-content">
+                <p class="eyebrow">CHOOSE YOUR SURVIVOR</p>
+                <h2>Who are you<br>when it all falls?</h2>
+                <div class="character-options">
+                  <button class="character-card selected" data-character="mara" aria-pressed="true">
+                    <span class="portrait"><canvas width="64" height="76" data-portrait="mara"></canvas></span>
+                    <span class="character-info"><b>MARA</b><small>THE SCOUT</small></span><span class="select-check">✓</span>
+                  </button>
+                  <button class="character-card" data-character="eli" aria-pressed="false">
+                    <span class="portrait"><canvas width="64" height="76" data-portrait="eli"></canvas></span>
+                    <span class="character-info"><b>ELI</b><small>THE RUNNER</small></span><span class="select-check">✓</span>
+                  </button>
+                </div>
+                <button class="start-button" id="startButton">STEP OUT <span>→</span></button>
+                <p class="start-hint">NO ONE'S COMING. KEEP MOVING.</p>
+              </div>
+              <div class="start-index"><span>FIELD NOTE 018</span><span>01 / 01</span></div>
+            </div>
+            <div class="play-hud" id="playHud" aria-hidden="true">
+              <div class="hud-location"><span class="hud-cross">＋</span><span><b>OLD MILL ROAD</b><small>SAFE ROUTE · 1.4 KM</small></span></div>
+              <div class="hud-stats"><span><small>STEPS</small><b id="stepCount">0000</b></span><span><small>PACE</small><b id="pace">IDLE</b></span></div>
+            </div>
+            <div class="dpad" id="dpad" aria-label="Movement controls">
+              <button class="dpad-key dpad-up" data-dir="up" aria-label="Move up"><span>↑</span></button>
+              <button class="dpad-key dpad-left" data-dir="left" aria-label="Move left"><span>←</span></button>
+              <button class="dpad-key dpad-down" data-dir="down" aria-label="Move down"><span>↓</span></button>
+              <button class="dpad-key dpad-right" data-dir="right" aria-label="Move right"><span>→</span></button>
+            </div>
+            <button class="restart-button" id="restartButton" aria-label="Restart from checkpoint" title="Restart from checkpoint">↺</button>
+          </div>
+          <div class="frame-bottom"><span><span class="status-pip"></span> <b id="gameStatus">AWAITING SURVIVOR</b></span><span>FIELD LOG <b>18.06.42</b></span></div>
+        </div>
+        <div class="controls-strip"><span class="control-label">MOVE</span><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="control-or">OR</span><span class="keycap long-key">↑</span><span class="keycap long-key">←</span><span class="keycap long-key">↓</span><span class="keycap long-key">→</span><span class="control-tip">Hold to keep moving</span></div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-block mission-block"><div class="panel-heading"><span>THE ROUTE</span><span class="tiny-plus">+</span></div><div class="route-art"><div class="route-path"><span class="route-point here"></span><span class="route-dash"></span><span class="route-point"></span><span class="route-dash"></span><span class="route-point"></span></div><div class="route-labels"><span><b>YOU ARE HERE</b><small>North checkpoint</small></span><span><b>OLD MILL</b><small>Beyond the tree line</small></span><span><b>HARBOR CAMP</b><small>Maybe still standing</small></span></div></div><p class="mission-note">Keep your head down. The road is broken, but it still leads somewhere.</p></div>
+        <div class="panel-block survivor-block"><div class="panel-heading"><span>FIELD DOSSIER</span><span class="dossier-index">NO. 018</span></div><div class="dossier-person"><div class="mini-avatar" id="miniAvatar">M</div><div><h3 id="dossierName">Mara Voss</h3><span id="dossierRole">SCOUT · AGE 29</span></div></div><p class="dossier-quote" id="dossierQuote">“Keep the sun at your back. Keep your eyes open.”</p><div class="trait-row"><span>FOOTWORK</span><div class="trait-meter"><i></i><i></i><i></i><i></i><i></i></div><b id="traitValue">04</b></div></div>
+        <div class="panel-block note-block"><span class="note-icon">✳</span><p><b>FIELD TIP</b><br>Some paths are blocked. Look for a clear way around.</p></div>
+        <div class="footer-mark"><span>STAY LIGHT.</span><span>EST. AFTER THE FALL <b>✳</b></span></div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>AN EXERCISE IN GETTING HOME</span><span>NO MAP. NO SHORTCUTS.</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
