@@ -6,6 +6,10 @@
   const $ = (id) => document.getElementById(id);
   const screens = ['main-menu', 'character-select', 'settings-panel', 'pause-panel'];
   const keys = new Set(), heldTouch = new Set();
+  const lastDirectionTap = Object.create(null);
+  let sprintDirection = null;
+  const directionForKey = {arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};
+  const doubleTapWindow = 320;
   const player = { x: 1030, y: 680, speed: 94, facing: 'down', moving: false, walk: 0, character: 'male' };
   const camera = { x: 0, y: 0 };
   let viewW = 480, viewH = 270, scale = 1, started = false, paused = false, selected = 'male', touchEnabled = true, audioEnabled = true;
@@ -61,14 +65,17 @@
   document.querySelectorAll('.character-card').forEach(card=>card.addEventListener('click',()=>{selected=card.dataset.character;document.querySelectorAll('.character-card').forEach(c=>{const on=c.dataset.character===selected;c.classList.toggle('selected',on);c.setAttribute('aria-pressed',String(on));});}));
   function togglePause(force){if(!started)return;paused=typeof force==='boolean'?force:!paused;showScreen(paused?'pause-panel':null);setGameUI(!paused);}
   function flip(button, enabled){button.classList.toggle('on',enabled);button.setAttribute('aria-pressed',String(enabled));button.querySelector('span').textContent=enabled?'ON':'OFF';}
+  function directionHeld(direction){return [...keys].some(key=>directionForKey[key]===direction)||heldTouch.has(direction);}
+  function recordDirectionTap(direction){const now=performance.now(),last=lastDirectionTap[direction];if(last!==undefined&&now-last<=doubleTapWindow)sprintDirection=direction;lastDirectionTap[direction]=now;}
+  function clearSprintIfReleased(){if(sprintDirection&&!directionHeld(sprintDirection))sprintDirection=null;}
   $('audio-toggle').onclick=()=>{audioEnabled=!audioEnabled;flip($('audio-toggle'),audioEnabled);if(!audioEnabled&&audioCtx)windGain.gain.setTargetAtTime(0,audioCtx.currentTime,.25);else if(audioEnabled)startWind();};
   $('touch-toggle').onclick=()=>{touchEnabled=!touchEnabled;flip($('touch-toggle'),touchEnabled);setGameUI(started&&!paused);};
-  window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys.add(k);if(k==='escape'||k==='p'){if(started)togglePause();}});
-  window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
-  window.addEventListener('blur',()=>keys.clear());
+  window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(!e.repeat&&directionForKey[k])recordDirectionTap(directionForKey[k]);keys.add(k);if(k==='escape'||k==='p'){if(started)togglePause();}});
+  window.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());clearSprintIfReleased();});
+  window.addEventListener('blur',()=>{keys.clear();heldTouch.clear();sprintDirection=null;document.querySelectorAll('.dpad.pressed').forEach(button=>button.classList.remove('pressed'));});
   document.querySelectorAll('.dpad[data-dir]').forEach(button=>{
-    const down=e=>{e.preventDefault();heldTouch.add(button.dataset.dir);button.classList.add('pressed');button.setPointerCapture?.(e.pointerId);};
-    const up=e=>{e.preventDefault();heldTouch.delete(button.dataset.dir);button.classList.remove('pressed');};
+    const down=e=>{e.preventDefault();const direction=button.dataset.dir;if(!heldTouch.has(direction))recordDirectionTap(direction);heldTouch.add(direction);button.classList.add('pressed');button.setPointerCapture?.(e.pointerId);};
+    const up=e=>{e.preventDefault();heldTouch.delete(button.dataset.dir);button.classList.remove('pressed');clearSprintIfReleased();};
     button.addEventListener('pointerdown',down);button.addEventListener('pointerup',up);button.addEventListener('pointercancel',up);button.addEventListener('lostpointercapture',up);
   });
 
@@ -184,7 +191,7 @@
     return false;
   }
   function update(dt,time){if(!started||paused)return;let dx=0,dy=0;if(keys.has('w')||keys.has('arrowup')||heldTouch.has('up'))dy--;if(keys.has('s')||keys.has('arrowdown')||heldTouch.has('down'))dy++;if(keys.has('a')||keys.has('arrowleft')||heldTouch.has('left'))dx--;if(keys.has('d')||keys.has('arrowright')||heldTouch.has('right'))dx++;
-    const len=Math.hypot(dx,dy);player.moving=len>0;if(len){dx/=len;dy/=len;const nx=player.x+dx*player.speed*dt,ny=player.y+dy*player.speed*dt;if(!collides(nx,player.y))player.x=nx;if(!collides(player.x,ny))player.y=ny;player.walk+=dt;if(Math.abs(dx)>Math.abs(dy))player.facing=dx<0?'left':'right';else player.facing=dy<0?'up':'down';saveJourney();}
+    const len=Math.hypot(dx,dy);player.moving=len>0;if(len){dx/=len;dy/=len;const facing=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');if(sprintDirection&&facing!==sprintDirection)sprintDirection=null;const sprinting=sprintDirection===facing;const speed=player.speed*(sprinting?1.75:1);const nx=player.x+dx*speed*dt,ny=player.y+dy*speed*dt;if(!collides(nx,player.y))player.x=nx;if(!collides(player.x,ny))player.y=ny;player.walk+=dt*(sprinting?1.65:1);player.facing=facing;saveJourney();}
     const tx=player.x-viewW/2,ty=player.y-viewH/2;camera.x+=(tx-camera.x)*Math.min(1,dt*4);camera.y+=(ty-camera.y)*Math.min(1,dt*4);camera.x=Math.max(0,Math.min(2000-viewW,camera.x));camera.y=Math.max(0,Math.min(1600-viewH,camera.y));
   }
   function render(time){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#283c2d';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.setTransform(scale,0,0,scale,0,0);
