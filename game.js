@@ -17,10 +17,10 @@
   let toastTimer = 0, audioCtx = null, windGain = null;
 
   const buildings = [
-    {x:825,y:480,w:174,h:126,type:'home'}, {x:1195,y:360,w:212,h:146,type:'store'},
-    {x:1260,y:790,w:170,h:123,type:'shed'}, {x:670,y:850,w:195,h:132,type:'home'},
-    {x:1555,y:620,w:190,h:138,type:'home'}, {x:420,y:510,w:168,h:124,type:'shed'},
-    {x:940,y:1060,w:238,h:150,type:'store'}
+    {x:825,y:480,w:174,h:126,iw:260,ih:190,type:'home'}, {x:1195,y:360,w:212,h:146,iw:330,ih:230,type:'store'},
+    {x:1260,y:790,w:170,h:123,iw:250,ih:180,type:'shed'}, {x:670,y:850,w:195,h:132,iw:280,ih:200,type:'home'},
+    {x:1555,y:620,w:190,h:138,iw:280,ih:200,type:'home'}, {x:420,y:510,w:168,h:124,iw:250,ih:180,type:'shed'},
+    {x:940,y:1060,w:238,h:150,iw:360,ih:240,type:'store'}
   ];
   const cars = [
     {x:940,y:638,angle:0,color:'#6e5140',rust:'#b5764d'}, {x:1110,y:718,angle:1,color:'#586458',rust:'#9d6243'},
@@ -60,15 +60,18 @@
   function enterBuilding(b){
     if(!b)return;
     interiorBuilding=b;
-    player.x=b.x+b.w/2;
-    player.y=b.y+b.h/2+18;
-    camera.x=Math.max(0,Math.min(2000-viewW,b.x+b.w/2-viewW/2));
-    camera.y=Math.max(0,Math.min(1600-viewH,b.y+b.h/2-viewH/2));
-    player.facing='down';
+    const cx=b.x+b.w/2, cy=b.y+b.h/2;
+    b.ix=cx-b.iw/2; b.iy=cy-b.ih/2;
+    player.x=cx;
+    player.y=b.iy+b.ih-38;
+    camera.x=Math.max(0,Math.min(2000-viewW,cx-viewW/2));
+    camera.y=Math.max(0,Math.min(1600-viewH,cy-viewH/2));
+    player.facing='up';
     player.moving=false;
     $('door-prompt').hidden=false;
     $('door-prompt').innerHTML='EXIT <b>E</b>';
     notify(b.type==='store'?'STORE INTERIOR':'HOUSE INTERIOR');
+    updateDoorPrompt();
   }
   function exitBuilding(){
     if(!interiorBuilding)return;
@@ -82,10 +85,17 @@
   }
   function toggleBuilding(){if(interiorBuilding)exitBuilding();else enterBuilding(nearbyBuilding());}
   function updateDoorPrompt(){
-    const prompt=$('door-prompt');
-    const nearby=!!nearbyBuilding();
-    prompt.hidden=!(started&&!paused&&(nearby||interiorBuilding));
-    if(!interiorBuilding){prompt.innerHTML='ENTER <b>E</b>';prompt.setAttribute('aria-label','Enter building');}
+    const prompt=$('door-prompt'), interact=$('interact-button');
+    const nearby=!!nearbyBuilding(), relevant=started&&!paused&&(nearby||interiorBuilding);
+    prompt.hidden=!relevant;
+    interact.hidden=!relevant;
+    if(!interiorBuilding){
+      prompt.innerHTML='ENTER <b>E</b>';prompt.setAttribute('aria-label','Enter building');
+      interact.innerHTML='<span>ENTER</span>';interact.setAttribute('aria-label','Enter building');
+    }else{
+      prompt.innerHTML='EXIT <b>E</b>';prompt.setAttribute('aria-label','Exit building');
+      interact.innerHTML='<span>EXIT</span>';interact.setAttribute('aria-label','Exit building');
+    }
   }
   function updateHealth(){
     const health=Math.max(0,Math.min(player.maxHealth,player.health));
@@ -113,6 +123,7 @@
   $('return-menu').onclick=()=>{started=false;paused=false;setGameUI(false);showScreen('main-menu');};
   $('quit-button').onclick=()=>{try{window.close();}catch(e){}notify('YOU CAN CLOSE THIS TAB TO LEAVE');};
   $('door-prompt').onclick=toggleBuilding;
+  $('interact-button').onclick=toggleBuilding;
   document.querySelectorAll('.character-card').forEach(card=>card.addEventListener('click',()=>{selected=card.dataset.character;document.querySelectorAll('.character-card').forEach(c=>{const on=c.dataset.character===selected;c.classList.toggle('selected',on);c.setAttribute('aria-pressed',String(on));});}));
   function togglePause(force){if(!started)return;paused=typeof force==='boolean'?force:!paused;showScreen(paused?'pause-panel':null);setGameUI(!paused);}
   function flip(button, enabled){button.classList.toggle('on',enabled);button.setAttribute('aria-pressed',String(enabled));button.querySelector('span').textContent=enabled?'ON':'OFF';}
@@ -153,19 +164,19 @@
     rect(x-r+5,y-r+2,r*2-10,6,palettes[2]);rect(x-r+7,y-r+1,7,4,palettes[3]);rect(x+2,y-r+8,6,3,palettes[2]);
     if(t.seed>.5)rect(x-r+7,y+2,4,3,'#74864a');if(t.seed>.73)rect(x+4,y+5,4,3,'#1d3025');
   }
-  function drawInterior(b,camX,camY){const x=Math.round(b.x-camX),y=Math.round(b.y-camY),w=b.w,h=b.h;
-    rect(x,y,w,h,'#282d27');rect(x+8,y+8,w-16,h-16,'#5f604d');
-    rect(x+11,y+11,w-22,7,'#7b755b');rect(x+11,y+h-18,w-22,7,'#45483b');
-    rect(x+11,y+18,6,h-36,'#44483d');rect(x+w-17,y+18,6,h-36,'#44483d');
-    // floorboards
-    for(let py=y+24;py<y+h-18;py+=18){rect(x+17,py,w-34,2,'#6b6852');rect(x+17,py+7,w-34,1,'#4f503f');}
+  function drawInterior(b,camX,camY){const x=Math.round(b.ix-camX),y=Math.round(b.iy-camY),w=b.iw,h=b.ih;
+    rect(x,y,w,h,'#282d27');rect(x+10,y+10,w-20,h-20,'#5f604d');
+    rect(x+14,y+14,w-28,8,'#7b755b');rect(x+14,y+h-20,w-28,8,'#45483b');
+    rect(x+14,y+22,7,h-42,'#44483d');rect(x+w-21,y+22,7,h-42,'#44483d');
+    // wider floorboards
+    for(let py=y+28;py<y+h-22;py+=20){rect(x+21,py,w-42,2,'#6b6852');rect(x+21,py+8,w-42,1,'#4f503f');}
     // window, table, chairs, cabinet, and door
-    rect(x+27,y+28,34,22,'#343b34');rect(x+30,y+31,28,16,'#718176');rect(x+43,y+31,2,16,'#41483f');rect(x+30,y+38,28,2,'#41483f');
-    rect(x+w-66,y+34,38,18,'#4b4033');rect(x+w-62,y+38,30,10,'#75684f');rect(x+w-57,y+31,3,5,'#b29b69');
-    rect(x+w/2-31,y+h/2-12,62,30,'#6c5138');rect(x+w/2-27,y+h/2-8,54,22,'#80603e');rect(x+w/2-23,y+h/2-4,46,3,'#9a7952');
-    rect(x+w/2-38,y+h/2-9,10,26,'#4c4032');rect(x+w/2+28,y+h/2-9,10,26,'#4c4032');
-    rect(x+w/2-9,y+h-33,18,24,'#292d28');rect(x+w/2-6,y+h-30,12,21,'#76583d');rect(x+w/2+4,y+h-20,2,2,'#cbb275');
-    rect(x+w/2-14,y+h-9,28,5,'#9a8b69');
+    rect(x+32,y+32,44,28,'#343b34');rect(x+35,y+35,38,22,'#718176');rect(x+53,y+35,3,22,'#41483f');rect(x+35,y+46,38,3,'#41483f');
+    rect(x+w-82,y+38,50,24,'#4b4033');rect(x+w-76,y+44,38,12,'#75684f');rect(x+w-70,y+37,4,7,'#b29b69');
+    rect(x+w/2-42,y+h/2-18,84,36,'#6c5138');rect(x+w/2-37,y+h/2-13,74,26,'#80603e');rect(x+w/2-31,y+h/2-7,62,4,'#9a7952');
+    rect(x+w/2-52,y+h/2-12,12,30,'#4c4032');rect(x+w/2+40,y+h/2-12,12,30,'#4c4032');
+    rect(x+w/2-11,y+h-38,22,29,'#292d28');rect(x+w/2-7,y+h-34,14,25,'#76583d');rect(x+w/2+5,y+h-23,3,3,'#cbb275');
+    rect(x+w/2-18,y+h-9,36,6,'#9a8b69');
   }
   function drawBuilding(b,camX,camY){const x=Math.round(b.x-camX),y=Math.round(b.y-camY),{w,h}=b;
     // long hard shadow, warm foundation, cool roof and broken details
@@ -252,7 +263,7 @@
 
   function collides(x,y){const radius=7;
     if(interiorBuilding){
-      const b=interiorBuilding, left=b.x+18, right=b.x+b.w-18, top=b.y+24, bottom=b.y+b.h-18;
+      const b=interiorBuilding, left=b.ix+21, right=b.ix+b.iw-21, top=b.iy+24, bottom=b.iy+b.ih-21;
       if(x-radius<left||x+radius>right||y-radius<top||y+radius>bottom)return true;
       return false;
     }
