@@ -9,7 +9,7 @@
   const lastDirectionTap = Object.create(null);
   let sprintDirection = null;
   const directionForKey = {arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};
-  const doubleTapWindow = 320;
+  const doubleTapWindow = 450;
   const player = { x: 1030, y: 680, speed: 94, facing: 'down', moving: false, walk: 0, character: 'male' };
   const camera = { x: 0, y: 0 };
   let viewW = 480, viewH = 270, scale = 1, started = false, paused = false, selected = 'male', touchEnabled = true, audioEnabled = true;
