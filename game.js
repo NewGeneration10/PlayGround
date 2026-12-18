@@ -107,7 +107,7 @@
     status.classList.toggle('low',percent<=30);
   }
   function saveJourney(){try{localStorage.setItem('lastlight-save',JSON.stringify({x:player.x,y:player.y,character:player.character,health:player.health,maxHealth:player.maxHealth}));}catch(e){}}
-  function beginGame(){started=true;paused=false;player.x=1030;player.y=680;player.health=player.maxHealth;player.walk=0;camera.x=player.x-viewW/2;camera.y=player.y-viewH/2;showScreen(null);setGameUI(true);updateHealth();saveJourney();}
+  function beginGame(){started=true;paused=false;player.x=1030;player.y=680;player.health=player.maxHealth;player.walk=0;camera.x=player.x-viewW/2;camera.y=player.y-viewH/2;showScreen(null);setGameUI(true);updateHealth();updateDoorPrompt();saveJourney();}
   $('new-game').onclick=()=>showScreen('character-select');
   $('continue-game').onclick=()=>{
     if(started){paused=false;showScreen(null);setGameUI(true);return;}
