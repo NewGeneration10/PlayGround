@@ -86,7 +86,9 @@
     if(!interiorBuilding)return;
     const b=interiorBuilding;
     player.x=b.x+b.w/2;
-    player.y=b.y+b.h+32;
+    // Spawn clearly outside the house collision and away from its door so
+    // exiting cannot immediately trap or re-enter the building.
+    player.y=b.y+b.h+58;
     player.facing='down';
     interiorBuilding=null;
     updateDoorPrompt();
