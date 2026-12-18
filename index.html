@@ -66,11 +66,11 @@
       <div class="settings-card"><button class="back-button" id="close-settings"><span>←</span> BACK</button><div class="eyebrow">MAKE YOURSELF AT HOME</div><h2>SETTINGS</h2>
         <div class="setting-row"><div><b>Environmental audio</b><span>Wind &amp; distant ambience · no music</span></div><button class="toggle on" id="audio-toggle" aria-pressed="true"><i></i><span>ON</span></button></div>
         <div class="setting-row"><div><b>Touch controls</b><span>On-screen movement pad</span></div><button class="toggle on" id="touch-toggle" aria-pressed="true"><i></i><span>ON</span></button></div>
-        <p class="settings-note">Use WASD or arrow keys to move. Double-tap and hold a direction to sprint. On mobile, use the directional pad.</p>
+        <div class="controls-guide"><div class="eyebrow">CONTROLS</div><p><b>WASD / ARROW KEYS</b><span>Move</span></p><p><b>DOUBLE-TAP + HOLD</b><span>Sprint</span></p><p><b>Ⅱ / ESC</b><span>Pause</span></p><p><b>E</b><span>Interact</span></p><p><b>D-PAD</b><span>Mobile move</span></p></div>
       </div>
     </section>
 
-    <section class="screen pause-screen" id="pause-panel" hidden><div class="pause-card"><div class="eyebrow">TAKE A BREATH</div><h2>PAUSED</h2><button class="menu-button primary" id="resume-game"><span>Resume</span><b>→</b></button><button class="menu-button" id="return-menu"><span>Main Menu</span><b>↗</b></button></div></section>
+    <section class="screen pause-screen" id="pause-panel" hidden><div class="pause-card"><div class="eyebrow">TAKE A BREATH</div><h2>PAUSED</h2><button class="menu-button primary" id="resume-game"><span>Resume</span><b>→</b></button><button class="menu-button" id="return-menu"><span>Main Menu</span><b>↗</b></button><div class="controls-guide pause-controls"><div class="eyebrow">CONTROLS</div><p><b>WASD / ARROWS</b><span>Move</span></p><p><b>DOUBLE-TAP</b><span>Sprint</span></p><p><b>E</b><span>Interact</span></p><p><b>Ⅱ / ESC</b><span>Pause</span></p></div></div></section>
     <section class="screen inventory-screen" id="inventory-panel" hidden aria-labelledby="inventory-title">
       <div class="inventory-card">
         <button class="back-button" id="close-inventory"><span>×</span> CLOSE</button>
@@ -85,14 +85,10 @@
     <div class="touch-controls" id="touch-controls" hidden aria-label="Touch movement controls">
       <button class="dpad up" data-dir="up" aria-label="Move up">▲</button><button class="dpad left" data-dir="left" aria-label="Move left">◀</button><button class="dpad center" aria-label="Movement controls">✣</button><button class="dpad right" data-dir="right" aria-label="Move right">▶</button><button class="dpad down" data-dir="down" aria-label="Move down">▼</button>
     </div>
-    <div class="game-hint" id="game-hint" hidden>
-      <span class="hint-item"><b>WASD</b><em>MOVE</em></span>
-      <span class="hint-item"><b>2×</b><em>DOUBLE-TAP SPRINT</em></span>
-      <span class="hint-item"><b>Ⅱ</b><em>PAUSE</em></span>
-    </div>
+
     <div class="toast" id="toast" aria-live="polite"></div>
     <div class="corner-label">CEDAR COUNTY <span>·</span> 1997</div>
   </main>
-  <script src="game.js?v=mobile-hud-left-interact-right-1"></script>
+  <script src="game.js?v=controls-moved-menus-1"></script>
 </body>
 </html>

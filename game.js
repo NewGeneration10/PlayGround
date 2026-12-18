@@ -48,7 +48,7 @@
 
   function showScreen(id){ screens.forEach(s=>$(s).hidden=s!==id); }
   function notify(text){const t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100);}
-  function setGameUI(on){$('topbar').hidden=!on;$('game-hint').hidden=!on;$('touch-controls').hidden=!(on&&touchEnabled);}
+  function setGameUI(on){$('topbar').hidden=!on;$('touch-controls').hidden=!(on&&touchEnabled);}
   function nearbyBuilding(){
     if(interiorBuilding)return interiorBuilding;
     let nearest=null, nearestDistance=Infinity;

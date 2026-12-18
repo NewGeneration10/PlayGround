@@ -35,6 +35,14 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .inventory-empty{background:linear-gradient(145deg,rgba(111,132,76,.10),rgba(18,27,21,.18));border-color:rgba(211,223,145,.25)}
 .vignette{background:radial-gradient(ellipse at 50% 43%,transparent 38%,rgba(7,12,9,.38) 100%)}
 
+/* Menu and pause controls guide */
+.controls-guide{margin-top:18px;padding-top:14px;border-top:1px solid rgba(223,226,190,.14)}
+.controls-guide p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0;font-size:9px;color:var(--muted)}
+.controls-guide p b{font-size:8px;color:var(--ink);letter-spacing:.08em}
+.controls-guide p span{text-align:right}
+.pause-controls{width:min(280px,100%);margin:18px auto 0;text-align:left}
+@media(max-width:700px){.controls-guide{margin-top:12px;padding-top:10px}.controls-guide p{margin:5px 0}.pause-controls{margin-top:14px}}
+
 /* Mobile context action: large, thumb-reachable, and clear of the movement pad. */
 .interact-button{position:absolute;z-index:6;right:max(22px,env(safe-area-inset-right));bottom:max(34px,env(safe-area-inset-bottom));width:78px;height:78px;border-radius:50%;border:2px solid rgba(220,229,164,.58);background:linear-gradient(145deg,rgba(96,112,67,.96),rgba(36,52,39,.98));box-shadow:0 8px 22px rgba(5,11,7,.38),inset 0 2px 8px rgba(230,236,185,.12);font:600 12px Oswald,sans-serif;letter-spacing:.08em;color:#f7efd9;touch-action:manipulation;pointer-events:auto;display:grid;place-items:center}
 .interact-button:active{transform:scale(.94);background:#3c5037;color:#e1eaa7}
