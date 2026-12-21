@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with five maps (Main Street, Downtown, Gas Station, Industrial Zone and Motel), opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop. Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 17 kill achievements, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with five maps (Main Street, Downtown, Gas Station, Industrial Zone and Motel), opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop. Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 30 achievements for zombie and boss kills, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -52,6 +52,7 @@ body.touch .use kbd{display:none}
 .ac b{color:var(--bone);font-weight:400;font-size:1.15em}.ac em{font-style:normal;color:#f5c542}
 .ac.got{border-color:#8a6a1c;background:rgba(245,197,66,.09)}.ac:not(.got) svg{opacity:.35;filter:grayscale(1)}.ac:not(.got) b{color:var(--dim)}
 .ac.next{border-color:var(--acc)}
+.acth{grid-column:1/-1;margin:6px 0 0;font-size:clamp(8px,1.5cqi,11px);font-weight:400;color:var(--bone)}.acth:first-child{margin-top:0}
 .rot{display:none}
 @media (orientation:portrait) and (pointer:coarse){.rot{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:var(--bg);font-size:12px;line-height:1.7;color:var(--dim)}.rot b{color:var(--bone);font-size:16px;font-weight:400}.rot svg{width:96px;height:96px;animation:rotp 2.4s ease-in-out infinite}@keyframes rotp{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}}
 .mlist.grid{display:grid;grid-template-columns:1fr 1fr;width:min(100%,520px);gap:4px}
@@ -199,7 +200,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
           <button class="mi" id="charBtn" data-go="chars">Character <b id="charLbl">Survivor</b></button>
           <button class="mi" id="mapBtn" data-go="maps">Map <b id="mapLbl">Main Street</b></button>
           <button class="mi" id="diffBtn">Difficulty <b id="diffLbl">Normal</b></button>
-          <button class="mi" id="achBtn" data-go="achs">Achievements <b id="achLbl">0/17</b></button>
+          <button class="mi" id="achBtn" data-go="achs">Achievements <b id="achLbl">0/30</b></button>
           <button class="mi" data-go="how">How to play</button>
           <button class="mi" data-go="opts">Settings</button>
           <button class="mi" data-go="recs">Records</button>
@@ -852,7 +853,7 @@ const DIFF={
 const freshRec=()=>({best:{easy:0,normal:0,hard:0},wave:{easy:0,normal:0,hard:0},kills:0,games:0});
 /* ---------- save slots ---------- */
 const NSLOT=3,SKEY=n=>'lamplit-save-'+n;
-const freshSave=n=>({v:1,slot:n,created:Date.now(),updated:Date.now(),...freshRec(),ach:{},modeKills:{easy:0,normal:0,hard:0},cheat:'',unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},settings:{muted,shake:shakeOn,diff,map:mapId},run:null});
+const freshSave=n=>({v:1,slot:n,created:Date.now(),updated:Date.now(),...freshRec(),ach:{},modeKills:{easy:0,normal:0,hard:0},modeBosses:{easy:0,normal:0,hard:0},cheat:'',unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},settings:{muted,shake:shakeOn,diff,map:mapId},run:null});
 function readSlot(n){
   for(const k of[SKEY(n),SKEY(n)+'-bak']){try{const o=JSON.parse(localStorage.getItem(k)||'null');
     if(o&&typeof o==='object'&&o.v){const f=freshSave(n);
@@ -860,10 +861,10 @@ function readSlot(n){
       // a hand edit that keeps 'updated' but changes the data is what turns achievements off
       delete o.sig;let seal=null;try{seal=JSON.parse(localStorage.getItem(SEALKEY(k))||'null')}catch(e){}
       if(!seal&&o.cheat===OLDFLAG)o.cheat=''; // flags from the first version of this check were not reliable: lift them once
-      if(seal&&seal.u===o.updated&&seal.h!==sigOf('lamplit|'+JSON.stringify(o))&&!o.cheat)o.cheat=EDITED;return{...f,...o,ach:{...o.ach},modeKills:{...o.modeKills},slot:n,best:{...f.best,...o.best},wave:{...f.wave,...o.wave},maps:{...o.maps},settings:{...f.settings,...o.settings},unlocked:Array.isArray(o.unlocked)?o.unlocked:['survivor']}}}catch(e){}}
+      if(seal&&seal.u===o.updated&&seal.h!==sigOf('lamplit|'+JSON.stringify(o))&&!o.cheat)o.cheat=EDITED;return{...f,...o,ach:{...o.ach},modeKills:{...o.modeKills},modeBosses:{...o.modeBosses},slot:n,best:{...f.best,...o.best},wave:{...f.wave,...o.wave},maps:{...o.maps},settings:{...f.settings,...o.settings},unlocked:Array.isArray(o.unlocked)?o.unlocked:['survivor']}}}catch(e){}}
   return null;
 }
-const blankRec=()=>({...freshRec(),ach:{},modeKills:{},cheat:'',unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},run:null});
+const blankRec=()=>({...freshRec(),ach:{},modeKills:{},modeBosses:{},cheat:'',unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},run:null});
 let ACTIVE=0,REC=blankRec(),saveOK=true;
 function sigOf(str){let a=0x811c9dc5,b=0x1505;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,33)+c+0x5bd1)>>>0}return a.toString(36)+'.'+b.toString(36)+'.ld'}
 const SEALKEY=k=>k.replace('lamplit-save-','lamplit-seal-'),OLDFLAG='the save file was changed outside the game',EDITED='its save file was edited by hand';
@@ -920,40 +921,75 @@ const ACH=[
  [1000000,'One Million Fallen','1,000,000 kills. A city\'s worth of dead, laid to rest.'],
  [2000000,'Humanity\'s Eraser','2,000,000 kills. Not much of the old world left to clear.'],
  [5000000,'Eternal Exterminator','5,000,000 kills. The last shift never really ends.'],
-].map(([k,n,d])=>({id:'k'+k,k,n,d}));
+].map(([k,n,d])=>({id:'k'+k,cat:'kills',k,n,d}));
+// boss kills: a ladder, plus one for a boss downed on each difficulty
+ACH.push(...[
+ [1,'Bigger They Fall','Bring down your first boss.'],
+ [3,'Boss Hunter','Three bosses down. You know the roar before the charge.'],
+ [5,'Heavyweight','Five bosses. You stand your ground when the big ones come.'],
+ [10,'Titan Breaker','Ten bosses. Walls, cars and bullets: you use them all.'],
+ [25,'Nightmare Ender','25 bosses. The worst of the night keeps ending at your feet.'],
+ [50,'Kingslayer of the Dead','50 bosses. The horde keeps sending champions. You keep sending them back.'],
+ [100,'Grave Breaker','100 bosses. The graveyard is running short of giants.'],
+ [250,'Colossus Killer','250 bosses. Size has stopped meaning anything to you.'],
+ [500,'Horde Overlord','500 bosses. Every boss on every street knows who rules here.'],
+ [1000,'The Final Boss','1,000 bosses. They are the ones fighting you now.'],
+].map(([k,n,d])=>({id:'b'+k,cat:'boss',k,n,d})),
+ {id:'beasy',cat:'bmode',diff:'easy',k:1,n:'Easy Prey',d:'Kill a boss on Easy.'},
+ {id:'bnormal',cat:'bmode',diff:'normal',k:1,n:'By the Book',d:'Kill a boss on Normal.'},
+ {id:'bhard',cat:'bmode',diff:'hard',k:1,n:'Against the Odds',d:'Kill a boss on Hard, where the first one comes at wave 5.'},
+);
+const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'}};
 const fmtN=n=>Number(n).toLocaleString('en-US');
-// lifetime kills: every finished shift, plus the shift being played (or saved) right now, which will count when it ends
-function lifeKills(){let k=+REC.kills||0;if(S&&!S.ended&&!S.demo)k+=S.kills;else if(!S&&REC.run)k+=REC.run.kills||0;return k}
-const nextAch=()=>ACH.find(a=>!(REC.ach&&REC.ach[a.id]));
+// lifetime counts: every finished shift, plus the shift being played (or saved) right now, which will count when it ends
+const liveRun=()=>S&&!S.ended&&!S.demo?{kills:S.kills,bosses:S.bosses||0,diff:S.diff}:!S&&REC.run?REC.run:null;
+function lifeKills(){const r=liveRun();return(+REC.kills||0)+(r?r.kills||0:0)}
+function lifeBosses(){const r=liveRun();return(+REC.bosses||0)+(r?r.bosses||0:0)}
+function modeBosses(d){const r=liveRun();return((REC.modeBosses||{})[d]||0)+(r&&r.diff===d?r.bosses||0:0)}
+const achVal=a=>a.cat==='kills'?lifeKills():a.cat==='boss'?lifeBosses():modeBosses(a.diff);
+const nextAch=(cat='kills')=>ACH.find(a=>a.cat===cat&&!(REC.ach&&REC.ach[a.id]));
 const ACHQ=[];let achShowing=0;
 function checkAch(quiet){
-  if(!ACTIVE||REC.cheat)return[];REC.ach=REC.ach||{};const k=lifeKills(),got=[];
-  for(const a of ACH)if(k>=a.k&&!REC.ach[a.id]){REC.ach[a.id]=Date.now();got.push(a)}
+  if(!ACTIVE||REC.cheat)return[];REC.ach=REC.ach||{};const got=[];
+  for(const a of ACH)if(!REC.ach[a.id]&&achVal(a)>=a.k){REC.ach[a.id]=Date.now();got.push(a)}
   if(got.length){if(S&&!S.ended)saveRun();else writeSlot(REC);if(!quiet)for(const a of got)ACHQ.push(a);achPump();syncAchLbl()}
   return got;
 }
 const trophySVG=(c='#f5c542',d='#b88a1c')=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="${c}" d="M3 1h6v1h2v3h-1v1H9v1H8v1H7v1h1v1h1v1H3v-1h1V9h1V8H4V7H3V6H2V5H1V2h2zM2 3v1h1V3zm8 0H9v1h1z"/><path fill="${d}" d="M7 2h1v4H7zM5 9h2v1H5z"/><path fill="#fff6c8" d="M4 2h1v2H4z"/></svg>`;
+// boss achievements get a skull badge in place of the trophy
+const skullSVG=(c='#e8d9ff',d='#6a4580')=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="${c}" d="M3 1h6v1h1v1h1v4h-1v1H9v2H8v1H4v-1H3V8H2V7H1V3h1V2h1z"/><path fill="${d}" d="M3 4h2v2H3zM7 4h2v2H7zM5 7h2v1H5zM4 9h1v1H4zM6 9h1v1H6z"/><path fill="#ff3b2f" d="M4 5h1v1H4zM8 5h1v1H8z"/></svg>`;
+const badge=a=>a.cat==='kills'?trophySVG():skullSVG();
 function achPump(){
   if(achShowing||!ACHQ.length)return;const a=ACHQ.shift(),el=document.getElementById('achPop');if(!el)return;
-  achShowing=1;const nx=nextAch();
-  el.innerHTML=trophySVG()+`<div><em>ACHIEVEMENT UNLOCKED</em><b>${a.n}</b>${a.d}${nx?`<br>Next: ${nx.n} at ${fmtN(nx.k)} kills`:''}</div>`;
+  achShowing=1;const nx=a.cat==='bmode'?null:nextAch(a.cat);
+  el.innerHTML=badge(a)+`<div><em>${a.cat==='kills'?'ACHIEVEMENT UNLOCKED':'BOSS ACHIEVEMENT UNLOCKED'}</em><b>${a.n}</b>${a.d}${nx?`<br>Next: ${nx.n} at ${fmtN(nx.k)} ${ACHCAT[a.cat].unit}`:''}</div>`;
   el.classList.add('on');try{snd('ach')}catch(e){}
   setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{achShowing=0;achPump()},450)},3600);
 }
 function syncAchLbl(){const n=Object.keys(REC.ach||{}).filter(id=>ACH.some(a=>a.id===id)).length,l=document.getElementById('achLbl');if(l)l.textContent=`${n}/${ACH.length}`}
+function nextLine(cat,v){
+  const nx=nextAch(cat),u=ACHCAT[cat].unit;if(!nx)return'<span><b>All of these unlocked.</b></span>';
+  const prev=[...ACH].reverse().find(a=>a.cat===cat&&a.k<nx.k),base=prev?prev.k:0,pr=Math.max(0,Math.min(1,(v-base)/(nx.k-base)));
+  return`<span>Next: <b>${nx.n}</b> at ${fmtN(nx.k)} ${u} · ${fmtN(Math.max(0,nx.k-v))} to go</span><i class="prog" aria-hidden="true"><i style="width:${(pr*100).toFixed(1)}%"></i></i>`;
+}
 function renderAch(head,list){
-  REC.ach=REC.ach||{};const k=lifeKills(),nx=nextAch(),prev=nx?[...ACH].reverse().find(a=>a.k<nx.k):null,n=Object.keys(REC.ach).length;
-  const base=prev?prev.k:0,pr=nx?Math.max(0,Math.min(1,(k-base)/(nx.k-base))):1;
-  const pend=S&&!S.ended?S.kills:(!S&&REC.run?REC.run.kills||0:0);
-  const mk=REC.modeKills||{};
+  REC.ach=REC.ach||{};const k=lifeKills(),bk=lifeBosses(),r=liveRun(),n=Object.keys(REC.ach).filter(id=>ACH.some(a=>a.id===id)).length;
+  const mk=REC.modeKills||{},where=S&&!S.ended?'current':'saved';
   $(head).innerHTML=!ACTIVE?'No save loaded. Pick a save slot to track achievements.':
-    `<span>Lifetime zombie kills, slot ${ACTIVE}</span><span class="big">${fmtN(k)}</span>`+
-    (pend?`<span>${fmtN(REC.kills)} from finished shifts + ${fmtN(pend)} in the ${S&&!S.ended?'current':'saved'} shift</span>`:'')+
-    (nx?`<span>Next: <b>${nx.n}</b> at ${fmtN(nx.k)} kills · ${fmtN(Math.max(0,nx.k-k))} to go</span><i class="prog" aria-hidden="true"><i style="width:${(pr*100).toFixed(1)}%"></i></i>`:'<span><b>Every achievement unlocked.</b></span>')+
-    `<span class="modes"><span>${n} of ${ACH.length} unlocked</span>`+Object.entries(DIFF).map(([d,v])=>`<span>${v.label}: <b>${fmtN(mk[d]||0)}</b></span>`).join('')+`</span>`+
+    `<span>Slot ${ACTIVE} · ${n} of ${ACH.length} achievements unlocked</span>`+
+    `<span>Lifetime zombie kills <span class="big">${fmtN(k)}</span></span>`+
+    (r&&r.kills?`<span>${fmtN(REC.kills)} from finished shifts + ${fmtN(r.kills)} in the ${where} shift</span>`:'')+
+    nextLine('kills',k)+
+    `<span class="modes">`+Object.entries(DIFF).map(([d,v])=>`<span>${v.label}: <b>${fmtN(mk[d]||0)}</b></span>`).join('')+`</span>`+
+    `<span>Lifetime boss kills <span class="big">${fmtN(bk)}</span></span>`+
+    (r&&r.bosses?`<span>${fmtN(REC.bosses||0)} from finished shifts + ${fmtN(r.bosses)} in the ${where} shift</span>`:'')+
+    nextLine('boss',bk)+
+    `<span class="modes">`+Object.entries(DIFF).map(([d,v])=>`<span>${v.label}: <b>${fmtN(modeBosses(d))}</b></span>`).join('')+`</span>`+
     (REC.cheat?`<span class="cheat">Achievement progress is switched off for this slot: ${REC.cheat}</span>`:'');
-  $(list).innerHTML=ACH.map(a=>{const t=REC.ach[a.id],isN=nx&&a.id===nx.id;
-    return `<div class="ac${t?' got':''}${isN?' next':''}">${trophySVG()}<div><b>${a.n}</b><span>${a.d}</span><em>${t?'Unlocked '+fmtDate(t):isN?`${fmtN(k)} / ${fmtN(a.k)} kills`:`Needs ${fmtN(a.k)} kills`}</em></div></div>`}).join('');
+  $(list).innerHTML=Object.entries(ACHCAT).map(([cat,c])=>{
+    const nx=nextAch(cat);
+    return `<h4 class="acth">${c.label}</h4>`+ACH.filter(a=>a.cat===cat).map(a=>{const t=REC.ach[a.id],isN=cat!=='bmode'&&nx&&a.id===nx.id,v=achVal(a);
+      return `<div class="ac${t?' got':''}${isN?' next':''}">${badge(a)}<div><b>${a.n}</b><span>${a.d}</span><em>${t?'Unlocked '+fmtDate(t):cat==='bmode'?`Not yet on ${DIFF[a.diff].label}`:isN?`${fmtN(v)} / ${fmtN(a.k)} ${c.unit}`:`Needs ${fmtN(a.k)} ${c.unit}`}</em></div></div>`}).join('')}).join('');
 }
 checkAch();
 function markCheat(why){if(!ACTIVE||REC.cheat)return;REC.cheat=why||'cheats were used';writeSlot(REC)}
@@ -982,7 +1018,7 @@ function settleRun(r){
   // a saved shift that the player chose to end: its kills now count
   REC.games++;REC.kills+=r.kills||0;REC.bosses=(REC.bosses||0)+(r.bosses||0);REC.waves=(REC.waves||0)+Math.max(0,(r.wave||1)-1);REC.earned=(REC.earned||0)+(r.earned||0);
   if(r.diff&&REC.wave[r.diff]!=null)REC.wave[r.diff]=Math.max(REC.wave[r.diff],r.wave||0);
-  REC.modeKills=REC.modeKills||{};if(r.diff)REC.modeKills[r.diff]=(REC.modeKills[r.diff]||0)+(r.kills||0);
+  REC.modeKills=REC.modeKills||{};REC.modeBosses=REC.modeBosses||{};if(r.diff){REC.modeKills[r.diff]=(REC.modeKills[r.diff]||0)+(r.kills||0);REC.modeBosses[r.diff]=(REC.modeBosses[r.diff]||0)+(r.bosses||0)}
   const mn=MAPS[r.map]?.id;if(mn)REC.maps[mn]=(REC.maps[mn]||0)+1;
   REC.run=null;
 }
@@ -1175,7 +1211,7 @@ function blood(x,y,n,spd=50,col){
 }
 function killZ(z,i){
   const d=ZT[z.type];
-  S.Z.splice(i,1);S.score+=d.pts;S.kills++;if(!S.demo)checkAch();if(z.type==='boss')S.bosses=(S.bosses||0)+1;earn(CASH[z.type],z.x,z.y-8);
+  S.Z.splice(i,1);S.score+=d.pts;S.kills++;if(z.type==='boss')S.bosses=(S.bosses||0)+1;if(!S.demo)checkAch();earn(CASH[z.type],z.x,z.y-8);
   blood(z.x,z.y,z.type==='boss'?60:z.type==='brute'?26:14,z.type==='boss'?110:70);
   const sp=SPR[z.type],sc=d.sc||1;
   gx.globalAlpha=.85;gx.drawImage(sp.d,R(z.x-sp.w0*sc/2),R(z.y-sp.h0*sc/2+2),sp.w0*sc,sp.h0*sc);gx.globalAlpha=1;
