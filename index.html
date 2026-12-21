@@ -86,6 +86,12 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
 .cards img{image-rendering:pixelated;flex:none;width:30px;height:36px;object-fit:contain}
 .recs{display:grid;grid-template-columns:auto auto auto;gap:6px 22px;font-size:clamp(9px,1.8cqi,12px);line-height:1.5;text-align:left}
 .recs span{color:var(--dim)}.recs b{font-weight:400;color:var(--acc)}
+@container (max-width:560px){
+  .ov{position:static;background:#1d0709;border-top:3px solid #000;padding:14px 10px 18px;overflow:visible;gap:10px}
+  .ov h2,.ov h2.logo{font-size:24px}
+  .mlist{width:100%}
+  .maps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .banner{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:clamp(14px,3vw,28px);color:var(--bone);text-shadow:3px 3px 0 #000;pointer-events:none;line-height:1.4}
 .banner small{display:block;font-size:.45em;color:var(--acc)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:8px;color:var(--dim);margin-top:10px;line-height:1.8}
@@ -119,8 +125,8 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
         <p class="tag">Night shift. One street. Too many dead.</p>
         <nav class="mlist" aria-label="Main menu">
           <button class="mi go" id="play">Start shift</button>
-          <button class="mi" id="diffBtn">Difficulty <b id="diffLbl">Normal</b></button>
           <button class="mi" id="mapBtn" data-go="maps">Map <b id="mapLbl">Main Street</b></button>
+          <button class="mi" id="diffBtn">Difficulty <b id="diffLbl">Normal</b></button>
           <button class="mi" data-go="how">How to play</button>
           <button class="mi" data-go="opts">Settings</button>
           <button class="mi" data-go="recs">Records</button>
