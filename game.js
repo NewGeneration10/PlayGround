@@ -50,7 +50,7 @@
   function newGame(){
     game={running:true,paused:false,over:false,won:false,elapsed:0,duration:180,kills:0,wave:1,spawnClock:2,shake:0,
       player:{x:0,y:0,dx:0,dy:1,hp:100,stamina:100,swing:0,cooldown:0,invuln:0,step:0},
-      zombies:[],loot:[],particles:[],decor:[],solids:solidRects(),joy:{x:0,y:0},sprinting:false};
+      zombies:[],loot:[],particles:[],decor:[],solids:solidRects(),joy:{x:0,y:0},sprinting:false,swings:0,sprintHeld:false,attackHeld:false};
     for(let i=0;i<38;i++){
       const x=rand(-470,470),y=rand(-350,350);
       if(Math.hypot(x,y)<75||inSolid(x,y,16))continue;
@@ -58,10 +58,14 @@
       game.decor.push({x,y,kind,seed:Math.random(),size:rand(.8,1.35)});
     }
     for(let i=0;i<3;i++) spawnLoot(rand(-230,230),rand(-170,170));
-    ui.title.hidden=true;ui.end.hidden=true;ui.pause.hidden=true;ui.top.hidden=false;ui.status.hidden=false;ui.objective.hidden=false;ui.hint.hidden=isTouch();ui.mobile.hidden=false;ui.bottom.hidden=true;
+    ui.title.hidden=true;ui.end.hidden=true;ui.pause.hidden=true;ui.top.hidden=false;ui.status.hidden=false;ui.objective.hidden=false;ui.hint.hidden=coarse();ui.mobile.hidden=false;ui.bottom.hidden=true;
+    $('pause-hint').textContent=coarse()?'TAP BACK TO IT TO RESUME':'PRESS ESC TO RESUME';
+    resetInput();
     updateHud(); toast('THE RADIO GOES QUIET. HOLD UNTIL DAWN.');
   }
   function isTouch(){return ('ontouchstart'in window)||navigator.maxTouchPoints>0;}
+  // Primary input device: a finger (phones/tablets/touchscreens), not a mouse.
+  function coarse(){return matchMedia('(pointer:coarse)').matches;}
   function spawnLoot(x,y){for(let i=0;i<6&&inSolid(x,y,8);i++){x+=rand(-30,30);y+=rand(-30,30);}if(inSolid(x,y,8))return;game.loot.push({x,y,phase:rand(0,6.2),taken:false});}
   function spawnZombie(){
     const angle=rand(0,Math.PI*2),dist=Math.max(W,H)*.65+rand(25,95);
@@ -78,6 +82,9 @@
     $('kills').textContent=game.kills;
   }
   function toast(message){ui.toast.textContent=message;ui.toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>ui.toast.classList.remove('show'),2100);}
+  // A toast must never sit on top of an overlay card (visible in landscape,
+  // where the pause card reaches up into the toast's row).
+  function hideToast(){clearTimeout(toastTimer);ui.toast.classList.remove('show');}
 
   function update(dt){
     if(!game||!game.running||game.paused)return;
@@ -86,13 +93,18 @@
     let ix=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0)+game.joy.x;
     let iy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0)+game.joy.y;
     const mag=Math.hypot(ix,iy);if(mag>1){ix/=mag;iy/=mag;}
-    game.sprinting=(keys.has('shift')||game.sprinting)&&p.stamina>2&&mag>.1;
+    // sprintHeld is the raw input intent (RUN button or Shift). Keeping it
+    // separate from game.sprinting means pausing movement mid-hold no longer
+    // destroys the held state — it resumes as soon as you move again.
+    game.sprinting=(game.sprintHeld||keys.has('shift'))&&p.stamina>2&&mag>.1;
     if(game.sprinting){p.stamina=Math.max(0,p.stamina-25*dt);}else p.stamina=Math.min(100,p.stamina+14*dt);
     const speed=game.sprinting?58:37;
     p.x+=ix*speed*dt;p.y+=iy*speed*dt;p.step+=Math.hypot(ix,iy)*dt*(game.sprinting?15:10);
     resolveSolid(p);
     if(mag>.1){p.dx=ix;p.dy=iy;}
     p.cooldown=Math.max(0,p.cooldown-dt);p.swing=Math.max(0,p.swing-dt);p.invuln=Math.max(0,p.invuln-dt);
+    // Holding SWING (button or Space) re-fires at the cooldown rate.
+    if(game.attackHeld)attack();
     game.spawnClock-=dt;
     const maxAlive=Math.min(18,4+game.wave*2);
     if(game.spawnClock<=0&&game.zombies.filter(z=>!z.dead).length<maxAlive){spawnZombie();game.spawnClock=Math.max(.65,2.1-game.wave*.12);}
@@ -115,19 +127,19 @@
   function attack(){
     if(!game||game.paused||game.over)return;
     const p=game.player;if(p.cooldown>0)return;
-    p.cooldown=.42;p.swing=.22;
+    p.cooldown=.42;p.swing=.22;game.swings=(game.swings||0)+1;
     let hit=false;
     for(const z of game.zombies){if(z.dead)continue;const dx=z.x-p.x,dy=z.y-p.y,d=Math.hypot(dx,dy);const dot=(dx*p.dx+dy*p.dy)/(d||1);
       if(d<27&&dot>-.22){z.hp--;z.hit=.14;hit=true;burst(z.x,z.y,'#cb7455',5);if(z.hp<=0){z.dead=true;game.kills++;if(game.kills%4===0)spawnLoot(z.x,z.y);}}}
     if(hit){game.shake=2;}
   }
   function burst(x,y,color,n){for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),v=rand(8,38);game.particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,color,life:rand(.14,.42),max:.42});}}
-  function finish(won){game.running=false;game.over=true;game.won=won;ui.end.hidden=false;ui.top.hidden=true;ui.status.hidden=true;ui.objective.hidden=true;ui.mobile.hidden=true;ui.hint.hidden=true;ui.bottom.hidden=true;
+  function finish(won){game.running=false;game.over=true;game.won=won;resetInput();hideToast();ui.end.hidden=false;ui.top.hidden=true;ui.status.hidden=true;ui.objective.hidden=true;ui.mobile.hidden=true;ui.hint.hidden=true;ui.bottom.hidden=true;
     $('end-title').innerHTML=won?'YOU MADE IT<br /><em>TO THE LIGHT</em>':'THE NIGHT<br /><em>CLAIMS YOU</em>';
     $('end-copy').textContent=won?'The rescue flare burns over Black Creek. You are still breathing.':'There are no more radio calls.';
     $('final-kills').textContent=game.kills;const sec=Math.floor(game.elapsed);$('final-time').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
   }
-  function togglePause(){if(!game||game.over)return;game.paused=!game.paused;ui.pause.hidden=!game.paused;}
+  function togglePause(){if(!game||game.over)return;game.paused=!game.paused;ui.pause.hidden=!game.paused;if(game.paused)hideToast();}
 
   function hash(x,y){let n=(x*374761393+y*668265263)|0;n=(n^(n>>>13))*1274126177;return((n^(n>>>16))>>>0)/4294967295;}
   function box(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));}
@@ -232,20 +244,69 @@
     box(W*.25,H*.45-12,12,7,'rgba(234,167,87,.23)');
   }
 
-  document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys.add(k);if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k===' '&&!e.repeat)attack();if(k==='escape')togglePause();});
-  document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+  // ---------- input layer ----------
+  // Pointer Events drive every modern browser; the Touch Events branch keeps
+  // older mobile WebKit (no window.PointerEvent) working as a real fallback.
+  const hasPE=!!window.PointerEvent;
+  let atkPointer=null,sprintPointer=null;
+
+  document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys.add(k);if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k===' '){if(game)game.attackHeld=true;attack();}if(k==='escape')togglePause();});
+  document.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(e.key===' '&&game)game.attackHeld=false;});
+
   $('start-btn').addEventListener('click',newGame);$('restart-btn').addEventListener('click',newGame);$('resume-btn').addEventListener('click',togglePause);
-  $('attack-btn').addEventListener('pointerdown',e=>{e.preventDefault();attack();});
+  $('pause-btn').addEventListener('click',togglePause);
+
+  // Hold-to-activate helper. Releasing is tracked by pointer id so lifting one
+  // finger never releases an action another finger is still holding.
+  function bindHold(el,down,up){
+    if(hasPE){
+      el.addEventListener('pointerdown',e=>{e.preventDefault();down(e.pointerId);});
+      const end=e=>up(e.pointerId);
+      ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,end));
+      // Lifted outside the button (or outside the window) must still release.
+      document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+    }else{
+      let id=null;
+      el.addEventListener('touchstart',e=>{e.preventDefault();const t=e.changedTouches[0];id=t.identifier;down(id);},{passive:false});
+      const end=e=>{for(const t of e.changedTouches)if(t.identifier===id){const was=id;id=null;up(was);}};
+      document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
+    }
+  }
+  function releaseAttack(id){if(atkPointer!==null&&id===atkPointer){atkPointer=null;if(game)game.attackHeld=false;}}
+  function releaseSprint(id){if(sprintPointer!==null&&id===sprintPointer){sprintPointer=null;if(game)game.sprintHeld=false;}}
+
+  // SWING: first press swings at once, holding keeps swinging on cooldown.
+  bindHold($('attack-btn'),id=>{atkPointer=id;if(game)game.attackHeld=true;attack();},releaseAttack);
+  bindHold($('sprint-btn'),id=>{sprintPointer=id;if(game)game.sprintHeld=true;},releaseSprint);
+
   const joy=$('joystick'),knob=$('joy-knob');let joyPointer=null;
-  joy.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);moveJoy(e);});
-  joy.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)moveJoy(e);});
   function moveJoy(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.34,d=Math.hypot(dx,dy),scale=d>max?max/d:1;const x=dx*scale,y=dy*scale;knob.style.transform=`translate(${x}px,${y}px)`;if(game)game.joy={x:x/max,y:y/max};}
   function releaseJoy(){joyPointer=null;knob.style.transform='';if(game)game.joy={x:0,y:0};}
-  joy.addEventListener('pointerup',releaseJoy);joy.addEventListener('pointercancel',releaseJoy);joy.addEventListener('lostpointercapture',releaseJoy);
-  const sprint=$('sprint-btn');sprint.addEventListener('pointerdown',e=>{e.preventDefault();if(game)game.sprinting=true;});['pointerup','pointercancel','lostpointercapture'].forEach(type=>sprint.addEventListener(type,()=>{if(game)game.sprinting=false;}));
+  if(hasPE){
+    joy.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;try{joy.setPointerCapture(e.pointerId);}catch(_){}moveJoy(e);});
+    const end=e=>{if(joyPointer!==null&&e.pointerId===joyPointer)releaseJoy();};
+    joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);joy.addEventListener('lostpointercapture',end);
+    document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+    // Document-level move keeps the stick tracking if pointer capture is lost.
+    document.addEventListener('pointermove',e=>{if(joyPointer!==null&&e.pointerId===joyPointer)moveJoy(e);});
+  }else{
+    joy.addEventListener('touchstart',e=>{e.preventDefault();const t=e.changedTouches[0];joyPointer=t.identifier;moveJoy(t);},{passive:false});
+    document.addEventListener('touchmove',e=>{if(joyPointer===null)return;for(const t of e.changedTouches)if(t.identifier===joyPointer)moveJoy(t);},{passive:false});
+    const end=e=>{for(const t of e.changedTouches)if(t.identifier===joyPointer)releaseJoy();};
+    document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
+  }
+
+  // Losing focus mid-game (app switch, tab change, alt-tab) would otherwise
+  // leave keys and buttons stuck down.
+  function resetInput(){keys.clear();atkPointer=null;sprintPointer=null;if(game){game.attackHeld=false;game.sprintHeld=false;game.sprinting=false;}releaseJoy();}
+  addEventListener('blur',resetInput,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){resetInput();if(game&&game.running&&!game.over&&!game.paused)togglePause();}});
+
+  // Long-press on a touch screen pops the browser's context menu over the HUD.
+  document.querySelector('.game-shell').addEventListener('contextmenu',e=>e.preventDefault());
   let previous=performance.now();
   function frame(now){const dt=Math.min(.05,(now-previous)/1000);previous=now;update(dt);requestAnimationFrame(frame);}
   requestAnimationFrame(frame);render();
   // Read-only state hook for automated smoke tests / debugging.
-  Object.defineProperty(window,'__lastLight',{get:()=>game?{player:{x:game.player.x,y:game.player.y,hp:game.player.hp},solids:game.solids.map(s=>({...s})),zombies:game.zombies.map(z=>({x:z.x,y:z.y})),kills:game.kills}:null});
+  Object.defineProperty(window,'__lastLight',{get:()=>game?{player:{x:game.player.x,y:game.player.y,hp:game.player.hp,stamina:game.player.stamina},solids:game.solids.map(s=>({...s})),zombies:game.zombies.map(z=>({x:z.x,y:z.y})),kills:game.kills,sprinting:game.sprinting,swings:game.swings||0,paused:game.paused,joy:{...game.joy}}:null});
 })();
