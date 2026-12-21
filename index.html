@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Graveshift</title>
-<meta name="claude:search" content="Graveshift is a top-down pixel-art zombie shooter played in the browser. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. A retro arcade twin-stick survival game in a blood-red cabinet frame.">
+<meta name="claude:search" content="Graveshift is a top-down pixel-art zombie shooter played in the browser, opening on a main menu with difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. A retro arcade twin-stick survival game in a blood-red cabinet frame.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -31,20 +31,43 @@ h1 small{font-size:11px;color:var(--acc);margin-left:10px;text-shadow:none;lette
 canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;display:block;touch-action:none;cursor:crosshair}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;line-height:1.6;background:rgba(20,4,8,.72);padding:16px}
 .ov[hidden]{display:none}
-.ov h2{font-size:clamp(18px,4vw,38px);margin:0;color:var(--bone);text-shadow:3px 3px 0 #000;font-weight:400}
-.ov p{margin:0;font-size:clamp(8px,1.3vw,11px);color:var(--dim);max-width:52ch}
+.ov h2{font-size:clamp(18px,5cqi,38px);margin:0;color:var(--bone);text-shadow:3px 3px 0 #000;font-weight:400}
+.ov p{margin:0;font-size:clamp(8px,1.7cqi,11px);color:var(--dim);max-width:52ch}
 .tp{display:none}body.touch .tp{display:block}body.touch .kp{display:none}
 .case:fullscreen{display:flex;flex-direction:column;justify-content:center;border:0;overflow:auto}
 .case:fullscreen .screen{width:min(100%,calc((100vh - 130px)*16/9));margin:0 auto}
 .ov p b{color:var(--acc);font-weight:400}
-.btn{font:inherit;font-size:13px;background:var(--acc);color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px 20px;min-height:44px;cursor:pointer}
+.btn{display:none;font:inherit;font-size:13px;background:var(--acc);color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px 20px;min-height:44px;cursor:pointer}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.ov{overflow:auto;justify-content:safe center}
+.screen{container-type:inline-size}
+.ov.menu{background:radial-gradient(closest-side,rgba(20,4,8,.78),rgba(20,4,8,.3))}
+.ov h2.logo{font-size:clamp(22px,8cqi,60px);text-shadow:4px 4px 0 #6e0d10,7px 7px 0 #000}
+.tag{color:var(--acc)!important}
+.view{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.view[hidden]{display:none}
+.ov h3{margin:0;font-size:clamp(13px,3cqi,20px);font-weight:400;text-shadow:3px 3px 0 #000}
+.mlist{display:flex;flex-direction:column;gap:3px;width:min(100%,320px)}
+.mi{font:inherit;font-size:clamp(10px,2cqi,13px);color:var(--bone);background:rgba(0,0,0,.35);border:2px solid transparent;padding:8px 12px;min-height:40px;cursor:pointer;line-height:1.4}
+.mi b{color:var(--acc);font-weight:400;margin-left:6px}
+.mi:hover,.mi:focus-visible{border-color:var(--acc);outline:none}
+.mi:hover::before,.mi:focus-visible::before{content:"\25B6  ";color:var(--acc)}
+.mi.go{background:var(--acc);color:#111;box-shadow:4px 4px 0 #000;margin-bottom:6px}
+.mi.go:hover,.mi.go:focus-visible{border-color:var(--bone)}
+.mi.go:hover::before,.mi.go:focus-visible::before{color:#111}
+.hint{min-height:1.6em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px;width:min(100%,640px);text-align:left}
+.cards div{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.35);padding:6px 8px;font-size:clamp(8px,1.6cqi,10px);line-height:1.6;color:var(--dim)}
+.cards b{color:var(--bone);font-weight:400;display:block}
+.cards img{image-rendering:pixelated;flex:none;width:30px;height:36px;object-fit:contain}
+.recs{display:grid;grid-template-columns:auto auto auto;gap:6px 22px;font-size:clamp(9px,1.8cqi,12px);line-height:1.5;text-align:left}
+.recs span{color:var(--dim)}.recs b{font-weight:400;color:var(--acc)}
 .banner{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:clamp(14px,3vw,28px);color:var(--bone);text-shadow:3px 3px 0 #000;pointer-events:none;line-height:1.4}
 .banner small{display:block;font-size:.45em;color:var(--acc)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:8px;color:var(--dim);margin-top:10px;line-height:1.8}
 .foot b{color:var(--bone);font-weight:400}
 .mute{font:inherit;font-size:8px;color:var(--bone);background:none;border:2px solid #5e1a20;padding:6px 8px;cursor:pointer;min-height:32px}
-@media(max-height:540px){main{width:min(100%,calc((100vh - 104px)*16/9 + 28px));padding:4px 8px}h1,.foot>div{display:none}.case{padding:6px}.hud{margin-bottom:6px;gap:6px 12px;font-size:9px}.hud span{margin-bottom:2px}.slots button{min-height:40px;min-width:0;padding:4px 6px;font-size:8px}.foot{margin-top:4px}.hud{flex-wrap:nowrap}.hp{flex:1 1 60px}.stat b{font-size:11px}.slots{gap:4px}}
+@media(max-height:540px){.tag{display:none}.ov{gap:8px}.view{gap:6px}.mi{min-height:36px;padding:5px 10px}.ov h2,.ov h2.logo{font-size:22px}.mlist{display:grid;grid-template-columns:1fr 1fr;width:min(100%,460px)}.mlist .go{grid-column:1/-1;margin-bottom:2px}.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cards div{padding:3px 6px}.cards img{width:20px;height:24px}main{width:min(100%,calc((100vh - 104px)*16/9 + 28px));padding:4px 8px}h1,.foot>div{display:none}.case{padding:6px}.hud{margin-bottom:6px;gap:6px 12px;font-size:9px}.hud span{margin-bottom:2px}.slots button{min-height:40px;min-width:0;padding:4px 6px;font-size:8px}.foot{margin-top:4px}.hud{flex-wrap:nowrap}.hp{flex:1 1 60px}.stat b{font-size:11px}.slots{gap:4px}}
 @media(max-width:600px){main{padding:8px}.case{padding:6px}.hud{gap:8px 10px}.slots button{min-width:56px;padding:6px}}
 </style>
 </head>
@@ -62,22 +85,59 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
   <div class="screen">
     <canvas id="c" width="320" height="180"></canvas>
     <div class="banner" id="ban"></div>
-    <div class="ov" id="ovStart">
-      <h2>Graveshift</h2>
-      <p>The dead are coming up the street. Survive every wave, grab the supplies they drop, and watch for the big ones every fifth wave.</p>
-      <p class="kp"><b>WASD</b> move · <b>Mouse</b> aim · <b>Click</b> shoot · <b>1 2 3</b> or <b>Q</b> swap gun · <b>P</b> pause</p>
-      <p class="tp"><b>Left thumb</b> anywhere on the left half moves · <b>Right thumb</b> drag to aim, push further to fire · tap a gun to swap</p>
-      <button class="btn" id="play">Start shift</button>
+    <div class="ov menu" id="ovStart">
+      <div class="view" data-v="main">
+        <h2 class="logo">Graveshift</h2>
+        <p class="tag">Night shift. One street. Too many dead.</p>
+        <nav class="mlist" aria-label="Main menu">
+          <button class="mi go" id="play">Start shift</button>
+          <button class="mi" id="diffBtn">Difficulty <b id="diffLbl">Normal</b></button>
+          <button class="mi" data-go="how">How to play</button>
+          <button class="mi" data-go="opts">Settings</button>
+          <button class="mi" data-go="recs">Records</button>
+        </nav>
+        <p class="hint" id="diffDesc"></p>
+      </div>
+      <div class="view" data-v="how" hidden>
+        <h3>How to play</h3>
+        <p class="kp"><b>WASD</b> move · <b>Mouse</b> aim · <b>Click</b> or <b>Space</b> shoot<br><b>1 2 3</b>, <b>Q</b> or wheel swap gun · <b>P</b> pause · <b>M</b> mute</p>
+        <p class="tp"><b>Left thumb</b> on the left half moves · <b>Right thumb</b> drag to aim, push further to fire · tap a gun to swap</p>
+        <div class="cards" id="howList"></div>
+        <button class="mi back">Back</button>
+      </div>
+      <div class="view" data-v="opts" hidden>
+        <h3>Settings</h3>
+        <nav class="mlist" aria-label="Settings">
+          <button class="mi" id="optSound">Sound <b>On</b></button>
+          <button class="mi" id="optShake">Screen shake <b>On</b></button>
+          <button class="mi back">Back</button>
+        </nav>
+      </div>
+      <div class="view" data-v="recs" hidden>
+        <h3>Records</h3>
+        <div class="recs" id="recs"></div>
+        <nav class="mlist" aria-label="Records">
+          <button class="mi" id="resetRecs">Reset records</button>
+          <button class="mi back">Back</button>
+        </nav>
+      </div>
     </div>
     <div class="ov" id="ovPause" hidden>
       <h2>Paused</h2>
       <p id="pauseMsg">Catch your breath.</p>
-      <button class="btn" id="resume">Resume</button>
+      <nav class="mlist" aria-label="Pause menu">
+        <button class="mi go" id="resume">Resume</button>
+        <button class="mi" id="restart">Restart</button>
+        <button class="mi" id="quit">Main menu</button>
+      </nav>
     </div>
     <div class="ov" id="ovOver" hidden>
       <h2>You got bit</h2>
       <p id="overMsg"></p>
-      <button class="btn" id="again">Play again</button>
+      <nav class="mlist" aria-label="Game over menu">
+        <button class="mi go" id="again">Play again</button>
+        <button class="mi" id="quit2">Main menu</button>
+      </nav>
     </div>
   </div>
   <div class="foot">
@@ -220,17 +280,32 @@ const ZT={
 };
 
 /* ---------- state ---------- */
-let S,state='title',best=0,muted=false,last=0,t=0,camX=160,camY=110,shake=0,banT=0;
-try{best=+localStorage.getItem('graveshift-best')||0}catch(e){}
+let S,state='title',muted=false,shakeOn=true,diff='normal',view='main',last=0,t=0,camX=160,camY=110,shake=0,banT=0;
+const DIFF={
+  easy:{label:'Easy',n:.75,hp:.75,spd:.85,dmg:.6,desc:'Fewer, slower, softer zombies.'},
+  normal:{label:'Normal',n:1,hp:1,spd:1,dmg:1,desc:'The shift as intended.'},
+  hard:{label:'Hard',n:1.3,hp:1.25,spd:1.15,dmg:1.4,desc:'More of them, faster, and they bite harder.'},
+};
+const freshRec=()=>({best:{easy:0,normal:0,hard:0},wave:{easy:0,normal:0,hard:0},kills:0,games:0});
+let REC=freshRec();
+try{
+  const o=JSON.parse(localStorage.getItem('graveshift-rec')||'null');
+  if(o)REC={...REC,...o,best:{...REC.best,...o.best},wave:{...REC.wave,...o.wave}};
+  else REC.best.normal=+localStorage.getItem('graveshift-best')||0;
+  const c=JSON.parse(localStorage.getItem('graveshift-cfg')||'null');
+  if(c){muted=!!c.muted;shakeOn=c.shake!==false;if(DIFF[c.diff])diff=c.diff}
+}catch(e){}
+const saveRec=()=>{try{localStorage.setItem('graveshift-rec',JSON.stringify(REC))}catch(e){}};
+const saveCfg=()=>{try{localStorage.setItem('graveshift-cfg',JSON.stringify({muted,shake:shakeOn,diff}))}catch(e){}};
 function newGame(wave=1){
   buildWorld();
   S={P:{x:320,y:200,r:3.5,hp:100,inv:0,cd:0,cur:'pistol',own:{pistol:1,smg:0,shotgun:0},ammo:{smg:0,shotgun:0},walkT:0,moving:0,a:0},
-     Z:[],B:[],FX:[],PK:[],L:[],score:0,wave:wave,queue:[],spawnT:0,inter:2.2,kills:0};
+     Z:[],B:[],FX:[],PK:[],L:[],score:0,wave:wave,diff,ended:false,queue:[],spawnT:0,inter:2.2,kills:0};
   planWave();
 }
 function planWave(){
   const w=S.wave,q=[];
-  const n=6+w*3;
+  const n=Math.round((6+w*3)*DIFF[S.diff].n);
   for(let i=0;i<n;i++){
     const r=Math.random();
     q.push(w>=3&&r<Math.min(.08+w*.015,.22)?'brute':w>=2&&r<Math.min(.3+w*.03,.55)?'runner':'walker');
@@ -274,6 +349,16 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)&&state==='play')e.preventDefault();
   keys.add(k);
+  if(state!=='play'){
+    const ov=[...document.querySelectorAll('.ov')].find(o=>!o.hidden);
+    if(ov&&(k==='arrowdown'||k==='arrowup')){
+      e.preventDefault();const items=[...ov.querySelectorAll('button')].filter(b=>b.offsetParent);
+      let i=items.indexOf(document.activeElement);i=i<0?0:(i+(k==='arrowdown'?1:items.length-1))%items.length;
+      items[i].focus();snd('click');return;
+    }
+    if(state==='title'&&document.activeElement?.id==='diffBtn'&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();cycleDiff(k==='arrowright'?1:-1);return}
+    if(state==='title'&&view!=='main'&&(k==='escape'||k==='backspace')){menuView('main');return}
+  }
   if(state==='play'){
     if(k==='1')swap('pistol');if(k==='2')swap('smg');if(k==='3')swap('shotgun');if(k==='q')cycle(1);
     if(k==='p'||k==='escape')pause(true);
@@ -314,8 +399,8 @@ function spawnZ(type){
     const side=Math.floor(Math.random()*4);
     x=side===0?8:side===1?WW-8:rnd(8,WW-8);y=side===2?8:side===3?WH-8:rnd(8,WH-8);tries++;
   }while((Math.hypot(x-P.x,y-P.y)<170||inOb(x,y))&&tries<30);
-  const d=ZT[type],hpScale=1+Math.max(0,S.wave-4)*.08;
-  S.Z.push({type,x,y,r:d.r,hp:Math.ceil(d.hp*hpScale),max:Math.ceil(d.hp*hpScale),spd:d.spd*rnd(.88,1.12)*(1+Math.min(S.wave,15)*.015),flash:0,face:1,wt:rnd(0,1),side:Math.random()<.5?1:-1,stuck:0,kx:0,ky:0,atk:0});
+  const d=ZT[type],D=DIFF[S.diff],hpScale=(1+Math.max(0,S.wave-4)*.08)*D.hp;
+  S.Z.push({type,x,y,r:d.r,hp:Math.ceil(d.hp*hpScale),max:Math.ceil(d.hp*hpScale),spd:d.spd*D.spd*rnd(.88,1.12)*(1+Math.min(S.wave,15)*.015),flash:0,face:1,wt:rnd(0,1),side:Math.random()<.5?1:-1,stuck:0,kx:0,ky:0,atk:0});
 }
 function fire(){
   const P=S.P,g=GUNS[P.cur];
@@ -354,7 +439,7 @@ function killZ(z,i){
 }
 function hurt(dmg,fx,fy){
   const P=S.P;if(P.inv>0)return;
-  P.hp-=dmg;P.inv=.7;shake=Math.max(shake,4);snd('hurt');blood(P.x,P.y,10,60);
+  P.hp-=Math.round(dmg*DIFF[S.diff].dmg);P.inv=.7;shake=Math.max(shake,4);snd('hurt');blood(P.x,P.y,10,60);
   const d=Math.hypot(P.x-fx,P.y-fy)||1;P.x+=(P.x-fx)/d*5;P.y+=(P.y-fy)/d*5;pushOut(P);
   if(P.hp<=0){P.hp=0;gameOver()}
   hud(true);
@@ -458,12 +543,12 @@ function render(){
   if(P&&state!=='title'){tx=P.x-W/2;ty=P.y-H/2}else{tx=160+Math.sin(t*.15)*150;ty=110+Math.cos(t*.11)*90}
   camX+=(tx-camX)*.2;camY+=(ty-camY)*.2;
   camX=clamp(camX,0,WW-W);camY=clamp(camY,0,WH-H);
-  const sx=shake>0?rnd(-shake,shake):0,sy=shake>0?rnd(-shake,shake):0;
+  const sk=shakeOn?shake:0,sx=sk>0?rnd(-sk,sk):0,sy=sk>0?rnd(-sk,sk):0;
   const ox=R(camX+sx),oy=R(camY+sy);
   cx.fillStyle='#000';cx.fillRect(0,0,W,H);
   cx.drawImage(ground,-ox,-oy);
   cx.drawImage(props,-ox,-oy);
-  if(!S){lightLayer(null,ox,oy);return}
+  if(!S){drawDemo(ox,oy);return}
 
   // pickups
   for(const k of S.PK){
@@ -509,7 +594,12 @@ function render(){
   lightLayer(P,ox,oy);
 
   // glowing eyes & pickup glints over the dark
-  for(const z of S.Z){
+  drawEyes(S.Z,ox,oy);
+  for(const k of S.PK){if(Math.floor(t*3+k.x)%3===0){cx.fillStyle='#fff';cx.fillRect(R(k.x-ox)+2,R(k.y-oy)-4,1,1)}}
+  drawHud2(P,ox,oy);
+}
+function drawEyes(list,ox,oy){
+  for(const z of list){
     const d=ZT[z.type],sc=d.sc||1,sp=SPR[z.type];
     const ex=R(z.x-ox-sp.w0*sc/2),ey=R(z.y-oy-sp.h0*sc/2)+2*sc;
     cx.fillStyle=z.type==='runner'||z.type==='boss'?'#ffdf3b':'#ff3b2f';
@@ -517,7 +607,26 @@ function render(){
     const fe=z.face<0;
     cx.fillRect(ex+(fe?sp.w0-1-e1:e1)*sc,ey,sc,sc);cx.fillRect(ex+(fe?sp.w0-1-e2:e2)*sc,ey,sc,sc);
   }
-  for(const k of S.PK){if(Math.floor(t*3+k.x)%3===0){cx.fillStyle='#fff';cx.fillRect(R(k.x-ox)+2,R(k.y-oy)-4,1,1)}}
+}
+const DEMO=[];
+function demoInit(){
+  DEMO.length=0;
+  for(let i=0;i<16;i++){const type=i%8===0?'brute':i%3===0?'runner':'walker',f=Math.random()<.5?1:-1;
+    DEMO.push({type,x:rnd(0,WW),y:rnd(24,WH-24),face:f,wt:rnd(0,2),spd:ZT[type].spd*.7*f})}
+}
+function demoUpdate(dt){
+  for(const z of DEMO){z.x+=z.spd*dt;z.y+=Math.sin(t*.8+z.wt)*4*dt;z.wt+=dt*Math.abs(z.spd)/20;
+    if(z.x<-24)z.x=WW+24;else if(z.x>WW+24)z.x=-24}
+}
+function drawDemo(ox,oy){
+  const zs=DEMO.slice().sort((a,b)=>a.y-b.y);
+  for(const z of zs){const sp=SPR[z.type];
+    cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(R(z.x-z.type.length/2-2-ox),R(z.y+sp.h0/2-2-oy),8,2);
+    drawSprite(sp,1+Math.floor(z.wt*4)%2,z.face,z.x-ox,z.y-oy,1,false)}
+  lightLayer(null,ox,oy);
+  drawEyes(zs,ox,oy);
+}
+function drawHud2(P,ox,oy){
 
   // offscreen arrows toward boss
   for(const z of S.Z){if(z.type!=='boss')continue;const zx=z.x-ox,zy=z.y-oy;if(zx>0&&zx<W&&zy>0&&zy<H)continue;
@@ -576,8 +685,8 @@ function hud(force){
   if(!force&&k===hudKey)return;hudKey=k;
   $('hpf').style.width=P.hp+'%';
   $('wv').textContent=S.wave;$('sc').textContent=S.score;
-  if(S.score>best){best=S.score;try{localStorage.setItem('graveshift-best',best)}catch(e){}}
-  $('bs').textContent=best;
+  if(S.score>REC.best[S.diff]){REC.best[S.diff]=S.score;saveRec()}
+  $('bs').textContent=REC.best[S.diff];
   $('slots').innerHTML=Object.entries(GUNS).map(([id,g])=>{
     const own=P.own[id],am=id==='pistol'?'∞':own?P.ammo[id]:'—';
     return `<button data-w="${id}" aria-pressed="${P.cur===id}" ${own&&(id==='pistol'||P.ammo[id]>0)?'':'disabled'}>${g.key} ${g.name}<br>${am}</button>`;
@@ -585,41 +694,86 @@ function hud(force){
 }
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&state==='play')swap(b.dataset.w)});
 function show(id){for(const o of['ovStart','ovPause','ovOver'])$(o).hidden=o!==id}
-function start(){au();newGame();state='play';show(null);hud(true);snd('wave')}
-function pause(on){if(on&&state==='play'){state='pause';$('pauseMsg').textContent=`Wave ${S.wave} · ${S.score} points`;show('ovPause')}else if(!on&&state==='pause'){state='play';show(null);au()}}
+function start(){au();if(S&&!S.ended)endRun();newGame();state='play';show(null);hud(true);snd('wave');cv.focus?.()}
+function endRun(){if(!S||S.ended)return;S.ended=true;REC.games++;REC.kills+=S.kills;REC.wave[S.diff]=Math.max(REC.wave[S.diff],S.wave);saveRec()}
+function focusFirst(el){if(!coarse)el.querySelector('button:not([hidden])')?.focus({preventScroll:true})}
+function menuView(v){
+  view=v;document.querySelectorAll('#ovStart .view').forEach(e=>e.hidden=e.dataset.v!==v);
+  if(v==='recs')renderRecs();
+  focusFirst(document.querySelector(`#ovStart [data-v="${v}"]`));
+}
+function toMenu(){
+  endRun();S=null;state='title';buildWorld();demoInit();
+  $('hpf').style.width='100%';$('wv').textContent=1;$('sc').textContent=0;$('bs').textContent=REC.best[diff];
+  $('slots').innerHTML='';hudKey='';show('ovStart');menuView('main');
+}
+function cycleDiff(d){
+  const o=Object.keys(DIFF);diff=o[(o.indexOf(diff)+d+o.length)%o.length];saveCfg();snd('click');syncMenu();
+}
+function syncMenu(){
+  $('diffLbl').textContent=DIFF[diff].label;$('diffDesc').textContent=DIFF[diff].desc;
+  $('optSound').innerHTML=`Sound <b>${muted?'Off':'On'}</b>`;$('optShake').innerHTML=`Screen shake <b>${shakeOn?'On':'Off'}</b>`;
+  $('mute').textContent=muted?'Sound off':'Sound on';
+  if(!S)$('bs').textContent=REC.best[diff];
+}
+function renderRecs(){
+  $('recs').innerHTML='<span>Mode</span><span>Best score</span><span>Best wave</span>'+
+    Object.entries(DIFF).map(([k,d])=>`<span>${d.label}</span><b>${REC.best[k]}</b><b>${REC.wave[k]||'—'}</b>`).join('')+
+    `<span>Total kills</span><b>${REC.kills}</b><span></span><span>Shifts worked</span><b>${REC.games}</b><span></span>`;
+  $('resetRecs').textContent='Reset records';$('resetRecs').dataset.armed='';
+}
+const HOW=[
+  ['walker','Walker','Slow and weak. Most of the horde.'],
+  ['runner','Runner','Fast and fragile. Shoot first.'],
+  ['brute','Brute','Soaks bullets, hits hard. Often drops loot.'],
+  ['boss','Boss','Every 5th wave. Bring the shotgun.'],
+  ['hp','Medkit','Restores 30 health.'],
+  ['smg','SMG ammo','Unlocks the SMG, plus 70 rounds.'],
+  ['shotgun','Shells','Unlocks the shotgun, plus 18 shells.'],
+];
+$('howList').innerHTML=HOW.map(([k,n,d])=>`<div><img alt="" src="${(SPR[k]?SPR[k].r[1]:PICK[k]).toDataURL()}"><span><b>${n}</b>${d}</span></div>`).join('');
+function pause(on){if(on&&state==='play'){state='pause';$('pauseMsg').textContent=`${DIFF[S.diff].label} · wave ${S.wave} · ${S.score} points`;show('ovPause');focusFirst($('ovPause'))}else if(!on&&state==='pause'){state='play';show(null);au()}}
 function gameOver(){
   state='over';
-  $('overMsg').innerHTML=`Wave <b>${S.wave}</b> · <b>${S.kills}</b> kills · <b>${S.score}</b> points${S.score>=best&&S.score>0?'<br><b>New best!</b>':''}<br>Best: ${best}`;
-  setTimeout(()=>{if(state==='over')show('ovOver')},900);
+  const b=REC.best[S.diff];endRun();
+  $('overMsg').innerHTML=`${DIFF[S.diff].label} · wave <b>${S.wave}</b> · <b>${S.kills}</b> kills · <b>${S.score}</b> points${S.score>=b&&S.score>0?'<br><b>New best!</b>':''}<br>Best: ${b}`;
+  setTimeout(()=>{if(state==='over'){show('ovOver');focusFirst($('ovOver'))}},900);
 }
-function toggleMute(){muted=!muted;$('mute').textContent=muted?'Sound off':'Sound on';if(muted&&ac)ac.suspend?.();else au()}
+function toggleMute(){muted=!muted;saveCfg();syncMenu();if(muted&&ac)ac.suspend?.();else{au();snd('click')}}
 if(coarse)document.body.classList.add('touch');
 $('fs').onclick=async()=>{const c=document.querySelector('.case');try{if(document.fullscreenElement)await document.exitFullscreen();else{await c.requestFullscreen();await screen.orientation?.lock?.('landscape').catch(()=>{})}}catch(e){$('fs').textContent='Full screen not allowed here'}};
-$('play').onclick=start;$('again').onclick=start;$('resume').onclick=()=>pause(false);$('mute').onclick=toggleMute;
+$('play').onclick=start;$('again').onclick=start;$('restart').onclick=start;$('resume').onclick=()=>pause(false);$('mute').onclick=toggleMute;
+$('quit').onclick=toMenu;$('quit2').onclick=toMenu;
+$('diffBtn').onclick=()=>cycleDiff(1);
+$('optSound').onclick=toggleMute;
+$('optShake').onclick=()=>{shakeOn=!shakeOn;saveCfg();syncMenu();snd('click');if(shakeOn)shake=4};
+$('resetRecs').onclick=e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Press again to erase';return}REC=freshRec();saveRec();renderRecs();syncMenu()};
+$('ovStart').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go){snd('click');menuView(b.dataset.go)}else if(b.classList.contains('back')){snd('click');menuView('main')}});
 
 function loop(now){
   const dt=Math.min((now-last)/1000||0,1/30);last=now;t+=dt;
-  if(state==='play')update(dt);
+  if(state==='play')update(dt);else if(state==='title')demoUpdate(dt);
   if(state==='over'&&S){for(const z of S.Z){z.wt+=dt*.5}}
   shake=Math.max(0,shake-dt*20);
   if(banT>0){banT-=dt;$('ban').style.opacity=clamp(banT,0,1)}
+  $('ban').style.visibility=state==='play'?'visible':'hidden';
   render();hud();
   requestAnimationFrame(loop);
 }
 
 /* ---------- boot (with reload-safe state) ---------- */
 function boot(data){
-  buildWorld();
-  if(data&&data.best>best)best=data.best;
-  $('bs').textContent=best;
+  buildWorld();demoInit();
+  if(data&&DIFF[data.diff])diff=data.diff;
+  syncMenu();menuView(data&&data.view&&!data.run?data.view:'main');
   if(data&&data.run&&data.run.hp>0){
     const r=data.run;newGame(r.wave);
     Object.assign(S.P,{hp:r.hp,own:r.own,ammo:r.ammo,cur:r.cur});S.score=r.score;S.kills=r.kills||0;
-    state='pause';$('pauseMsg').textContent=`Back on wave ${S.wave} · ${S.score} points`;show('ovPause');hud(true);
+    state='pause';$('pauseMsg').textContent=`Back on wave ${S.wave} · ${S.score} points`;show('ovPause');focusFirst($('ovPause'));hud(true);
   }
   requestAnimationFrame(loop);
 }
-window.claude?.hot?.snapshot?.(()=>({best,run:S&&(state==='play'||state==='pause')?{wave:S.wave,score:S.score,kills:S.kills,hp:S.P.hp,own:S.P.own,ammo:S.P.ammo,cur:S.P.cur}:null}));
+window.claude?.hot?.snapshot?.(()=>({diff,view,run:S&&(state==='play'||state==='pause')?{wave:S.wave,score:S.score,kills:S.kills,hp:S.P.hp,own:S.P.own,ammo:S.P.ammo,cur:S.P.cur}:null}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
