@@ -29,7 +29,7 @@
       game.decor.push({x,y,kind,seed:Math.random(),size:rand(.8,1.35)});
     }
     for(let i=0;i<3;i++) spawnLoot(rand(-230,230),rand(-170,170));
-    ui.title.hidden=true;ui.end.hidden=true;ui.pause.hidden=true;ui.top.hidden=false;ui.status.hidden=false;ui.objective.hidden=false;ui.hint.hidden=isTouch();ui.mobile.hidden=!isTouch();ui.bottom.hidden=true;
+    ui.title.hidden=true;ui.end.hidden=true;ui.pause.hidden=true;ui.top.hidden=false;ui.status.hidden=false;ui.objective.hidden=false;ui.hint.hidden=isTouch();ui.mobile.hidden=false;ui.bottom.hidden=true;
     updateHud(); toast('THE RADIO GOES QUIET. HOLD UNTIL DAWN.');
   }
   function isTouch(){return ('ontouchstart'in window)||navigator.maxTouchPoints>0;}
