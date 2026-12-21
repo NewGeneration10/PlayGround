@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Graveshift</title>
-<meta name="claude:search" content="Graveshift is a top-down pixel-art zombie shooter played in the browser, opening on a main menu with difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. A retro arcade twin-stick survival game in a blood-red cabinet frame.">
+<title>Lamplit Dead</title>
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, opening on a main menu with difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. A retro arcade twin-stick survival game in a blood-red cabinet frame.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
 </head>
 <body>
 <main>
-<h1>Graveshift <small>hold the street till dawn</small></h1>
+<h1>Lamplit Dead <small>hold the street till dawn</small></h1>
 <div class="case">
   <div class="hud">
     <div class="hp"><span>Health</span><div class="bar"><i id="hpf"></i></div></div>
@@ -87,7 +87,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
     <div class="banner" id="ban"></div>
     <div class="ov menu" id="ovStart">
       <div class="view" data-v="main">
-        <h2 class="logo">Graveshift</h2>
+        <h2 class="logo">Lamplit Dead</h2>
         <p class="tag">Night shift. One street. Too many dead.</p>
         <nav class="mlist" aria-label="Main menu">
           <button class="mi go" id="play">Start shift</button>
@@ -289,14 +289,14 @@ const DIFF={
 const freshRec=()=>({best:{easy:0,normal:0,hard:0},wave:{easy:0,normal:0,hard:0},kills:0,games:0});
 let REC=freshRec();
 try{
-  const o=JSON.parse(localStorage.getItem('graveshift-rec')||'null');
+  const o=JSON.parse((localStorage.getItem('lamplit-rec')||localStorage.getItem('graveshift-rec'))||'null');
   if(o)REC={...REC,...o,best:{...REC.best,...o.best},wave:{...REC.wave,...o.wave}};
   else REC.best.normal=+localStorage.getItem('graveshift-best')||0;
-  const c=JSON.parse(localStorage.getItem('graveshift-cfg')||'null');
+  const c=JSON.parse((localStorage.getItem('lamplit-cfg')||localStorage.getItem('graveshift-cfg'))||'null');
   if(c){muted=!!c.muted;shakeOn=c.shake!==false;if(DIFF[c.diff])diff=c.diff}
 }catch(e){}
-const saveRec=()=>{try{localStorage.setItem('graveshift-rec',JSON.stringify(REC))}catch(e){}};
-const saveCfg=()=>{try{localStorage.setItem('graveshift-cfg',JSON.stringify({muted,shake:shakeOn,diff}))}catch(e){}};
+const saveRec=()=>{try{localStorage.setItem('lamplit-rec',JSON.stringify(REC))}catch(e){}};
+const saveCfg=()=>{try{localStorage.setItem('lamplit-cfg',JSON.stringify({muted,shake:shakeOn,diff}))}catch(e){}};
 function newGame(wave=1){
   buildWorld();
   S={P:{x:320,y:200,r:3.5,hp:100,inv:0,cd:0,cur:'pistol',own:{pistol:1,smg:0,shotgun:0},ammo:{smg:0,shotgun:0},walkT:0,moving:0,a:0},
