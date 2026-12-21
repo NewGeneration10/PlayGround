@@ -856,19 +856,24 @@ const freshSave=n=>({v:1,slot:n,created:Date.now(),updated:Date.now(),...freshRe
 function readSlot(n){
   for(const k of[SKEY(n),SKEY(n)+'-bak']){try{const o=JSON.parse(localStorage.getItem(k)||'null');
     if(o&&typeof o==='object'&&o.v){const f=freshSave(n);
-      if(o.sig){const {sig,...rest}=o;if(sigOf('lamplit|'+JSON.stringify(rest))!==sig&&!o.cheat)o.cheat='the save file was changed outside the game'}
-      delete o.sig;return{...f,...o,ach:{...o.ach},modeKills:{...o.modeKills},slot:n,best:{...f.best,...o.best},wave:{...f.wave,...o.wave},maps:{...o.maps},settings:{...f.settings,...o.settings},unlocked:Array.isArray(o.unlocked)?o.unlocked:['survivor']}}}catch(e){}}
+      // the seal lives in its own key. A write by an older copy of the game changes 'updated' and is accepted;
+      // a hand edit that keeps 'updated' but changes the data is what turns achievements off
+      delete o.sig;let seal=null;try{seal=JSON.parse(localStorage.getItem(SEALKEY(k))||'null')}catch(e){}
+      if(!seal&&o.cheat===OLDFLAG)o.cheat=''; // flags from the first version of this check were not reliable: lift them once
+      if(seal&&seal.u===o.updated&&seal.h!==sigOf('lamplit|'+JSON.stringify(o))&&!o.cheat)o.cheat=EDITED;return{...f,...o,ach:{...o.ach},modeKills:{...o.modeKills},slot:n,best:{...f.best,...o.best},wave:{...f.wave,...o.wave},maps:{...o.maps},settings:{...f.settings,...o.settings},unlocked:Array.isArray(o.unlocked)?o.unlocked:['survivor']}}}catch(e){}}
   return null;
 }
 const blankRec=()=>({...freshRec(),ach:{},modeKills:{},cheat:'',unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},run:null});
 let ACTIVE=0,REC=blankRec(),saveOK=true;
 function sigOf(str){let a=0x811c9dc5,b=0x1505;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,33)+c+0x5bd1)>>>0}return a.toString(36)+'.'+b.toString(36)+'.ld'}
-function sealed(o){const {sig,...rest}=o;const body=JSON.stringify(rest);return JSON.stringify({...rest,sig:sigOf('lamplit|'+body)})}
+const SEALKEY=k=>k.replace('lamplit-save-','lamplit-seal-'),OLDFLAG='the save file was changed outside the game',EDITED='its save file was edited by hand';
 function writeSlot(o){
   // only ever writes the slot the object belongs to, and only when that slot is the active one
   if(!o||!o.slot||o.slot!==ACTIVE)return false;
-  o.updated=Date.now();const k=SKEY(o.slot),js=sealed(o);
-  try{const prev=localStorage.getItem(k);if(prev)localStorage.setItem(k+'-bak',prev);localStorage.setItem(k,js);
+  o.updated=Date.now();delete o.sig;const k=SKEY(o.slot),js=JSON.stringify(o),seal=JSON.stringify({u:o.updated,h:sigOf('lamplit|'+js)});
+  try{const prev=localStorage.getItem(k),ps=localStorage.getItem(SEALKEY(k));
+    if(prev){localStorage.setItem(k+'-bak',prev);if(ps)localStorage.setItem(SEALKEY(k)+'-bak',ps);else localStorage.removeItem(SEALKEY(k)+'-bak')}
+    localStorage.setItem(k,js);localStorage.setItem(SEALKEY(k),seal);
     if(!saveOK){saveOK=true;saveNote()}return true}
   catch(e){saveOK=false;saveNote();return false}
 }
@@ -960,7 +965,7 @@ function loadSlot(n){
   const o=readSlot(n);if(!o)return false;
   if(S&&!S.ended)saveRun();
   ACTIVE=n;REC=o;try{localStorage.setItem('lamplit-active',String(n))}catch(e){}
-  applySettings(REC.settings);checkUnlocks();checkAch(true);writeSlot(REC);buildWorld();demoInit();syncMenu();return true;
+  applySettings(REC.settings);checkUnlocks();checkAch();writeSlot(REC);buildWorld();demoInit();syncMenu();return true;
 }
 function newSlot(n){
   if(readSlot(n))return false; // never overwrite a slot that holds a save
@@ -969,7 +974,7 @@ function newSlot(n){
   writeSlot(f);syncMenu();return true;
 }
 function deleteSlot(n){
-  try{localStorage.removeItem(SKEY(n));localStorage.removeItem(SKEY(n)+'-bak')}catch(e){}
+  try{localStorage.removeItem(SKEY(n));localStorage.removeItem(SKEY(n)+'-bak');localStorage.removeItem(SEALKEY(SKEY(n)));localStorage.removeItem(SEALKEY(SKEY(n))+'-bak')}catch(e){}
   if(ACTIVE===n){ACTIVE=0;REC=blankRec();try{localStorage.removeItem('lamplit-active')}catch(e){}}
   syncMenu();
 }
