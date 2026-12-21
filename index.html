@@ -15,6 +15,7 @@
       <div class="brand"><span class="brand-mark">✦</span><span>LAST <b>LIGHT</b></span><i>DEADWOOD COUNTY</i></div>
       <div class="day-card"><span class="day-icon">☼</span><span><small>UNTIL DAWN</small><strong id="time-left">03:00</strong></span></div>
       <div class="wave-card"><span class="wave-label">THREAT</span><strong id="wave-number">01</strong><span class="wave-sub">WAVE</span></div>
+      <button class="pause-btn" id="pause-btn" aria-label="Pause game" title="Pause (Esc)"><span></span><span></span></button>
     </header>
     <section class="status-panel" id="status-panel" hidden>
       <div class="status-row"><span class="pixel-heart">♥</span><div class="bar-wrap"><div class="bar health" id="health-bar"></div></div><b id="health-value">100</b></div>
@@ -43,7 +44,7 @@
     <section class="screen end-screen" id="end-screen" hidden>
       <div class="end-card"><div class="eyebrow"><span></span> DEADWOOD COUNTY <span></span></div><h2 id="end-title">THE NIGHT<br /><em>CLAIMS YOU</em></h2><p id="end-copy">There are no more radio calls.</p><div class="final-stats"><span><b id="final-kills">0</b><small>INFECTED DOWN</small></span><span><b id="final-time">00:00</b><small>TIME SURVIVED</small></span></div><button class="primary-btn" id="restart-btn"><span>TRY AGAIN</span><b>↻</b></button></div>
     </section>
-    <div class="screen pause-screen" id="pause-screen" hidden><div class="pause-card"><span class="eyebrow">SAFE FOR A MOMENT</span><h2>PAUSED</h2><button class="primary-btn" id="resume-btn"><span>BACK TO IT</span><b>→</b></button><small>PRESS ESC TO RESUME</small></div></div>
+    <div class="screen pause-screen" id="pause-screen" hidden><div class="pause-card"><span class="eyebrow">SAFE FOR A MOMENT</span><h2>PAUSED</h2><button class="primary-btn" id="resume-btn"><span>BACK TO IT</span><b>→</b></button><small id="pause-hint">PRESS ESC TO RESUME</small></div></div>
     <footer class="bottom-note" id="bottom-note"><span>✦</span> KEEP MOVING. KEEP BREATHING. <span>✦</span></footer>
   </main>
   <script src="game.js"></script>
