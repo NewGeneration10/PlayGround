@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with five maps (Main Street, Downtown, Gas Station, Industrial Zone and Motel), opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop. Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. A retro arcade twin-stick survival game in a blood-red cabinet frame.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with five maps (Main Street, Downtown, Gas Station, Industrial Zone and Motel), opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop. Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 17 kill achievements, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -22,12 +22,42 @@ h1 small{font-size:11px;color:var(--acc);margin-left:10px;text-shadow:none;lette
 .bar i{display:block;height:100%;width:100%;background:var(--red);transition:width .15s}
 .hp .bar{height:9px}.hp em{font-style:normal;color:var(--bone)}.arl{margin-top:6px}
 .bar.ar i{background:#5b8fd6;width:0}
-.use{position:absolute;left:50%;top:8px;transform:translateX(-50%);font:inherit;font-size:clamp(9px,1.8cqi,12px);line-height:1.3;color:#111;background:var(--bone);border:3px solid #000;box-shadow:3px 3px 0 #000;padding:8px 14px;min-height:44px;cursor:pointer}
+.use{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:inherit;font-size:clamp(9px,1.7cqi,12px);line-height:1.25;color:#111;background:linear-gradient(#fff6e6,#e9dcc4);border:3px solid #000;box-shadow:inset 0 -3px 0 #c9b38f,3px 3px 0 #000;padding:6px 12px 6px 8px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:9px;text-align:left;z-index:3}
+.use svg{width:40px;height:22px;flex:none;image-rendering:pixelated;shape-rendering:crispEdges}
+.use b{display:block;font-weight:400;font-size:1.1em}
+.use small{display:flex;align-items:center;gap:5px;font-size:.62em;color:#5a3a2a;margin-top:3px}
+.use small i{display:block;width:54px;height:5px;background:#3a1a14;border:1px solid #000}.use small i u{display:block;height:100%;background:#6fae2a;text-decoration:none}
+.use kbd{font:inherit;font-size:.8em;background:#111;color:var(--bone);padding:4px 5px;border-bottom:2px solid #5e1a20;margin-left:3px}
+body.touch .use kbd{display:none}
+.use.out{background:linear-gradient(#ffd27a,#e8a83a);box-shadow:inset 0 -3px 0 #b07820,3px 3px 0 #000}
+.use:active{transform:translate(calc(-50% + 2px),2px);box-shadow:1px 1px 0 #000}
+.bossbar:not([hidden])~.use{bottom:42px}
 .use[hidden]{display:none}
 .pz{position:absolute;top:8px;right:8px;width:44px;height:44px;display:flex;gap:5px;align-items:center;justify-content:center;background:rgba(20,4,8,.6);border:3px solid #000;box-shadow:inset 0 0 0 2px #5e1a20;cursor:pointer;padding:0}
 .pz i{display:block;width:6px;height:16px;background:var(--bone)}
 .pz:hover{background:rgba(94,26,32,.85)}.pz:focus-visible{outline:3px solid var(--acc)}.pz[hidden]{display:none}
-.shb{right:60px;font:inherit;font-size:16px;color:#f5c542}
+.shb{right:112px;font:inherit;font-size:16px;color:#f5c542}
+.achb{right:60px}.achb svg{width:22px;height:22px;shape-rendering:crispEdges}
+.achpop{position:absolute;left:50%;top:10px;transform:translate(-50%,-140%);z-index:20;display:flex;align-items:center;gap:10px;min-width:min(70%,300px);max-width:min(86%,460px);background:linear-gradient(#2a1a08,#140a04);border:3px solid #000;box-shadow:inset 0 0 0 2px #f5c542,4px 4px 0 #000;padding:8px 12px;line-height:1.45;font-size:clamp(7px,1.3cqi,10px);color:var(--dim);text-align:left;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .35s;opacity:0}
+.achpop.on{transform:translate(-50%,0);opacity:1}
+.achpop svg{width:30px;height:30px;flex:none;shape-rendering:crispEdges}
+.achpop em{display:block;font-style:normal;color:#f5c542;font-size:.85em;letter-spacing:.05em}
+.achpop b{display:block;color:var(--bone);font-weight:400;font-size:1.25em;margin:2px 0}
+.achhead{width:min(100%,760px);display:flex;flex-direction:column;gap:5px;font-size:clamp(8px,1.5cqi,10px);line-height:1.6;color:var(--dim);text-align:left;background:rgba(0,0,0,.45);border:2px solid #5e1a20;padding:8px 10px}
+.achhead b{color:var(--acc);font-weight:400}.achhead .big{font-size:1.5em;color:var(--bone)}.achhead .prog{height:8px}.achhead .modes{display:flex;flex-wrap:wrap;gap:4px 16px}
+.achhead .cheat{color:#ff9a7a}
+.achl{width:min(100%,760px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:6px;text-align:left}
+.ac{display:flex;gap:8px;align-items:flex-start;background:rgba(0,0,0,.5);border:2px solid #3a1418;padding:6px 8px;font-size:clamp(7px,1.3cqi,9px);line-height:1.55;color:var(--dim)}
+.ac svg{width:24px;height:24px;flex:none;shape-rendering:crispEdges}.ac div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ac b{color:var(--bone);font-weight:400;font-size:1.15em}.ac em{font-style:normal;color:#f5c542}
+.ac.got{border-color:#8a6a1c;background:rgba(245,197,66,.09)}.ac:not(.got) svg{opacity:.35;filter:grayscale(1)}.ac:not(.got) b{color:var(--dim)}
+.ac.next{border-color:var(--acc)}
+.rot{display:none}
+@media (orientation:portrait) and (pointer:coarse){.rot{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:var(--bg);font-size:12px;line-height:1.7;color:var(--dim)}.rot b{color:var(--bone);font-size:16px;font-weight:400}.rot svg{width:96px;height:96px;animation:rotp 2.4s ease-in-out infinite}@keyframes rotp{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}}
+.mlist.grid{display:grid;grid-template-columns:1fr 1fr;width:min(100%,520px);gap:4px}
+.mlist.grid .go{grid-column:1/-1}
+.mlist.grid .mi:not(.go){font-size:clamp(9px,1.7cqi,12px);padding:7px 8px}
+
 .cash{color:#f5c542!important}
 .shop{width:min(100%,760px);display:flex;flex-direction:column;gap:8px;text-align:left}
 .shop h4{margin:0;font-size:clamp(8px,1.5cqi,10px);font-weight:400;color:var(--dim)}
@@ -87,12 +117,12 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
 .cards img{image-rendering:pixelated;flex:none;width:30px;height:36px;object-fit:contain}
 .recs{display:grid;grid-template-columns:auto auto auto;gap:6px 22px;font-size:clamp(9px,1.8cqi,12px);line-height:1.5;text-align:left}
 .recs span{color:var(--dim)}.recs b{font-weight:400;color:var(--acc)}
-@container (max-width:560px){
+@media (orientation:portrait){@container (max-width:560px){
   .ov{position:static;background:#1d0709;border-top:3px solid #000;padding:14px 10px 18px;overflow:visible;gap:10px}
   .ov h2,.ov h2.logo{font-size:24px}
   .mlist{width:100%}
   .maps{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+}}
 .warn{color:#ff9a7a}
 .mi.danger{border-color:#a3171a;color:#ffb0a0}
 .mi[hidden]{display:none}
@@ -131,11 +161,13 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:8px;color:var(--dim);margin-top:10px;line-height:1.8}
 .foot b{color:var(--bone);font-weight:400}
 .mute{font:inherit;font-size:8px;color:var(--bone);background:none;border:2px solid #5e1a20;padding:6px 8px;cursor:pointer;min-height:32px}
-@media(max-height:540px){.chars .mc span{display:block;font-size:.95em}.chars .mc .perk{display:none}.sl dl{grid-template-columns:auto 1fr auto 1fr}.evt{padding:3px 6px;left:6px;top:6px}.slots .ln{display:none}.slots .sn{display:inline}.slots{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}.slots button{white-space:nowrap;padding:4px 4px;flex:none}.slots:has(button:nth-child(4)){flex:none;display:grid;grid-template-rows:1fr 1fr;grid-auto-flow:column;gap:2px 3px}.slots:has(button:nth-child(4)) br{display:none}.hud:has(.slots button:nth-child(4)){gap:4px 8px}.slots:has(button:nth-child(4)) button{min-height:0;padding:2px 3px;line-height:1.4}.slots .lvl{display:none}.hp{min-width:50px}.hud{gap:6px 8px}.stat:nth-last-child(2){display:none}#diffDesc{display:none}.maps{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.mc span,.mev{display:none}.sg{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.si{min-height:38px;padding:4px 6px}.tag{display:none}.ov{gap:8px}.view{gap:6px}.mi{min-height:36px;padding:5px 10px}.ov h2,.ov h2.logo{font-size:22px}.mlist{display:grid;grid-template-columns:1fr 1fr;width:min(100%,460px)}.mlist .go{grid-column:1/-1;margin-bottom:2px}.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cards div{padding:3px 6px}.cards img{width:20px;height:24px}main{width:min(100%,calc((100vh - 104px)*16/9 + 28px));padding:4px 8px}h1,.foot>div{display:none}.case{padding:6px}.hud{margin-bottom:6px;gap:6px 12px;font-size:9px}.hud span{margin-bottom:2px}.slots button{min-height:40px;min-width:0;padding:4px 6px;font-size:8px}.foot{margin-top:4px}.hud{flex-wrap:nowrap}.hp{flex:1 1 130px}.hp span{white-space:nowrap;margin-bottom:2px}.arl{margin-top:3px}.hp .bar{height:7px}.slots button{min-width:0;font-size:7px;line-height:1.5}.stat:last-child{display:none}.stat b{font-size:11px}.slots{gap:4px}}
+@media(max-height:540px){.mlist.grid{grid-template-columns:repeat(3,1fr);width:min(100%,560px);gap:3px}.mlist.grid .go{grid-column:auto/span 3}.mlist.grid:has(#cont:not([hidden])) .go{grid-column:auto/span 3}.mlist.grid .mi:not(.go){font-size:8px;padding:4px 5px;min-height:32px}.ov h2.logo{font-size:20px;margin-bottom:0}.ov.menu{justify-content:safe center;padding:8px}.achhead,.achl{font-size:7px}.ac{padding:4px 6px}.achpop{padding:5px 8px;top:6px}.achpop svg{width:22px;height:22px}.use{min-height:40px;padding:4px 10px 4px 6px}.use svg{width:32px;height:18px}.chars .mc span{display:block;font-size:.95em}.chars .mc .perk{display:none}.sl dl{grid-template-columns:auto 1fr auto 1fr}.evt{padding:3px 6px;left:6px;top:6px}.slots .ln{display:none}.slots .sn{display:inline}.slots{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}.slots button{white-space:nowrap;padding:4px 4px;flex:none}.slots:has(button:nth-child(4)){flex:none;display:grid;grid-template-rows:1fr 1fr;grid-auto-flow:column;gap:2px 3px}.slots:has(button:nth-child(4)) br{display:none}.hud:has(.slots button:nth-child(4)){gap:4px 8px}.slots:has(button:nth-child(4)) button{min-height:0;padding:2px 3px;line-height:1.4}.slots .lvl{display:none}.hp{min-width:50px}.hud{gap:6px 8px}.stat:nth-last-child(2){display:none}#diffDesc{display:none}.maps{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.mc span,.mev{display:none}.sg{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.si{min-height:38px;padding:4px 6px}.tag{display:none}.ov{gap:8px}.view{gap:6px}.mi{min-height:36px;padding:5px 10px}.ov h2,.ov h2.logo{font-size:22px}.mlist{display:grid;grid-template-columns:1fr 1fr;width:min(100%,460px)}.mlist .go{grid-column:1/-1;margin-bottom:2px}.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cards div{padding:3px 6px}.cards img{width:20px;height:24px}main{width:min(100%,calc((100vh - 104px)*16/9 + 28px));padding:4px 8px}h1,.foot>div{display:none}.case{padding:6px}.hud{margin-bottom:6px;gap:6px 12px;font-size:9px}.hud span{margin-bottom:2px}.slots button{min-height:40px;min-width:0;padding:4px 6px;font-size:8px}.foot{margin-top:4px}.hud{flex-wrap:nowrap}.hp{flex:1 1 130px}.hp span{white-space:nowrap;margin-bottom:2px}.arl{margin-top:3px}.hp .bar{height:7px}.slots button{min-width:0;font-size:7px;line-height:1.5}.stat:last-child{display:none}.stat b{font-size:11px}.slots{gap:4px}}
+@media(max-height:540px) and (min-aspect-ratio:17/10){main{width:min(100%,calc((100dvh - 96px)*16/9 + 28px),100vw - 170px)}.foot{position:fixed;right:max(6px,env(safe-area-inset-right));bottom:8px;flex-direction:column;align-items:flex-end;margin:0;z-index:5}.foot span{display:flex;flex-direction:column;gap:6px}.foot .mute{width:76px;font-size:7px;padding:5px 3px}}
 @media(max-width:600px){.slots .ln{display:none}.slots .sn{display:inline}.slots{flex-wrap:wrap}main{padding:8px}.case{padding:6px}.hud{gap:8px 10px}.slots button{min-width:56px;padding:6px}}
 </style>
 </head>
 <body>
+<div class="rot" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="#f4e9d8" stroke-width="2"/><rect x="10" y="18" width="4" height="1" fill="#b6e35a"/></svg><b>Turn your phone sideways</b>Lamplit Dead plays in landscape.<button class="btn" id="rotFs" style="display:block">Full screen landscape</button></div>
 <main>
 <h1>Lamplit Dead <small>hold the street till dawn</small></h1>
 <div class="case">
@@ -152,19 +184,22 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
     <div class="banner" id="ban"></div>
     <div class="evt" id="evt" role="status" aria-live="polite"></div>
     <div class="bossbar" id="bossbar" role="meter" hidden><b id="bossName"></b><div class="bbar"><i id="bossFill"></i></div></div>
+    <div class="achpop" id="achPop" role="status" aria-live="polite"></div>
     <button class="use" id="use" hidden></button>
     <button class="pz" id="pz" hidden aria-label="Pause"><i></i><i></i></button>
     <button class="pz shb" id="shb" hidden aria-label="Open shop">$</button>
+    <button class="pz achb" id="achb" hidden aria-label="Achievements"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#f5c542" d="M3 1h6v1h2v3h-1v1H9v1H8v1H7v1h1v1h1v1H3v-1h1V9h1V8H4V7H3V6H2V5H1V2h2zM2 3v1h1V3zm8 0H9v1h1z"/><path fill="#b88a1c" d="M7 2h1v4H7zM5 9h2v1H5z"/><path fill="#fff6c8" d="M4 2h1v2H4z"/></svg></button>
     <div class="ov menu" id="ovStart">
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Dead</h2>
         <p class="tag">Night shift. One street. Too many dead.</p>
-        <nav class="mlist" aria-label="Main menu">
+        <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue shift <b id="contLbl"></b></button>
           <button class="mi go" id="play">Start shift</button>
           <button class="mi" id="charBtn" data-go="chars">Character <b id="charLbl">Survivor</b></button>
           <button class="mi" id="mapBtn" data-go="maps">Map <b id="mapLbl">Main Street</b></button>
           <button class="mi" id="diffBtn">Difficulty <b id="diffLbl">Normal</b></button>
+          <button class="mi" id="achBtn" data-go="achs">Achievements <b id="achLbl">0/17</b></button>
           <button class="mi" data-go="how">How to play</button>
           <button class="mi" data-go="opts">Settings</button>
           <button class="mi" data-go="recs">Records</button>
@@ -207,6 +242,12 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
           <button class="mi back">Back</button>
         </nav>
       </div>
+      <div class="view" data-v="achs" hidden>
+        <h3>Achievements <b class="sub" id="achSlot"></b></h3>
+        <div class="achhead" id="achHead"></div>
+        <div class="achl" id="achList"></div>
+        <button class="mi back">Back</button>
+      </div>
       <div class="view" data-v="how" hidden>
         <h3>How to play</h3>
         <p class="kp"><b>WASD</b> move · <b>Mouse</b> aim · <b>Click</b> or <b>Space</b> shoot<br><b>1</b> to <b>6</b>, <b>Q</b> or wheel swap gun · <b>E</b> drive / get out · <b>B</b> shop · <b>P</b> pause · <b>M</b> mute<br>In a car: <b>W S</b> gas and brake · <b>A D</b> steer</p>
@@ -246,6 +287,12 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <p>Cash <b class="cash" id="shopCash">$0</b> · the street waits while you shop</p>
       <div class="shop" id="shopList"></div>
       <nav class="mlist" aria-label="Shop"><button class="mi go" id="shopClose">Back to the street</button></nav>
+    </div>
+    <div class="ov" id="ovAch" hidden>
+      <h2>Achievements</h2>
+      <div class="achhead" id="achHead2"></div>
+      <div class="achl" id="achList2"></div>
+      <nav class="mlist" aria-label="Achievements"><button class="mi go" id="achClose">Back to the street</button></nav>
     </div>
     <div class="ov" id="ovOver" hidden>
       <h2>You got bit</h2>
@@ -805,18 +852,22 @@ const DIFF={
 const freshRec=()=>({best:{easy:0,normal:0,hard:0},wave:{easy:0,normal:0,hard:0},kills:0,games:0});
 /* ---------- save slots ---------- */
 const NSLOT=3,SKEY=n=>'lamplit-save-'+n;
-const freshSave=n=>({v:1,slot:n,created:Date.now(),updated:Date.now(),...freshRec(),unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},settings:{muted,shake:shakeOn,diff,map:mapId},run:null});
+const freshSave=n=>({v:1,slot:n,created:Date.now(),updated:Date.now(),...freshRec(),ach:{},modeKills:{easy:0,normal:0,hard:0},cheat:'',unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},settings:{muted,shake:shakeOn,diff,map:mapId},run:null});
 function readSlot(n){
   for(const k of[SKEY(n),SKEY(n)+'-bak']){try{const o=JSON.parse(localStorage.getItem(k)||'null');
-    if(o&&typeof o==='object'&&o.v){const f=freshSave(n);return{...f,...o,slot:n,best:{...f.best,...o.best},wave:{...f.wave,...o.wave},maps:{...o.maps},settings:{...f.settings,...o.settings},unlocked:Array.isArray(o.unlocked)?o.unlocked:['survivor']}}}catch(e){}}
+    if(o&&typeof o==='object'&&o.v){const f=freshSave(n);
+      if(o.sig){const {sig,...rest}=o;if(sigOf('lamplit|'+JSON.stringify(rest))!==sig&&!o.cheat)o.cheat='the save file was changed outside the game'}
+      delete o.sig;return{...f,...o,ach:{...o.ach},modeKills:{...o.modeKills},slot:n,best:{...f.best,...o.best},wave:{...f.wave,...o.wave},maps:{...o.maps},settings:{...f.settings,...o.settings},unlocked:Array.isArray(o.unlocked)?o.unlocked:['survivor']}}}catch(e){}}
   return null;
 }
-const blankRec=()=>({...freshRec(),unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},run:null});
+const blankRec=()=>({...freshRec(),ach:{},modeKills:{},cheat:'',unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},run:null});
 let ACTIVE=0,REC=blankRec(),saveOK=true;
+function sigOf(str){let a=0x811c9dc5,b=0x1505;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,33)+c+0x5bd1)>>>0}return a.toString(36)+'.'+b.toString(36)+'.ld'}
+function sealed(o){const {sig,...rest}=o;const body=JSON.stringify(rest);return JSON.stringify({...rest,sig:sigOf('lamplit|'+body)})}
 function writeSlot(o){
   // only ever writes the slot the object belongs to, and only when that slot is the active one
   if(!o||!o.slot||o.slot!==ACTIVE)return false;
-  o.updated=Date.now();const k=SKEY(o.slot),js=JSON.stringify(o);
+  o.updated=Date.now();const k=SKEY(o.slot),js=sealed(o);
   try{const prev=localStorage.getItem(k);if(prev)localStorage.setItem(k+'-bak',prev);localStorage.setItem(k,js);
     if(!saveOK){saveOK=true;saveNote()}return true}
   catch(e){saveOK=false;saveNote();return false}
@@ -845,6 +896,62 @@ function checkUnlocks(){
   return got;
 }
 checkUnlocks();
+/* ---------- kill achievements ---------- */
+const ACH=[
+ [10,'Rookie','Ten down. You are getting the hang of the night shift.'],
+ [50,'First Blood','Fifty of the dead put back to rest.'],
+ [100,'Zombie Hunter','A hundred kills. The street is starting to learn your name.'],
+ [250,'Deadeye','250 kills. Every round finds a home.'],
+ [500,'Undead Slayer','500 fallen. The horde thins wherever you stand.'],
+ [1000,'Walking Nightmare','1,000 kills. Now they are the ones afraid of the dark.'],
+ [2500,'Apocalypse Veteran','2,500 kills. You have outlasted more nights than most.'],
+ [5000,'Death Dealer','5,000 kills. You hand out endings by the crate.'],
+ [10000,'Extinction Specialist','10,000 kills. Whole neighborhoods are quiet because of you.'],
+ [25000,'Humanity\'s Last Hope','25,000 kills. Somewhere, survivors tell stories about you.'],
+ [50000,'The Undying','50,000 kills. Nights end. You do not.'],
+ [100000,'Legend of the Dead','100,000 kills. Even the dead whisper your name.'],
+ [250000,'Death Incarnate','250,000 kills. You are what the horde fears in the dark.'],
+ [500000,'The Apocalypse King','500,000 kills. The ruins answer to you now.'],
+ [1000000,'One Million Fallen','1,000,000 kills. A city\'s worth of dead, laid to rest.'],
+ [2000000,'Humanity\'s Eraser','2,000,000 kills. Not much of the old world left to clear.'],
+ [5000000,'Eternal Exterminator','5,000,000 kills. The last shift never really ends.'],
+].map(([k,n,d])=>({id:'k'+k,k,n,d}));
+const fmtN=n=>Number(n).toLocaleString('en-US');
+// lifetime kills: every finished shift, plus the shift being played (or saved) right now, which will count when it ends
+function lifeKills(){let k=+REC.kills||0;if(S&&!S.ended&&!S.demo)k+=S.kills;else if(!S&&REC.run)k+=REC.run.kills||0;return k}
+const nextAch=()=>ACH.find(a=>!(REC.ach&&REC.ach[a.id]));
+const ACHQ=[];let achShowing=0;
+function checkAch(quiet){
+  if(!ACTIVE||REC.cheat)return[];REC.ach=REC.ach||{};const k=lifeKills(),got=[];
+  for(const a of ACH)if(k>=a.k&&!REC.ach[a.id]){REC.ach[a.id]=Date.now();got.push(a)}
+  if(got.length){if(S&&!S.ended)saveRun();else writeSlot(REC);if(!quiet)for(const a of got)ACHQ.push(a);achPump();syncAchLbl()}
+  return got;
+}
+const trophySVG=(c='#f5c542',d='#b88a1c')=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="${c}" d="M3 1h6v1h2v3h-1v1H9v1H8v1H7v1h1v1h1v1H3v-1h1V9h1V8H4V7H3V6H2V5H1V2h2zM2 3v1h1V3zm8 0H9v1h1z"/><path fill="${d}" d="M7 2h1v4H7zM5 9h2v1H5z"/><path fill="#fff6c8" d="M4 2h1v2H4z"/></svg>`;
+function achPump(){
+  if(achShowing||!ACHQ.length)return;const a=ACHQ.shift(),el=document.getElementById('achPop');if(!el)return;
+  achShowing=1;const nx=nextAch();
+  el.innerHTML=trophySVG()+`<div><em>ACHIEVEMENT UNLOCKED</em><b>${a.n}</b>${a.d}${nx?`<br>Next: ${nx.n} at ${fmtN(nx.k)} kills`:''}</div>`;
+  el.classList.add('on');try{snd('ach')}catch(e){}
+  setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{achShowing=0;achPump()},450)},3600);
+}
+function syncAchLbl(){const n=Object.keys(REC.ach||{}).filter(id=>ACH.some(a=>a.id===id)).length,l=document.getElementById('achLbl');if(l)l.textContent=`${n}/${ACH.length}`}
+function renderAch(head,list){
+  REC.ach=REC.ach||{};const k=lifeKills(),nx=nextAch(),prev=nx?[...ACH].reverse().find(a=>a.k<nx.k):null,n=Object.keys(REC.ach).length;
+  const base=prev?prev.k:0,pr=nx?Math.max(0,Math.min(1,(k-base)/(nx.k-base))):1;
+  const pend=S&&!S.ended?S.kills:(!S&&REC.run?REC.run.kills||0:0);
+  const mk=REC.modeKills||{};
+  $(head).innerHTML=!ACTIVE?'No save loaded. Pick a save slot to track achievements.':
+    `<span>Lifetime zombie kills, slot ${ACTIVE}</span><span class="big">${fmtN(k)}</span>`+
+    (pend?`<span>${fmtN(REC.kills)} from finished shifts + ${fmtN(pend)} in the ${S&&!S.ended?'current':'saved'} shift</span>`:'')+
+    (nx?`<span>Next: <b>${nx.n}</b> at ${fmtN(nx.k)} kills · ${fmtN(Math.max(0,nx.k-k))} to go</span><i class="prog" aria-hidden="true"><i style="width:${(pr*100).toFixed(1)}%"></i></i>`:'<span><b>Every achievement unlocked.</b></span>')+
+    `<span class="modes"><span>${n} of ${ACH.length} unlocked</span>`+Object.entries(DIFF).map(([d,v])=>`<span>${v.label}: <b>${fmtN(mk[d]||0)}</b></span>`).join('')+`</span>`+
+    (REC.cheat?`<span class="cheat">Achievement progress is switched off for this slot: ${REC.cheat}</span>`:'');
+  $(list).innerHTML=ACH.map(a=>{const t=REC.ach[a.id],isN=nx&&a.id===nx.id;
+    return `<div class="ac${t?' got':''}${isN?' next':''}">${trophySVG()}<div><b>${a.n}</b><span>${a.d}</span><em>${t?'Unlocked '+fmtDate(t):isN?`${fmtN(k)} / ${fmtN(a.k)} kills`:`Needs ${fmtN(a.k)} kills`}</em></div></div>`}).join('');
+}
+checkAch();
+function markCheat(why){if(!ACTIVE||REC.cheat)return;REC.cheat=why||'cheats were used';writeSlot(REC)}
 const saveRec=()=>{if(ACTIVE)writeSlot(REC)};
 const saveCfg=()=>{const st={muted,shake:shakeOn,diff,map:mapId};try{localStorage.setItem('lamplit-cfg',JSON.stringify(st))}catch(e){}if(ACTIVE){REC.settings=st;writeSlot(REC)}};
 function runData(){const P=S.P;return{map:S.map,diff:S.diff,char:S.char,cash:S.cash,earned:S.earned,lv:{...P.lv},wave:S.wave,score:S.score,kills:S.kills,bosses:S.bosses||0,hp:Math.ceil(P.hp),armor:Math.round(P.armor),own:{...P.own},ammo:{...P.ammo},cur:P.cur,at:Date.now()}}
@@ -853,7 +960,7 @@ function loadSlot(n){
   const o=readSlot(n);if(!o)return false;
   if(S&&!S.ended)saveRun();
   ACTIVE=n;REC=o;try{localStorage.setItem('lamplit-active',String(n))}catch(e){}
-  applySettings(REC.settings);checkUnlocks();writeSlot(REC);buildWorld();demoInit();syncMenu();return true;
+  applySettings(REC.settings);checkUnlocks();checkAch(true);writeSlot(REC);buildWorld();demoInit();syncMenu();return true;
 }
 function newSlot(n){
   if(readSlot(n))return false; // never overwrite a slot that holds a save
@@ -870,6 +977,7 @@ function settleRun(r){
   // a saved shift that the player chose to end: its kills now count
   REC.games++;REC.kills+=r.kills||0;REC.bosses=(REC.bosses||0)+(r.bosses||0);REC.waves=(REC.waves||0)+Math.max(0,(r.wave||1)-1);REC.earned=(REC.earned||0)+(r.earned||0);
   if(r.diff&&REC.wave[r.diff]!=null)REC.wave[r.diff]=Math.max(REC.wave[r.diff],r.wave||0);
+  REC.modeKills=REC.modeKills||{};if(r.diff)REC.modeKills[r.diff]=(REC.modeKills[r.diff]||0)+(r.kills||0);
   const mn=MAPS[r.map]?.id;if(mn)REC.maps[mn]=(REC.maps[mn]||0)+1;
   REC.run=null;
 }
@@ -916,6 +1024,7 @@ function snd(kind){
   else if(kind==='hurt')set('square',140,60,.18,.12);
   else if(kind==='pick')set('square',520,1040,.12,.07);
   else if(kind==='wave')set('triangle',330,660,.35,.1);
+  else if(kind==='ach'){set('square',523,1046,.5,.08);const o2=a.createOscillator(),g2=a.createGain();o2.connect(g2);g2.connect(a.destination);o2.type='triangle';o2.frequency.setValueAtTime(784,n+.12);o2.frequency.setValueAtTime(1046,n+.24);g2.gain.setValueAtTime(.0001,n);g2.gain.setValueAtTime(.07,n+.12);g2.gain.exponentialRampToValueAtTime(.001,n+.6);o2.start(n);o2.stop(n+.6)}
   else if(kind==='groan')set('sawtooth',rnd(70,95),rnd(45,60),.5,.025);
   else if(kind==='click')set('square',900,700,.03,.04);
   else if(kind==='door')set('square',300,180,.09,.08);
@@ -952,9 +1061,10 @@ addEventListener('keydown',e=>{
     if(state==='title'&&document.activeElement?.id==='mapBtn'&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();selectMap(mapId+(k==='arrowright'?1:-1));return}
     if(state==='title'&&view!=='main'&&(k==='escape'||k==='backspace')){menuView('main');return}
     if(state==='shop'&&(k==='escape'||k==='b')){closeShop();return}
+    if(state==='ach'&&(k==='escape'||k==='h')){closeAch();return}
   }
   if(state==='play'){
-    if(k==='1')swap('pistol');if(k==='2')swap('smg');if(k==='3')swap('shotgun');if(k==='4')swap('rifle');if(k==='5')swap('launcher');if(k==='6')swap('flamer');if(k==='q')cycle(1);if(k==='e'||k==='f')useCar();if(k==='b')openShop();
+    if(k==='1')swap('pistol');if(k==='2')swap('smg');if(k==='3')swap('shotgun');if(k==='4')swap('rifle');if(k==='5')swap('launcher');if(k==='6')swap('flamer');if(k==='q')cycle(1);if(k==='e'||k==='f')useCar();if(k==='b')openShop();if(k==='h')openAch();
     if(k==='p'||k==='escape')pause(true);
   }else if(state==='pause'&&(k==='p'||k==='escape'))pause(false);
   if(k==='m')toggleMute();
@@ -1060,7 +1170,7 @@ function blood(x,y,n,spd=50,col){
 }
 function killZ(z,i){
   const d=ZT[z.type];
-  S.Z.splice(i,1);S.score+=d.pts;S.kills++;if(z.type==='boss')S.bosses=(S.bosses||0)+1;earn(CASH[z.type],z.x,z.y-8);
+  S.Z.splice(i,1);S.score+=d.pts;S.kills++;if(!S.demo)checkAch();if(z.type==='boss')S.bosses=(S.bosses||0)+1;earn(CASH[z.type],z.x,z.y-8);
   blood(z.x,z.y,z.type==='boss'?60:z.type==='brute'?26:14,z.type==='boss'?110:70);
   const sp=SPR[z.type],sc=d.sc||1;
   gx.globalAlpha=.85;gx.drawImage(sp.d,R(z.x-sp.w0*sc/2),R(z.y-sp.h0*sc/2+2),sp.w0*sc,sp.h0*sc);gx.globalAlpha=1;
@@ -1674,7 +1784,13 @@ function hud(force){
   }).join('');
 }
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&state==='play')swap(b.dataset.w)});
-function show(id){for(const o of['ovStart','ovPause','ovOver','ovShop'])$(o).hidden=o!==id}
+function show(id){for(const o of['ovStart','ovPause','ovOver','ovShop','ovAch'])$(o).hidden=o!==id}
+let achFrom='play';
+function openAch(){
+  if(!S||(state!=='play'&&state!=='pause'))return;achFrom=state;
+  state='ach';keys.clear();mouse.down=false;touch.move=touch.aim=null;renderAch('achHead2','achList2');show('ovAch');focusFirst($('ovAch'));snd('click');
+}
+function closeAch(){if(state!=='ach')return;if(achFrom==='pause'){state='pause';show('ovPause');focusFirst($('ovPause'))}else{state='play';show(null);au()}}
 function renderShop(focusId){
   const P=S.P,cats=[...new Set(SHOP.map(i=>i.cat))];
   $('shopCash').textContent='$'+S.cash;
@@ -1730,6 +1846,7 @@ function menuView(v){
   view=v;document.querySelectorAll('#ovStart .view').forEach(e=>e.hidden=e.dataset.v!==v);
   if(v==='recs')renderRecs();
   if(v==='chars')renderChars();
+  if(v==='achs'){$('achSlot').textContent=ACTIVE?'· slot '+ACTIVE:'';renderAch('achHead','achList')}
   if(v==='slots'){renderSlots();if(!coarse){document.querySelector('#slotList .sl.on .mi, #slotList .mi')?.focus({preventScroll:true});return}}
   if(v==='chars'&&!coarse){$('charList').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}
   if(v==='newrun'){const r=REC.run;$('newrunMsg').textContent=r?`You have a saved shift: ${charById(r.char).name} on ${MAPS[r.map]?.name||'a map'}, ${DIFF[r.diff]?.label||''}, wave ${r.wave}, ${r.kills} kills. Starting fresh ends it, and its kills count toward unlocks.`:''}
@@ -1774,7 +1891,7 @@ function syncMenu(){
   $('mute').textContent=muted?'Sound off':'Sound on';
   if(!S)$('bs').textContent=REC.best[diff];
   const ch=charById(REC.char);$('charLbl').textContent=ch.name;
-  $('slotLbl').textContent=ACTIVE?'Slot '+ACTIVE:'None';
+  $('slotLbl').textContent=ACTIVE?'Slot '+ACTIVE:'None';syncAchLbl();
   const r=ACTIVE&&REC.run;$('cont').hidden=!r;$('play').classList.toggle('go',!r);
   if(r)$('contLbl').textContent=`wave ${r.wave} · ${MAPS[r.map]?.name||''}`;
   $('play').textContent=r?'New shift':'Start shift';
@@ -1865,15 +1982,23 @@ $('play').onclick=start;$('again').onclick=start;$('restart').onclick=start;$('r
 $('quit').onclick=toMenu;
 $('use').onclick=()=>useCar();
 $('pz').onclick=()=>pause(true);
-$('shb').onclick=openShop;$('pshop').onclick=openShop;
+$('shb').onclick=openShop;$('achb').onclick=openAch;$('achClose').onclick=closeAch;
+$('achb').addEventListener('touchstart',e=>{e.preventDefault();openAch()},{passive:false});
+$('rotFs').onclick=()=>$('fs').click();$('pshop').onclick=openShop;
 $('shb').addEventListener('touchstart',e=>{e.preventDefault();openShop()},{passive:false});
 $('pz').addEventListener('touchstart',e=>{e.preventDefault();pause(true)},{passive:false});
 $('use').addEventListener('touchstart',e=>{e.preventDefault();useCar()},{passive:false});
 let useKey='';
+let useHp=-1;
 function useBtn(){
-  const v=state==='play'&&S?(S.drive?'out':nearCar()?'in':''):'';
-  if(v===useKey)return;useKey=v;const b=$('use');b.hidden=!v;
-  b.textContent=v==='out'?(coarse?'Get out':'E · Get out'):(coarse?'Drive':'E · Drive');
+  const c=state==='play'&&S?(S.drive||nearCar()):null,v=c?(S.drive?'out':'in'):'';
+  const b=$('use');
+  if(v!==useKey){useKey=v;b.hidden=!v;useHp=-1;b.classList.toggle('out',v==='out');
+    if(v){const col=c.col||'#b33a2c';
+      b.innerHTML=`<svg viewBox="0 0 20 11" aria-hidden="true"><rect x="3" y="1" width="12" height="2" fill="#000"/><rect x="2" y="3" width="15" height="5" fill="#000"/><rect x="4" y="2" width="10" height="2" fill="#7fb0d8"/><rect x="8" y="2" width="1" height="2" fill="#000"/><rect x="3" y="4" width="13" height="3" fill="${col}"/><rect x="15" y="4" width="2" height="1" fill="#ffe9a8"/><rect x="2" y="4" width="1" height="1" fill="#e23b2e"/><rect x="4" y="7" width="3" height="3" fill="#111"/><rect x="12" y="7" width="3" height="3" fill="#111"/><rect x="5" y="8" width="1" height="1" fill="#888"/><rect x="13" y="8" width="1" height="1" fill="#888"/></svg>`+
+        `<span><b>${v==='out'?'Get out':'Drive'}<kbd>E</kbd></b><small>${v==='out'?'Car':'Car'} <i><u></u></i> <span class="hpn"></span></small></span>`;
+      b.setAttribute('aria-label',v==='out'?'Get out of the car':'Drive the car')}}
+  if(c){const h=Math.max(0,Math.round(c.hp));if(h!==useHp){useHp=h;const u=b.querySelector('u');if(u){u.style.width=h+'%';u.style.background=h<25?'#e23b2e':h<50?'#f5c542':'#6fae2a'}const n=b.querySelector('.hpn');if(n)n.textContent=h+'%'}}
 }$('quit2').onclick=toMenu;
 $('diffBtn').onclick=()=>cycleDiff(1);
 $('optSound').onclick=toggleMute;
@@ -1889,7 +2014,7 @@ function loop(now){
   if(banT>0){banT-=dt;$('ban').style.opacity=clamp(banT,0,1)}
   $('ban').style.visibility=$('evt').style.visibility=state==='play'?'visible':'hidden';
   render();hud();useBtn();bossBar();
-  const pzh=state!=='play';if($('pz').hidden!==pzh){$('pz').hidden=pzh;$('shb').hidden=pzh}
+  const pzh=state!=='play';if($('pz').hidden!==pzh){$('pz').hidden=pzh;$('shb').hidden=pzh;$('achb').hidden=pzh}
   requestAnimationFrame(loop);
 }
 
