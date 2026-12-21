@@ -23,7 +23,10 @@ h1 small{font-size:11px;color:var(--acc);margin-left:10px;text-shadow:none;lette
 .hp .bar{height:9px}.hp em{font-style:normal;color:var(--bone)}.arl{margin-top:6px}
 .bar.ar i{background:#5b8fd6;width:0}
 .use{position:absolute;left:50%;top:8px;transform:translateX(-50%);font:inherit;font-size:clamp(9px,1.8cqi,12px);line-height:1.3;color:#111;background:var(--bone);border:3px solid #000;box-shadow:3px 3px 0 #000;padding:8px 14px;min-height:44px;cursor:pointer}
-.use[hidden]{display:none}.use:focus-visible{outline:3px solid var(--acc)}
+.use[hidden]{display:none}
+.pz{position:absolute;top:8px;right:8px;width:44px;height:44px;display:flex;gap:5px;align-items:center;justify-content:center;background:rgba(20,4,8,.6);border:3px solid #000;box-shadow:inset 0 0 0 2px #5e1a20;cursor:pointer;padding:0}
+.pz i{display:block;width:6px;height:16px;background:var(--bone)}
+.pz:hover{background:rgba(94,26,32,.85)}.pz:focus-visible{outline:3px solid var(--acc)}.pz[hidden]{display:none}.use:focus-visible{outline:3px solid var(--acc)}
 .slots{display:flex;gap:6px}
 .slots button{font:inherit;font-size:9px;color:var(--bone);background:#1d0709;border:2px solid #000;box-shadow:inset 0 0 0 2px #5e1a20;padding:7px 8px;min-height:44px;min-width:64px;cursor:pointer;text-align:left;line-height:1.5}
 .slots button[aria-pressed=true]{background:var(--acc);color:#111;box-shadow:inset 0 0 0 2px #6f9a2a}
@@ -90,6 +93,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
     <canvas id="c" width="320" height="180"></canvas>
     <div class="banner" id="ban"></div>
     <button class="use" id="use" hidden></button>
+    <button class="pz" id="pz" hidden aria-label="Pause"><i></i><i></i></button>
     <div class="ov menu" id="ovStart">
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Dead</h2>
@@ -873,6 +877,8 @@ $('fs').onclick=async()=>{const c=document.querySelector('.case');try{if(documen
 $('play').onclick=start;$('again').onclick=start;$('restart').onclick=start;$('resume').onclick=()=>pause(false);$('mute').onclick=toggleMute;
 $('quit').onclick=toMenu;
 $('use').onclick=()=>useCar();
+$('pz').onclick=()=>pause(true);
+$('pz').addEventListener('touchstart',e=>{e.preventDefault();pause(true)},{passive:false});
 $('use').addEventListener('touchstart',e=>{e.preventDefault();useCar()},{passive:false});
 let useKey='';
 function useBtn(){
@@ -894,6 +900,7 @@ function loop(now){
   if(banT>0){banT-=dt;$('ban').style.opacity=clamp(banT,0,1)}
   $('ban').style.visibility=state==='play'?'visible':'hidden';
   render();hud();useBtn();
+  const pzh=state!=='play';if($('pz').hidden!==pzh)$('pz').hidden=pzh;
   requestAnimationFrame(loop);
 }
 
