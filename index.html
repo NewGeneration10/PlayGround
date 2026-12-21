@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlayGround — live HTML, CSS & JS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">▶</span> PlayGround</div>
+    <div class="actions">
+      <label class="select">
+        <span class="sr-only">Example</span>
+        <select id="examples" aria-label="Load example">
+          <option value="">Load example…</option>
+        </select>
+      </label>
+      <button id="run" title="Run (Ctrl/⌘+Enter)">Run</button>
+      <label class="toggle" title="Re-run automatically as you type">
+        <input type="checkbox" id="autorun" checked> Auto
+      </label>
+      <button id="share" title="Copy a link that contains your code">Share</button>
+      <button id="download" title="Download as a single HTML file">Download</button>
+      <button id="reset" class="ghost" title="Clear all editors">Reset</button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <section class="editors">
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-lang="html" aria-selected="true">HTML</button>
+        <button role="tab" class="tab" data-lang="css" aria-selected="false">CSS</button>
+        <button role="tab" class="tab" data-lang="js" aria-selected="false">JS</button>
+      </div>
+      <div class="editor-wrap">
+        <textarea id="html" class="editor active" spellcheck="false" aria-label="HTML editor"></textarea>
+        <textarea id="css" class="editor" spellcheck="false" aria-label="CSS editor"></textarea>
+        <textarea id="js" class="editor" spellcheck="false" aria-label="JavaScript editor"></textarea>
+      </div>
+    </section>
+
+    <div class="divider" id="divider" role="separator" aria-orientation="vertical" tabindex="0"></div>
+
+    <section class="output">
+      <div class="preview-bar">
+        <span>Preview</span>
+        <span id="status" class="status">ready</span>
+      </div>
+      <iframe id="preview" title="Preview" sandbox="allow-scripts allow-modals allow-forms allow-popups"></iframe>
+      <div class="console">
+        <div class="console-bar">
+          <span>Console</span>
+          <button id="clear-console" class="ghost small">Clear</button>
+        </div>
+        <ol id="console-log" aria-live="polite"></ol>
+        <form id="console-form" class="console-input">
+          <span>›</span>
+          <input id="console-cmd" autocomplete="off" spellcheck="false" placeholder="Evaluate in preview…" aria-label="Console input">
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
