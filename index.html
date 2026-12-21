@@ -94,6 +94,11 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
   .maps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .evt{position:absolute;left:8px;top:8px;max-width:min(44%,330px);font-size:clamp(7px,1.25cqi,11px);line-height:1.45;color:#f5c542;background:rgba(10,4,6,.72);border:2px solid #000;box-shadow:inset 0 0 0 1px #5e1a20;padding:5px 8px;pointer-events:none;opacity:0;transition:opacity .4s}
+.bossbar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(44%,380px);text-align:center;pointer-events:none;font-size:clamp(8px,1.4cqi,11px);color:var(--bone);text-shadow:2px 2px 0 #000}
+.bossbar b{font-weight:400;display:block;margin-bottom:4px;letter-spacing:.04em}
+.bbar{height:9px;background:#1a0608;border:2px solid #000;box-shadow:0 0 0 1px #5e1a20}
+.bbar i{display:block;height:100%;width:100%;background:linear-gradient(#e85a45,#a3171a);transition:width .15s}
+.bossbar.rage b{color:#ff7a5a}.bossbar.rage .bbar i{background:linear-gradient(#ff8a3a,#c0392b)}
 .mev{font-style:normal;color:#f5c542;font-size:.95em}
 .banner{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:clamp(14px,3vw,28px);color:var(--bone);text-shadow:3px 3px 0 #000;pointer-events:none;line-height:1.4}
 .banner small{display:block;font-size:.45em;color:var(--acc)}
@@ -120,6 +125,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
     <canvas id="c" width="448" height="252"></canvas>
     <div class="banner" id="ban"></div>
     <div class="evt" id="evt" role="status" aria-live="polite"></div>
+    <div class="bossbar" id="bossbar" role="meter" hidden><b id="bossName"></b><div class="bbar"><i id="bossFill"></i></div></div>
     <button class="use" id="use" hidden></button>
     <button class="pz" id="pz" hidden aria-label="Pause"><i></i><i></i></button>
     <button class="pz shb" id="shb" hidden aria-label="Open shop">$</button>
@@ -192,7 +198,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
     </div>
   </div>
   <div class="foot">
-    <div>Walkers <b>green</b> · Runners <b>red shirts</b> · Brutes <b>big</b> · Boss <b>every 5th wave</b></div>
+    <div>Walkers <b>green</b> · Runners <b>red shirts</b> · Brutes <b>big</b> · Boss <b id="bossTip">every 10 waves</b></div>
     <span><button class="mute" id="fs">Full screen</button> <button class="mute" id="mute">Sound on</button></span>
   </div>
 </div>
@@ -219,7 +225,7 @@ function variant(src,mode){
   const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');
   if(mode==='flip'){x.translate(src.width,0);x.scale(-1,1);x.drawImage(src,0,0);return c}
   x.drawImage(src,0,0);x.globalCompositeOperation='source-atop';
-  x.fillStyle=mode==='white'?'#fff':'rgba(40,10,10,.55)';x.fillRect(0,0,c.width,c.height);return c;
+  x.fillStyle=mode==='white'?'#fff':mode==='red'?'rgba(255,40,30,.55)':'rgba(40,10,10,.55)';x.fillRect(0,0,c.width,c.height);return c;
 }
 // Hi-res pass: same pixel map, drawn at 2x with smoothed edges (Scale2x), light/shade bands,
 // cloth texture, eye glints and a crisp outline. Output has a 1 hi-res pixel border for the outline.
@@ -258,7 +264,8 @@ function hd(src,pal,face){
 }
 function sheet(frames,pal,face){
   const lo=frames.map(f=>mk(f,pal)),r=lo.map(f=>hd(f,pal,face));
-  return{r,l:r.map(f=>variant(f,'flip')),w:r.map(f=>variant(f,'white')),d:variant(lo[0],'dark'),w0:lo[0].width,h0:lo[0].height};
+  const l=r.map(f=>variant(f,'flip'));
+  return{r,l,rr:r.map(f=>variant(f,'red')),rl:l.map(f=>variant(f,'red')),w:r.map(f=>variant(f,'white')),d:variant(lo[0],'dark'),w0:lo[0].width,h0:lo[0].height};
 }
 function walk(rows,a,b){const f1=rows.slice(),f2=rows.slice();f1[f1.length-1]=a;f2[f2.length-1]=b;return[rows,f1,f2]}
 
@@ -662,9 +669,12 @@ function earn(n,x,y){S.cash+=n;S.earned+=n;S.TX.push({x,y,s:'+$'+n,t:1.1});hud(t
 /* ---------- state ---------- */
 let mapId=0,S,state='title',muted=false,shakeOn=true,diff='normal',view='main',last=0,t=0,camX=160,camY=110,shake=0,banT=0;
 const DIFF={
-  easy:{label:'Easy',n:.75,hp:.75,spd:.85,dmg:.6,desc:'Fewer, slower, softer zombies.'},
-  normal:{label:'Normal',n:1,hp:1,spd:1,dmg:1,desc:'The shift as intended.'},
-  hard:{label:'Hard',n:1.3,hp:1.25,spd:1.15,dmg:1.4,desc:'More of them, faster, and they bite harder.'},
+  easy:{label:'Easy',n:.75,hp:.75,spd:.85,dmg:.6,desc:'Fewer, slower, softer zombies. Boss every 15 waves.',
+    boss:{every:15,hp:.85,dmg:.85,spd:.9,cd:[7,10],wind:.95,rush:2,enrage:0}},
+  normal:{label:'Normal',n:1,hp:1,spd:1,dmg:1,desc:'The shift as intended. Boss every 10 waves.',
+    boss:{every:10,hp:1.15,dmg:1,spd:1,cd:[4.5,6.5],wind:.75,rush:2.4,enrage:.35}},
+  hard:{label:'Hard',n:1.3,hp:1.25,spd:1.15,dmg:1.4,desc:'More of them, faster, and they bite harder. Boss every 5 waves.',
+    boss:{every:5,hp:1.35,dmg:1.2,spd:1.1,cd:[2.6,4],wind:.55,rush:2.8,enrage:.55}},
 };
 const freshRec=()=>({best:{easy:0,normal:0,hard:0},wave:{easy:0,normal:0,hard:0},kills:0,games:0});
 let REC=freshRec();
@@ -691,9 +701,10 @@ function planWave(bonus){
     const r=Math.random();
     q.push(w>=3&&r<Math.min(.08+w*.015,.22)?'brute':w>=2&&r<Math.min(.3+w*.03,.55)?'runner':'walker');
   }
-  if(w%5===0){for(let i=0;i<Math.floor(w/5);i++)q.splice(R(q.length/2),0,'boss')}
+  const BE=DIFF[S.diff].boss.every;
+  if(w%BE===0){for(let i=0;i<Math.floor(w/BE);i++)q.splice(R(q.length/2),0,'boss')}
   S.queue=q;S.spawnT=0;
-  banner(`Wave ${w}`,(bonus?`+$${bonus} survival bonus · `:'')+(w%5===0?'something big is coming':`${q.length} dead incoming`));
+  banner(`Wave ${w}`,(bonus?`+$${bonus} survival bonus · `:'')+(w%DIFF[S.diff].boss.every===0?'boss wave · something big is coming':`${q.length} dead incoming`));
 }
 function banner(a,b){$('ban').innerHTML=`${a}<small>${b}</small>`;banT=2.4}
 
@@ -723,6 +734,7 @@ function snd(kind){
   else if(kind==='door')set('square',300,180,.09,.08);
   else if(kind==='thud')set('triangle',120,40,.16,.16);
   else if(kind==='armor')set('triangle',700,300,.08,.07);
+  else if(kind==='roar')set('sawtooth',120,38,.9,.13);
   else if(kind==='alarm')set('square',880,860,.2,.04);
   else if(kind==='alarm2')set('square',640,630,.2,.04);
   else if(kind==='zap')set('sawtooth',rnd(1400,2200),120,.09,.035);
@@ -788,6 +800,44 @@ function swap(w){if(!S||!S.P.own[w]||S.P.cur===w)return;S.P.cur=w;S.P.cd=Math.ma
 function cycle(d){const o=Object.keys(GUNS).filter(w=>S.P.own[w]&&(w==='pistol'||S.P.ammo[w]>0));let i=o.indexOf(S.P.cur);swap(o[(i+d+o.length)%o.length])}
 
 /* ---------- game logic ---------- */
+/* ---------- bosses ---------- */
+const BOSSNAME=['The Butcher','Old Grinner','Big Mother','The Warden','Mr. Hollow','The Gravedigger','Night Nurse','Jawbone','The Landlord','Sister Ash'];
+function bossInit(z){
+  const B=DIFF[S.diff].boss;
+  z.hp=z.max=Math.ceil(z.max*B.hp);z.spd*=B.spd;
+  z.bs={name:BOSSNAME[Math.floor(Math.random()*BOSSNAME.length)],st:'walk',t:0,cd:rnd(B.cd[0],B.cd[1])*.6,ax:0,ay:0,dmg:B.dmg,atk:B.enrage>.4?.4:.5,rage:0};
+  banner(z.bs.name,`boss · ${DIFF[S.diff].label.toLowerCase()} · it charges when it roars`);snd('roar');shake=Math.max(shake,4);
+}
+function bossStun(z){const b=z.bs;b.st='stun';b.t=.9;shake=Math.max(shake,5);snd('thud');
+  for(let i=0;i<14;i++)S.FX.push({x:z.x+z.ax*10,y:z.y+z.ay*10,vx:rnd(-50,50),vy:rnd(-50,50),life:rnd(.2,.4),col:i&1?'#8f897c':'#5a5452'})}
+// returns movement override or null. Aggression: charge cooldown, wind-up time, rush speed, enrage.
+function bossAI(z,dt,pd){
+  const b=z.bs,B=DIFF[S.diff].boss,P=S.P;
+  if(!b.rage&&B.enrage>0&&z.hp<z.max*.4){b.rage=1;z.spd*=1+B.enrage;b.atk*=.8;snd('roar');shake=Math.max(shake,5);
+    if(state==='play')banner(b.name+' is enraged','it moves faster and charges more often');banT=Math.min(banT,1.6)}
+  const cdm=b.rage?.6:1;
+  if(b.st==='walk'){b.cd-=dt;
+    if(b.cd<=0&&pd<150&&pd>24&&!S.drive){b.st='wind';b.t=B.wind*(b.rage?.75:1);snd('roar')}
+    return null}
+  if(b.st==='wind'){b.t-=dt;const dx=P.x-z.x,dy=P.y-z.y,d=Math.hypot(dx,dy)||1;b.ax=dx/d;b.ay=dy/d;z.flash=Math.floor(b.t*16)%2?.05:0;
+    if(b.t<=0){b.st='rush';b.t=.85;b.hitP=0}
+    return{vx:b.ax,vy:b.ay,m:0}}
+  if(b.st==='rush'){b.t-=dt;
+    if(Math.random()<dt*40)S.FX.push({x:z.x+rnd(-6,6),y:z.y+10,vx:-b.ax*30+rnd(-10,10),vy:-b.ay*30,life:rnd(.2,.4),col:'#5a5452'});
+    if(!b.hitP&&!S.drive&&pd<z.r+P.r+3){b.hitP=1;hurt(ZT.boss.dmg*b.dmg*1.15,z.x,z.y);P.x+=b.ax*8;P.y+=b.ay*8;solid(P);shake=Math.max(shake,7);b.t=0}
+    if(b.t<=0){b.st='walk';b.cd=rnd(B.cd[0],B.cd[1])*cdm}
+    return{vx:b.ax,vy:b.ay,m:B.rush*(b.rage?1.15:1)}}
+  if(b.st==='stun'){b.t-=dt;if(b.t<=0){b.st='walk';b.cd=rnd(B.cd[0],B.cd[1])*cdm}return{vx:b.ax,vy:b.ay,m:0}}
+  return null;
+}
+function bossBar(){
+  const bs=S&&state!=='title'?S.Z.filter(z=>z.bs):[],el=$('bossbar');
+  if(!bs.length){if(!el.hidden)el.hidden=true;return}
+  const hp=bs.reduce((a,z)=>a+Math.max(0,z.hp),0),mx=bs.reduce((a,z)=>a+z.max,0),pct=Math.round(hp/mx*1000)/10;
+  const name=bs[0].bs.name+(bs.length>1?` +${bs.length-1}`:''),rage=bs.some(z=>z.bs.rage);
+  const key=name+pct+rage;if(el.dataset.k===key&&!el.hidden)return;el.dataset.k=key;
+  el.hidden=false;$('bossName').textContent=name;$('bossFill').style.width=pct+'%';el.classList.toggle('rage',rage);el.setAttribute('aria-label',`${name}: ${Math.ceil(pct)}% health`);
+}
 function spawnZ(type,at){
   const P=S.P;let x,y,tries=0;
   if(at){x=clamp(at.x+rnd(-5,5),8,WW-8);y=clamp(at.y+rnd(-5,5),8,WH-8)}
@@ -797,7 +847,9 @@ function spawnZ(type,at){
     x=side===0?8:side===1?WW-8:rnd(8,WW-8);y=side===2?8:side===3?WH-8:rnd(8,WH-8);tries++;
   }while((Math.hypot(x-P.x,y-P.y)<170||inOb(x,y))&&tries<30);
   const d=ZT[type],D=DIFF[S.diff],hpScale=(1+Math.max(0,S.wave-4)*.08)*D.hp;
-  S.Z.push({type,x,y,r:d.r,hp:Math.ceil(d.hp*hpScale),max:Math.ceil(d.hp*hpScale),spd:d.spd*D.spd*rnd(.88,1.12)*(1+Math.min(S.wave,15)*.015),flash:0,face:1,wt:rnd(0,1),side:Math.random()<.5?1:-1,stuck:0,kx:0,ky:0,atk:0});
+  const z={type,x,y,r:d.r,hp:Math.ceil(d.hp*hpScale),max:Math.ceil(d.hp*hpScale),spd:d.spd*D.spd*rnd(.88,1.12)*(1+Math.min(S.wave,15)*.015),flash:0,face:1,wt:rnd(0,1),side:Math.random()<.5?1:-1,stuck:0,kx:0,ky:0,atk:0};
+  if(type==='boss')bossInit(z);
+  S.Z.push(z);
 }
 function fire(){
   const P=S.P,g=GUNS[P.cur];
@@ -950,17 +1002,20 @@ function update(dt){
     for(const o of S.Z){if(o===z)continue;const ox=z.x-o.x,oy=z.y-o.y,od=ox*ox+oy*oy,rr=(z.r+o.r)*1.1;if(od<rr*rr&&od>0){const q=Math.sqrt(od);sx+=ox/q*(rr-q);sy+=oy/q*(rr-q)}}
     let vx=dx,vy=dy;
     if(lu&&dist<lu.reach){vx=0;vy=0;if(z.atk<=0){z.atk=.8;carHurt(lu.c,2);snd('thud')}}
-    if(z.stuck>0){vx+=-dy*z.side*1.4;vy+=dx*z.side*1.4;z.stuck-=dt}
+    let spm=1;
+    if(z.bs){const r=bossAI(z,dt,pd);if(r){vx=r.vx;vy=r.vy;spm=r.m}}
+    if(z.stuck>0&&spm===1){vx+=-dy*z.side*1.4;vy+=dx*z.side*1.4;z.stuck-=dt}
     const vl=Math.hypot(vx,vy)||1;
     const ox0=z.x,oy0=z.y;
-    z.x+=(vx/vl*z.spd*esp+z.kx)*dt+sx*.3;z.y+=(vy/vl*z.spd*esp+z.ky)*dt+sy*.3;
+    z.x+=(vx/vl*z.spd*esp*spm+z.kx)*dt+sx*.3;z.y+=(vy/vl*z.spd*esp*spm+z.ky)*dt+sy*.3;
     z.kx*=Math.pow(.002,dt);z.ky*=Math.pow(.002,dt);
     solid(z);z.ram-=dt;
     const moved=Math.hypot(z.x-ox0,z.y-oy0);
-    if(!lu&&moved<z.spd*dt*.35&&z.stuck<=0&&dist>z.r+P.r+2){z.stuck=rnd(.4,.9);z.side=Math.random()<.5?1:-1}
+    if(z.bs&&z.bs.st==='rush'&&moved<z.spd*spm*dt*.3)bossStun(z);
+    if(!lu&&spm===1&&moved<z.spd*dt*.35&&z.stuck<=0&&dist>z.r+P.r+2){z.stuck=rnd(.4,.9);z.side=Math.random()<.5?1:-1}
     z.face=dx>=0?1:-1;z.wt+=dt*(z.spd/20);z.flash-=dt;z.atk-=dt;
-    if(S.drive){if(pd<z.r+13&&z.atk<=0){z.atk=.6;const c=S.drive;c.hp-=d.dmg*DIFF[S.diff].dmg*.45;c.hit=.08;snd('thud');hud(true);if(c.hp<=0)explode(c)}}
-    else if(pd<z.r+P.r+1.5&&z.atk<=0){z.atk=.5;hurt(d.dmg,z.x,z.y)}
+    if(S.drive){if(pd<z.r+13&&z.atk<=0){z.atk=.6;const c=S.drive;c.hp-=d.dmg*DIFF[S.diff].dmg*.45*(z.bs?z.bs.dmg:1);c.hit=.08;snd('thud');hud(true);if(c.hp<=0)explode(c)}}
+    else if(pd<z.r+P.r+1.5&&z.atk<=0){z.atk=z.bs?z.bs.atk:.5;hurt(d.dmg*(z.bs?z.bs.dmg:1),z.x,z.y)}
   }
   if(S.Z.length&&Math.random()<dt*.35)snd('groan');
 
@@ -1223,7 +1278,7 @@ motel:[
 /* ---------- rendering ---------- */
 const dk=document.createElement('canvas');dk.width=W*Z;dk.height=H*Z;const dx=dk.getContext('2d');dx.setTransform(Z,0,0,Z,0,0);
 function drawSprite(sp,frame,face,x,y,sc,flash){
-  const set=flash?sp.w:face<0?sp.l:sp.r;const im=set[frame];
+  const set=flash==='red'?(face<0?sp.rl:sp.rr):flash?sp.w:face<0?sp.l:sp.r;const im=set[frame];
   cx.drawImage(im,RZ(x-sp.w0*sc/2)-.5*sc,RZ(y-sp.h0*sc/2)-.5*sc,(sp.w0+1)*sc,(sp.h0+1)*sc);
 }
 function render(){
@@ -1268,8 +1323,10 @@ function render(){
     }else{
       const z=a.z,d=ZT[z.type],sc=d.sc||1,sp=SPR[z.type];
       cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(R(z.x-z.r-ox),R(z.y+sp.h0*sc/2-2-oy),R(z.r*2),2);
-      drawSprite(sp,1+Math.floor(z.wt*4)%2,z.face,z.x-ox,z.y-oy,sc,z.flash>0);
-      if(z.type==='boss'||z.type==='brute'&&z.hp<z.max){
+      drawSprite(sp,1+Math.floor(z.wt*4)%2,z.face,z.x-ox,z.y-oy,sc,z.flash>0||(z.bs&&z.bs.rage&&Math.floor(t*6)%2?'red':false));
+      if(z.bs&&z.bs.st==='wind'){const k=1-z.bs.t/DIFF[S.diff].boss.wind;cx.strokeStyle=`rgba(226,59,46,${.4+.5*k})`;cx.lineWidth=1;cx.beginPath();cx.arc(z.x-ox,z.y-oy,z.r+10-k*6,0,7);cx.stroke();
+        cx.beginPath();cx.moveTo(z.x-ox,z.y-oy);cx.lineTo(z.x-ox+z.bs.ax*40*k,z.y-oy+z.bs.ay*40*k);cx.stroke()}
+            if(z.type==='boss'||z.type==='brute'&&z.hp<z.max){
         const w=z.type==='boss'?24:12;cx.fillStyle='#000';cx.fillRect(R(z.x-w/2-ox),R(z.y-sp.h0*sc/2-4-oy),w,2);
         cx.fillStyle='#e23b2e';cx.fillRect(R(z.x-w/2-ox),R(z.y-sp.h0*sc/2-4-oy),Math.max(0,R(w*z.hp/z.max)),2);
       }
@@ -1490,7 +1547,7 @@ function selectMap(i,back){
 $('mapList').addEventListener('click',e=>{const b=e.target.closest('.mc');if(b)selectMap(+b.dataset.map,true)});
 function syncMenu(){
   $('mapLbl').textContent=MAPS[mapId].name;
-  $('diffLbl').textContent=DIFF[diff].label;$('diffDesc').textContent=DIFF[diff].desc;
+  $('diffLbl').textContent=DIFF[diff].label;$('diffDesc').textContent=DIFF[diff].desc;$('bossTip').textContent=`every ${DIFF[diff].boss.every} waves`;
   $('optSound').innerHTML=`Sound <b>${muted?'Off':'On'}</b>`;$('optShake').innerHTML=`Screen shake <b>${shakeOn?'On':'Off'}</b>`;
   $('mute').textContent=muted?'Sound off':'Sound on';
   if(!S)$('bs').textContent=REC.best[diff];
@@ -1505,7 +1562,7 @@ const HOW=[
   ['walker','Walker','Slow and weak. Most of the horde.'],
   ['runner','Runner','Fast and fragile. Shoot first.'],
   ['brute','Brute','Soaks bullets, hits hard. Often drops loot.'],
-  ['boss','Boss','Every 5th wave. Bring the shotgun.'],
+  ['boss','Boss','Easy: every 15 waves. Normal: every 10. Hard: every 5. Roars, then charges. Make it hit a wall.'],
   ['hp','Medkit','Restores 30 health.'],
   ['armor','Body armor','+50 armor. Soaks 70% of each hit until it runs out.'],
   ['rifle','Rifle','Shop weapon. Each shot punches through 3 zombies.'],
@@ -1554,7 +1611,7 @@ function loop(now){
   shake=Math.max(0,shake-dt*20);
   if(banT>0){banT-=dt;$('ban').style.opacity=clamp(banT,0,1)}
   $('ban').style.visibility=$('evt').style.visibility=state==='play'?'visible':'hidden';
-  render();hud();useBtn();
+  render();hud();useBtn();bossBar();
   const pzh=state!=='play';if($('pz').hidden!==pzh){$('pz').hidden=pzh;$('shb').hidden=pzh}
   requestAnimationFrame(loop);
 }
