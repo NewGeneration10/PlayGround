@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, opening on a main menu with difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars to run zombies down, and pick up body armor to soak damage. A retro arcade twin-stick survival game in a blood-red cabinet frame.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, opening on a main menu with difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars to run zombies down, and pick up body armor to soak damage. Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. A retro arcade twin-stick survival game in a blood-red cabinet frame.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +26,17 @@ h1 small{font-size:11px;color:var(--acc);margin-left:10px;text-shadow:none;lette
 .use[hidden]{display:none}
 .pz{position:absolute;top:8px;right:8px;width:44px;height:44px;display:flex;gap:5px;align-items:center;justify-content:center;background:rgba(20,4,8,.6);border:3px solid #000;box-shadow:inset 0 0 0 2px #5e1a20;cursor:pointer;padding:0}
 .pz i{display:block;width:6px;height:16px;background:var(--bone)}
-.pz:hover{background:rgba(94,26,32,.85)}.pz:focus-visible{outline:3px solid var(--acc)}.pz[hidden]{display:none}.use:focus-visible{outline:3px solid var(--acc)}
+.pz:hover{background:rgba(94,26,32,.85)}.pz:focus-visible{outline:3px solid var(--acc)}.pz[hidden]{display:none}
+.shb{right:60px;font:inherit;font-size:16px;color:#f5c542}
+.cash{color:#f5c542!important}
+.shop{width:min(100%,760px);display:flex;flex-direction:column;gap:8px;text-align:left}
+.shop h4{margin:0;font-size:clamp(8px,1.5cqi,10px);font-weight:400;color:var(--dim)}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:6px}
+.si{font:inherit;font-size:clamp(8px,1.5cqi,10px);line-height:1.5;text-align:left;color:var(--bone);background:rgba(0,0,0,.5);border:2px solid #5e1a20;padding:7px 8px;min-height:44px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:start}
+.si b{font-weight:400}.si span{grid-column:1/-1;color:var(--dim)}.si em{font-style:normal;color:#f5c542}
+.si:hover:not(:disabled),.si:focus-visible{border-color:var(--acc);outline:none}
+.si:disabled{opacity:.5;cursor:default}.si.poor em{color:var(--red)}
+.si.bought{border-color:#f5c542;background:rgba(245,197,66,.18)}.use:focus-visible{outline:3px solid var(--acc)}
 .slots{display:flex;gap:6px}
 .slots button{font:inherit;font-size:9px;color:var(--bone);background:#1d0709;border:2px solid #000;box-shadow:inset 0 0 0 2px #5e1a20;padding:7px 8px;min-height:44px;min-width:64px;cursor:pointer;text-align:left;line-height:1.5}
 .slots button[aria-pressed=true]{background:var(--acc);color:#111;box-shadow:inset 0 0 0 2px #6f9a2a}
@@ -74,7 +84,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:8px;color:var(--dim);margin-top:10px;line-height:1.8}
 .foot b{color:var(--bone);font-weight:400}
 .mute{font:inherit;font-size:8px;color:var(--bone);background:none;border:2px solid #5e1a20;padding:6px 8px;cursor:pointer;min-height:32px}
-@media(max-height:540px){.tag{display:none}.ov{gap:8px}.view{gap:6px}.mi{min-height:36px;padding:5px 10px}.ov h2,.ov h2.logo{font-size:22px}.mlist{display:grid;grid-template-columns:1fr 1fr;width:min(100%,460px)}.mlist .go{grid-column:1/-1;margin-bottom:2px}.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cards div{padding:3px 6px}.cards img{width:20px;height:24px}main{width:min(100%,calc((100vh - 104px)*16/9 + 28px));padding:4px 8px}h1,.foot>div{display:none}.case{padding:6px}.hud{margin-bottom:6px;gap:6px 12px;font-size:9px}.hud span{margin-bottom:2px}.slots button{min-height:40px;min-width:0;padding:4px 6px;font-size:8px}.foot{margin-top:4px}.hud{flex-wrap:nowrap}.hp{flex:1 1 130px}.hp span{white-space:nowrap;margin-bottom:2px}.arl{margin-top:3px}.hp .bar{height:7px}.slots button{min-width:0;font-size:7px;line-height:1.5}.stat:last-child{display:none}.stat b{font-size:11px}.slots{gap:4px}}
+@media(max-height:540px){.sg{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.si{min-height:38px;padding:4px 6px}.tag{display:none}.ov{gap:8px}.view{gap:6px}.mi{min-height:36px;padding:5px 10px}.ov h2,.ov h2.logo{font-size:22px}.mlist{display:grid;grid-template-columns:1fr 1fr;width:min(100%,460px)}.mlist .go{grid-column:1/-1;margin-bottom:2px}.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cards div{padding:3px 6px}.cards img{width:20px;height:24px}main{width:min(100%,calc((100vh - 104px)*16/9 + 28px));padding:4px 8px}h1,.foot>div{display:none}.case{padding:6px}.hud{margin-bottom:6px;gap:6px 12px;font-size:9px}.hud span{margin-bottom:2px}.slots button{min-height:40px;min-width:0;padding:4px 6px;font-size:8px}.foot{margin-top:4px}.hud{flex-wrap:nowrap}.hp{flex:1 1 130px}.hp span{white-space:nowrap;margin-bottom:2px}.arl{margin-top:3px}.hp .bar{height:7px}.slots button{min-width:0;font-size:7px;line-height:1.5}.stat:last-child{display:none}.stat b{font-size:11px}.slots{gap:4px}}
 @media(max-width:600px){main{padding:8px}.case{padding:6px}.hud{gap:8px 10px}.slots button{min-width:56px;padding:6px}}
 </style>
 </head>
@@ -85,6 +95,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
   <div class="hud">
     <div class="hp"><span>Health <em id="hpn">100</em></span><div class="bar"><i id="hpf"></i></div><span class="arl">Armor <em id="arn">0</em></span><div class="bar ar"><i id="arf"></i></div></div>
     <div class="slots" id="slots"></div>
+    <div class="stat"><span>Cash</span><b id="cs" class="cash">$0</b></div>
     <div class="stat"><span>Wave</span><b id="wv">1</b></div>
     <div class="stat"><span>Score</span><b id="sc">0</b></div>
     <div class="stat"><span>Best</span><b id="bs" class="acc">0</b></div>
@@ -94,6 +105,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
     <div class="banner" id="ban"></div>
     <button class="use" id="use" hidden></button>
     <button class="pz" id="pz" hidden aria-label="Pause"><i></i><i></i></button>
+    <button class="pz shb" id="shb" hidden aria-label="Open shop">$</button>
     <div class="ov menu" id="ovStart">
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Dead</h2>
@@ -109,8 +121,8 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
       </div>
       <div class="view" data-v="how" hidden>
         <h3>How to play</h3>
-        <p class="kp"><b>WASD</b> move · <b>Mouse</b> aim · <b>Click</b> or <b>Space</b> shoot<br><b>1 2 3</b>, <b>Q</b> or wheel swap gun · <b>E</b> drive / get out · <b>P</b> pause · <b>M</b> mute<br>In a car: <b>W S</b> gas and brake · <b>A D</b> steer</p>
-        <p class="tp"><b>Left thumb</b> on the left half moves · <b>Right thumb</b> drag to aim, push further to fire · tap a gun to swap · tap <b>Drive</b> near a car, then steer with the left thumb</p>
+        <p class="kp"><b>WASD</b> move · <b>Mouse</b> aim · <b>Click</b> or <b>Space</b> shoot<br><b>1 2 3</b>, <b>Q</b> or wheel swap gun · <b>E</b> drive / get out · <b>B</b> shop · <b>P</b> pause · <b>M</b> mute<br>In a car: <b>W S</b> gas and brake · <b>A D</b> steer</p>
+        <p class="tp"><b>Left thumb</b> on the left half moves · <b>Right thumb</b> drag to aim, push further to fire · tap a gun to swap · tap <b>Drive</b> near a car, then steer with the left thumb · tap <b>$</b> for the shop</p>
         <div class="cards" id="howList"></div>
         <button class="mi back">Back</button>
       </div>
@@ -136,9 +148,16 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
       <p id="pauseMsg">Catch your breath.</p>
       <nav class="mlist" aria-label="Pause menu">
         <button class="mi go" id="resume">Resume</button>
+        <button class="mi" id="pshop">Shop <b id="pcash">$0</b></button>
         <button class="mi" id="restart">Restart</button>
         <button class="mi" id="quit">Main menu</button>
       </nav>
+    </div>
+    <div class="ov" id="ovShop" hidden>
+      <h2>Shop</h2>
+      <p>Cash <b class="cash" id="shopCash">$0</b> · the street waits while you shop</p>
+      <div class="shop" id="shopList"></div>
+      <nav class="mlist" aria-label="Shop"><button class="mi go" id="shopClose">Back to the street</button></nav>
     </div>
     <div class="ov" id="ovOver" hidden>
       <h2>You got bit</h2>
@@ -196,6 +215,7 @@ const SPR={
   boss:sheet(walk(bRows,'..kkk.......','.......kkk..'),{g:'#9c6fb3',G:'#6a4580',e:'#ffef5a',x:'#5a0a0a',c:'#2a2030',C:'#120c16',p:'#3a1f1f',k:'#0c0808'}),
 };
 const PICK={
+  cash:mk(['..yyy..','.yYYYy.','yYyyyYy','yYyYyYy','yYyyyYy','.yYYYy.','..yyy..'],{y:'#f5c542',Y:'#b88a1c'}),
   hp:mk(['.wwwww.','wwwrwww','wwwrwww','wrrrrrw','wwwrwww','wwwrwww','.wwwww.'],{w:'#f4e9d8',r:'#e23b2e'}),
   smg:mk(['.y.y.y.','.Y.Y.Y.','ooooooo','oOoOoOo','ooooooo'],{y:'#f5c542',Y:'#b88a1c',o:'#55613a',O:'#7c8c52'}),
   armor:mk(['.b...b.','bbb.bbb','bBbbbBb','bbbbbbb','bBbybBb','bbbbbbb','.bbbbb.'],{b:'#5b8fd6',B:'#2c4f7c',y:'#f5c542'}),
@@ -359,6 +379,30 @@ const ZT={
   boss:{hp:110,spd:15,r:11,dmg:34,pts:300,sc:2},
 };
 
+/* ---------- cash & shop ---------- */
+const CASH={walker:5,runner:8,brute:20,boss:150};
+const UP_COST={pistol:[50,110,190],smg:[80,150,240],shotgun:[90,170,260]};
+const UP_MAX=3;
+const SHOP=[
+  {id:'gun_smg',cat:'Weapons and ammo',name:'SMG',desc:'Unlock it, with 60 rounds',cost:()=>100,ok:P=>!P.own.smg,no:'Owned',buy:P=>{P.own.smg=1;P.ammo.smg+=60}},
+  {id:'gun_sg',cat:'Weapons and ammo',name:'Shotgun',desc:'Unlock it, with 16 shells',cost:()=>120,ok:P=>!P.own.shotgun,no:'Owned',buy:P=>{P.own.shotgun=1;P.ammo.shotgun+=16}},
+  {id:'ammo_smg',cat:'Weapons and ammo',name:'SMG rounds',desc:'+60 rounds',cost:()=>35,ok:P=>P.own.smg,no:'Buy the SMG first',buy:P=>{P.ammo.smg+=60}},
+  {id:'ammo_sg',cat:'Weapons and ammo',name:'Shotgun shells',desc:'+16 shells',cost:()=>35,ok:P=>P.own.shotgun,no:'Buy the shotgun first',buy:P=>{P.ammo.shotgun+=16}},
+  {id:'med',cat:'Healing',name:'Medkit',desc:'+30 health',cost:()=>30,ok:P=>P.hp<100,no:'Health is full',buy:P=>{P.hp=Math.min(100,P.hp+30)}},
+  {id:'surgery',cat:'Healing',name:'Field surgery',desc:'Back to full health',cost:()=>70,ok:P=>P.hp<100,no:'Health is full',buy:P=>{P.hp=100}},
+  {id:'vest',cat:'Healing',name:'Body armor',desc:'+50 armor',cost:()=>45,ok:P=>P.armor<100,no:'Armor is full',buy:P=>{P.armor=Math.min(100,P.armor+50)}},
+  ...['pistol','smg','shotgun'].map(g=>({id:'up_'+g,cat:'Weapon upgrades',name:GUNS[g].name+' upgrade',
+    desc:P=>P.lv[g]>=UP_MAX?'Fully upgraded':`Level ${P.lv[g]+1} to ${P.lv[g]+2}: +25% damage, 10% faster fire`,
+    cost:P=>UP_COST[g][Math.min(P.lv[g],UP_MAX-1)],ok:P=>P.own[g]&&P.lv[g]<UP_MAX,no:P=>P.lv[g]>=UP_MAX?'Fully upgraded':'Buy the '+GUNS[g].name+' first',buy:P=>{P.lv[g]++}})),
+];
+const GLY={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111','$':'011110010011110','+':'000010111010000'};
+function pixText(str,x,y,col){
+  x=R(x-str.length*2);y=R(y);
+  for(const[c,dx0,dy0]of[['#000',1,1],[col,0,0]]){cx.fillStyle=c;
+    [...str].forEach((ch,ci)=>{const g=GLY[ch];if(g)for(let i=0;i<15;i++)if(g[i]==='1')cx.fillRect(x+ci*4+i%3+dx0,y+Math.floor(i/3)+dy0,1,1)})}
+}
+function earn(n,x,y){S.cash+=n;S.earned+=n;S.TX.push({x,y,s:'+$'+n,t:1.1});hud(true)}
+
 /* ---------- state ---------- */
 let S,state='title',muted=false,shakeOn=true,diff='normal',view='main',last=0,t=0,camX=160,camY=110,shake=0,banT=0;
 const DIFF={
@@ -379,12 +423,12 @@ const saveRec=()=>{try{localStorage.setItem('lamplit-rec',JSON.stringify(REC))}c
 const saveCfg=()=>{try{localStorage.setItem('lamplit-cfg',JSON.stringify({muted,shake:shakeOn,diff}))}catch(e){}};
 function newGame(wave=1){
   buildWorld();
-  S={P:{x:320,y:200,r:3.5,hp:100,armor:0,inv:0,cd:0,cur:'pistol',own:{pistol:1,smg:0,shotgun:0},ammo:{smg:0,shotgun:0},walkT:0,moving:0,a:0},
+  S={P:{x:320,y:200,r:3.5,hp:100,armor:0,inv:0,cd:0,cur:'pistol',own:{pistol:1,smg:0,shotgun:0},ammo:{smg:0,shotgun:0},lv:{pistol:0,smg:0,shotgun:0},walkT:0,moving:0,a:0},
      C:CARSPEC.map(c=>({...c,v:0,hp:100,hit:0,wreck:false,smoke:0})),drive:null,
-     Z:[],B:[],FX:[],PK:[],L:[],score:0,wave:wave,diff,ended:false,queue:[],spawnT:0,inter:2.2,kills:0};
+     Z:[],B:[],FX:[],PK:[],L:[],score:0,wave:wave,diff,ended:false,queue:[],spawnT:0,inter:2.2,kills:0,cash:0,earned:0,TX:[]};
   planWave();
 }
-function planWave(){
+function planWave(bonus){
   const w=S.wave,q=[];
   const n=Math.round((6+w*3)*DIFF[S.diff].n);
   for(let i=0;i<n;i++){
@@ -393,7 +437,7 @@ function planWave(){
   }
   if(w%5===0){for(let i=0;i<Math.floor(w/5);i++)q.splice(R(q.length/2),0,'boss')}
   S.queue=q;S.spawnT=0;
-  banner(`Wave ${w}`,w%5===0?'something big is coming':`${q.length} dead incoming`);
+  banner(`Wave ${w}`,(bonus?`+$${bonus} survival bonus · `:'')+(w%5===0?'something big is coming':`${q.length} dead incoming`));
 }
 function banner(a,b){$('ban').innerHTML=`${a}<small>${b}</small>`;banT=2.4}
 
@@ -436,15 +480,16 @@ addEventListener('keydown',e=>{
   if(state!=='play'){
     const ov=[...document.querySelectorAll('.ov')].find(o=>!o.hidden);
     if(ov&&(k==='arrowdown'||k==='arrowup')){
-      e.preventDefault();const items=[...ov.querySelectorAll('button')].filter(b=>b.offsetParent);
+      e.preventDefault();const items=[...ov.querySelectorAll('button')].filter(b=>b.offsetParent&&!b.disabled);
       let i=items.indexOf(document.activeElement);i=i<0?0:(i+(k==='arrowdown'?1:items.length-1))%items.length;
       items[i].focus();snd('click');return;
     }
     if(state==='title'&&document.activeElement?.id==='diffBtn'&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();cycleDiff(k==='arrowright'?1:-1);return}
     if(state==='title'&&view!=='main'&&(k==='escape'||k==='backspace')){menuView('main');return}
+    if(state==='shop'&&(k==='escape'||k==='b')){closeShop();return}
   }
   if(state==='play'){
-    if(k==='1')swap('pistol');if(k==='2')swap('smg');if(k==='3')swap('shotgun');if(k==='q')cycle(1);if(k==='e'||k==='f')useCar();
+    if(k==='1')swap('pistol');if(k==='2')swap('smg');if(k==='3')swap('shotgun');if(k==='q')cycle(1);if(k==='e'||k==='f')useCar();if(k==='b')openShop();
     if(k==='p'||k==='escape')pause(true);
   }else if(state==='pause'&&(k==='p'||k==='escape'))pause(false);
   if(k==='m')toggleMute();
@@ -489,11 +534,11 @@ function spawnZ(type){
 function fire(){
   const P=S.P,g=GUNS[P.cur];
   if(P.cur!=='pistol'){if(P.ammo[P.cur]<=0){cycle(-1);return}P.ammo[P.cur]--}
-  P.cd=g.rate;
+  const lv=P.lv[P.cur]||0;P.cd=g.rate*(1-.1*lv);
   const mx=P.x+Math.cos(P.a)*7,my=P.y-1+Math.sin(P.a)*7;
   for(let i=0;i<g.n;i++){
     const a=P.a+rnd(-g.spread,g.spread)*(g.n>1?1:.5),sp=g.spd*rnd(.9,1.1);
-    S.B.push({x:mx,y:my,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:g.life*rnd(.85,1.1),dmg:g.dmg,col:g.col});
+    S.B.push({x:mx,y:my,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:g.life*rnd(.85,1.1),dmg:g.dmg*(1+.25*lv),col:g.col});
   }
   S.L.push({x:mx,y:my,r:g.n>1?60:40,t:.06});
   S.FX.push({x:P.x,y:P.y,vx:-Math.sin(P.a)*rnd(20,40),vy:Math.cos(P.a)*rnd(20,40)-10,life:rnd(.3,.5),col:'#d8b04a',decal:'#8a7032',g:1});
@@ -507,7 +552,7 @@ function blood(x,y,n,spd=50,col){
 }
 function killZ(z,i){
   const d=ZT[z.type];
-  S.Z.splice(i,1);S.score+=d.pts;S.kills++;
+  S.Z.splice(i,1);S.score+=d.pts;S.kills++;earn(CASH[z.type],z.x,z.y-8);
   blood(z.x,z.y,z.type==='boss'?60:z.type==='brute'?26:14,z.type==='boss'?110:70);
   const sp=SPR[z.type],sc=d.sc||1;
   gx.globalAlpha=.85;gx.drawImage(sp.d,R(z.x-sp.w0*sc/2),R(z.y-sp.h0*sc/2+2),sp.w0*sc,sp.h0*sc);gx.globalAlpha=1;
@@ -573,7 +618,8 @@ function update(dt){
     S.spawnT-=dt;
     if(S.spawnT<=0){spawnZ(S.queue.shift());S.spawnT=Math.max(.22,1.15-S.wave*.07)*rnd(.6,1.3)}
   }else if(!S.Z.length){
-    S.wave++;S.inter=3;P.hp=Math.min(100,P.hp+10);snd('wave');planWave();hud(true);
+    const bonus=20+S.wave*10;earn(bonus,P.x,P.y-12);
+    S.wave++;S.inter=3;P.hp=Math.min(100,P.hp+10);snd('wave');planWave(bonus);hud(true);
   }
 
   // bullets
@@ -646,6 +692,7 @@ function update(dt){
     if(f.life<=0){if(f.decal&&!inOb(f.x,f.y)&&!S.C.some(c=>Math.hypot(c.x-f.x,c.y-f.y)<12)){gx.fillStyle=f.decal;gx.fillRect(R(f.x),R(f.y),1,1)}S.FX.splice(i,1)}
   }
   for(let i=S.L.length-1;i>=0;i--){S.L[i].t-=dt;if(S.L[i].t<=0)S.L.splice(i,1)}
+  for(let i=S.TX.length-1;i>=0;i--){const x=S.TX[i];x.t-=dt;x.y-=14*dt;if(x.t<=0)S.TX.splice(i,1)}
   if(S.FX.length>600)S.FX.splice(0,S.FX.length-600);
 }
 
@@ -747,6 +794,7 @@ function drawDemo(ox,oy){
   drawEyes(zs,ox,oy);
 }
 function drawHud2(P,ox,oy){
+  for(const x of S.TX)if(x.t>.15||Math.floor(x.t*20)%2)pixText(x.s,x.x-ox,x.y-oy,'#f5c542');
   for(const c of S.C){if(c.wreck||(c!==S.drive&&c.hp>=100))continue;
     const x=R(c.x-ox)-9,y=R(c.y-oy)-14;cx.fillStyle='#000';cx.fillRect(x-1,y-1,20,4);
     cx.fillStyle=c.hp>50?'#b6e35a':c.hp>25?'#f5c542':'#e23b2e';cx.fillRect(x,y,Math.max(0,R(18*c.hp/100)),2)}
@@ -810,20 +858,45 @@ function lightLayer(P,ox,oy){
 let hudKey='';
 function hud(force){
   if(!S)return;
-  const P=S.P,k=[P.hp,P.armor,!!S.drive,S.drive?R(S.drive.hp):0,P.cur,P.ammo.smg,P.ammo.shotgun,P.own.smg,P.own.shotgun,S.wave,S.score].join();
+  const P=S.P,k=[P.hp,P.armor,!!S.drive,S.drive?R(S.drive.hp):0,P.cur,P.ammo.smg,P.ammo.shotgun,P.own.smg,P.own.shotgun,S.wave,S.score,S.cash,P.lv.pistol,P.lv.smg,P.lv.shotgun].join();
   if(!force&&k===hudKey)return;hudKey=k;
   $('hpf').style.width=P.hp+'%';$('hpn').textContent=P.hp;
   $('arf').style.width=P.armor+'%';$('arn').textContent=P.armor;
+  $('cs').textContent='$'+S.cash;
   $('wv').textContent=S.wave;$('sc').textContent=S.score;
   if(S.score>REC.best[S.diff]){REC.best[S.diff]=S.score;saveRec()}
   $('bs').textContent=REC.best[S.diff];
   $('slots').innerHTML=Object.entries(GUNS).map(([id,g])=>{
-    const own=P.own[id],am=id==='pistol'?'∞':own?P.ammo[id]:'—';
+    const own=P.own[id],am=(id==='pistol'?'∞':own?P.ammo[id]:'—')+(P.lv[id]?' Lv'+(P.lv[id]+1):'');
     return `<button data-w="${id}" aria-pressed="${P.cur===id}" ${own&&(id==='pistol'||P.ammo[id]>0)?'':'disabled'}>${g.key} ${g.name}<br>${am}</button>`;
   }).join('');
 }
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&state==='play')swap(b.dataset.w)});
-function show(id){for(const o of['ovStart','ovPause','ovOver'])$(o).hidden=o!==id}
+function show(id){for(const o of['ovStart','ovPause','ovOver','ovShop'])$(o).hidden=o!==id}
+function renderShop(focusId){
+  const P=S.P,cats=[...new Set(SHOP.map(i=>i.cat))];
+  $('shopCash').textContent='$'+S.cash;
+  $('shopList').innerHTML=cats.map(c=>`<h4>${c}</h4><div class="sg">`+SHOP.filter(i=>i.cat===c).map(i=>{
+    const ok=!!i.ok(P),cost=i.cost(P),poor=ok&&S.cash<cost,desc=typeof i.desc==='function'?i.desc(P):i.desc;
+    const why=typeof i.no==='function'?i.no(P):i.no;
+    return `<button class="si${poor?' poor':''}" data-id="${i.id}" ${ok&&!poor?'':'disabled'}><b>${i.name}</b><em>${ok?'$'+cost:''}</em><span>${ok?(poor?desc+' · need $'+(cost-S.cash)+' more':desc):why}</span></button>`;
+  }).join('')+'</div>').join('');
+  if(focusId){const b=$('shopList').querySelector(`[data-id="${focusId}"]`);if(b&&!b.disabled)b.focus({preventScroll:true});else focusFirst($('ovShop'))}
+}
+function buy(id){
+  const it=SHOP.find(i=>i.id===id),P=S.P;if(!it||!it.ok(P))return;
+  const c=it.cost(P);if(S.cash<c){snd('click');return}
+  S.cash-=c;it.buy(P);snd('pick');hud(true);renderShop(id);
+  const b=$('shopList').querySelector(`[data-id="${id}"]`);if(b){b.classList.add('bought');setTimeout(()=>b.classList.remove('bought'),250)}
+}
+function openShop(){
+  if(!S||(state!=='play'&&state!=='pause'))return;
+  state='shop';keys.clear();mouse.down=false;touch.move=touch.aim=null;
+  renderShop();show('ovShop');if(!coarse){const f=$('shopList').querySelector('button:not(:disabled)')||$('shopClose');f.focus({preventScroll:true})}snd('click');
+}
+function closeShop(){if(state!=='shop')return;state='play';show(null);au();hud(true)}
+$('shopList').addEventListener('click',e=>{const b=e.target.closest('.si');if(b&&!b.disabled)buy(b.dataset.id)});
+$('shopClose').onclick=closeShop;
 function start(){au();if(S&&!S.ended)endRun();newGame();state='play';show(null);hud(true);snd('wave');cv.focus?.()}
 function endRun(){if(!S||S.ended)return;S.ended=true;REC.games++;REC.kills+=S.kills;REC.wave[S.diff]=Math.max(REC.wave[S.diff],S.wave);saveRec()}
 function focusFirst(el){if(!coarse)el.querySelector('button:not([hidden])')?.focus({preventScroll:true})}
@@ -834,7 +907,7 @@ function menuView(v){
 }
 function toMenu(){
   endRun();S=null;state='title';buildWorld();demoInit();
-  $('hpf').style.width='100%';$('hpn').textContent=100;$('arf').style.width='0%';$('arn').textContent=0;$('use').hidden=true;$('wv').textContent=1;$('sc').textContent=0;$('bs').textContent=REC.best[diff];
+  $('hpf').style.width='100%';$('hpn').textContent=100;$('arf').style.width='0%';$('arn').textContent=0;$('use').hidden=true;$('cs').textContent='$0';$('wv').textContent=1;$('sc').textContent=0;$('bs').textContent=REC.best[diff];
   $('slots').innerHTML='';hudKey='';show('ovStart');menuView('main');
 }
 function cycleDiff(d){
@@ -859,16 +932,17 @@ const HOW=[
   ['boss','Boss','Every 5th wave. Bring the shotgun.'],
   ['hp','Medkit','Restores 30 health.'],
   ['armor','Body armor','+50 armor. Soaks 70% of each hit until it runs out.'],
+  ['cash','Cash','Earn it for kills and survived waves. Spend it in the shop.'],
   ['car','Cars','Hop in to run zombies down. They claw at it, and it blows up when wrecked.'],
   ['smg','SMG ammo','Unlocks the SMG, plus 70 rounds.'],
   ['shotgun','Shells','Unlocks the shotgun, plus 18 shells.'],
 ];
 $('howList').innerHTML=HOW.map(([k,n,d])=>`<div><img alt="" src="${(k==='car'?CARSPEC[0].img:SPR[k]?SPR[k].r[1]:PICK[k]).toDataURL()}"><span><b>${n}</b>${d}</span></div>`).join('');
-function pause(on){if(on&&state==='play'){state='pause';$('pauseMsg').textContent=`${DIFF[S.diff].label} · wave ${S.wave} · ${S.score} points`;show('ovPause');focusFirst($('ovPause'))}else if(!on&&state==='pause'){state='play';show(null);au()}}
+function pause(on){if(on&&state==='play'){state='pause';$('pcash').textContent='$'+S.cash;$('pauseMsg').textContent=`${DIFF[S.diff].label} · wave ${S.wave} · ${S.score} points`;show('ovPause');focusFirst($('ovPause'))}else if(!on&&state==='pause'){state='play';show(null);au()}}
 function gameOver(){
   state='over';
   const b=REC.best[S.diff];endRun();
-  $('overMsg').innerHTML=`${DIFF[S.diff].label} · wave <b>${S.wave}</b> · <b>${S.kills}</b> kills · <b>${S.score}</b> points${S.score>=b&&S.score>0?'<br><b>New best!</b>':''}<br>Best: ${b}`;
+  $('overMsg').innerHTML=`${DIFF[S.diff].label} · wave <b>${S.wave}</b> · <b>${S.kills}</b> kills · <b>${S.score}</b> points · <b>$${S.earned}</b> earned${S.score>=b&&S.score>0?'<br><b>New best!</b>':''}<br>Best: ${b}`;
   setTimeout(()=>{if(state==='over'){show('ovOver');focusFirst($('ovOver'))}},900);
 }
 function toggleMute(){muted=!muted;saveCfg();syncMenu();if(muted&&ac)ac.suspend?.();else{au();snd('click')}}
@@ -878,6 +952,8 @@ $('play').onclick=start;$('again').onclick=start;$('restart').onclick=start;$('r
 $('quit').onclick=toMenu;
 $('use').onclick=()=>useCar();
 $('pz').onclick=()=>pause(true);
+$('shb').onclick=openShop;$('pshop').onclick=openShop;
+$('shb').addEventListener('touchstart',e=>{e.preventDefault();openShop()},{passive:false});
 $('pz').addEventListener('touchstart',e=>{e.preventDefault();pause(true)},{passive:false});
 $('use').addEventListener('touchstart',e=>{e.preventDefault();useCar()},{passive:false});
 let useKey='';
@@ -900,7 +976,7 @@ function loop(now){
   if(banT>0){banT-=dt;$('ban').style.opacity=clamp(banT,0,1)}
   $('ban').style.visibility=state==='play'?'visible':'hidden';
   render();hud();useBtn();
-  const pzh=state!=='play';if($('pz').hidden!==pzh)$('pz').hidden=pzh;
+  const pzh=state!=='play';if($('pz').hidden!==pzh){$('pz').hidden=pzh;$('shb').hidden=pzh}
   requestAnimationFrame(loop);
 }
 
@@ -911,12 +987,12 @@ function boot(data){
   syncMenu();menuView(data&&data.view&&!data.run?data.view:'main');
   if(data&&data.run&&data.run.hp>0){
     const r=data.run;newGame(r.wave);
-    Object.assign(S.P,{hp:r.hp,armor:r.armor||0,own:r.own,ammo:r.ammo,cur:r.cur});S.score=r.score;S.kills=r.kills||0;
+    Object.assign(S.P,{hp:r.hp,armor:r.armor||0,own:r.own,ammo:r.ammo,cur:r.cur});S.score=r.score;S.kills=r.kills||0;S.cash=r.cash||0;S.earned=r.earned||0;if(r.lv)S.P.lv={...S.P.lv,...r.lv};
     state='pause';$('pauseMsg').textContent=`Back on wave ${S.wave} · ${S.score} points`;show('ovPause');focusFirst($('ovPause'));hud(true);
   }
   requestAnimationFrame(loop);
 }
-window.claude?.hot?.snapshot?.(()=>({diff,view,run:S&&(state==='play'||state==='pause')?{wave:S.wave,score:S.score,kills:S.kills,hp:S.P.hp,armor:S.P.armor,own:S.P.own,ammo:S.P.ammo,cur:S.P.cur}:null}));
+window.claude?.hot?.snapshot?.(()=>({diff,view,run:S&&(state==='play'||state==='pause'||state==='shop')?{cash:S.cash,earned:S.earned,lv:S.P.lv,wave:S.wave,score:S.score,kills:S.kills,hp:S.P.hp,armor:S.P.armor,own:S.P.own,ammo:S.P.ammo,cur:S.P.cur}:null}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
