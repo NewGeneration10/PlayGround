@@ -35,14 +35,14 @@
     if (Math.abs(x - player.x) < 125 && Math.abs(y - player.y) < 100) continue;
     if (path(x, y)) continue;
     const radius = 12 + rand() * 5;
-    trees.push({ x, y, radius, tone: Math.floor(rand() * 4), size: rand() < .22 ? 1.16 : 1 });
+    trees.push({ x, y, radius, tone: Math.floor(rand() * 8), size: rand() < .22 ? 1.16 : 1 });
     obstacles.push({ type: 'circle', x, y: y + 1, r: radius * .55 });
   }
   for (let i = 0; i < 31; i++) {
     const x = 40 + rand() * (world.w - 80), y = 40 + rand() * (world.h - 80);
     if (path(x, y) || (Math.abs(x - player.x) < 105 && Math.abs(y - player.y) < 85)) continue;
     const r = 4 + rand() * 5;
-    rocks.push({ x, y, r, tone: Math.floor(rand() * 3) });
+    rocks.push({ x, y, r, tone: Math.floor(rand() * 8) });
     obstacles.push({ type: 'circle', x, y: y + 1, r: r * .8 });
   }
   // Small outpost props along the far edges of the clearing.
@@ -55,7 +55,7 @@
   for (let i = 0; i < 250; i++) {
     const x = 20 + rand() * (world.w - 40), y = 20 + rand() * (world.h - 40);
     if (path(x, y)) continue;
-    flowers.push({ x, y, color: ['#e7c86d', '#db9675', '#d2ded0'][Math.floor(rand() * 3)], tall: rand() < .32 });
+    flowers.push({ x, y, color: ['#e7c86d', '#db9675', '#d2ded0', '#f4a7b9', '#7fd4c7', '#f6cf71', '#b3a1ec', '#ff6b8b'][Math.floor(rand() * 8)], tall: rand() < .32 });
   }
 
   function rect(x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
@@ -87,11 +87,14 @@
     for (let y = 18; y < world.h - 15; y += 42) { rect(8, y, 12, 3, '#927d55'); rect(world.w - 20, y, 12, 3, '#927d55'); }
     // A little painted wayfinding mark, and a circular grass island around the player.
     rect(527, 213, 41, 3, '#d6c58e'); rect(527, 213, 3, 18, '#d6c58e'); rect(541, 221, 12, 2, '#d6c58e');
+    // Bright stepping stones across the gravel, colorful markers of the trail.
+    const stones = [[540,410,'#f4a7b9'],[562,401,'#7fd4c7'],[585,416,'#f6cf71'],[608,405,'#b3a1ec'],[496,428,'#ff6b8b'],[632,388,'#c8e36a'],[655,407,'#e8955c'],[520,398,'#7fd4c7']];
+    for(const st of stones){ rect(st[0]-2,st[1]-2,5,5,st[2]); rect(st[0]-1,st[1]-1,3,3,'#fff3d4'); }
   }
 
   function drawTree(t) {
     const x = Math.round(t.x), y = Math.round(t.y), s = t.size;
-    const palettes = [ ['#304b39','#3e6042','#4e7148','#66834e'], ['#354b3c','#42644a','#56764c','#748551'], ['#3b4e3b','#4a6544','#617849','#879052'], ['#344b41','#42634e','#527451','#6b8256'] ];
+    const palettes = [ ['#304b39','#3e6042','#4e7148','#66834e'], ['#354b3c','#42644a','#56764c','#748551'], ['#3b4e3b','#4a6544','#617849','#879052'], ['#344b41','#42634e','#527451','#6b8256'], ['#5b3a2e','#8d5a3f','#b07a4e','#d4a875'], ['#4a3c4b','#6a4f72','#9a6fa8','#c7a8d9'], ['#4b4a2e','#7a753f','#a89d4e','#d4c275'], ['#2e4b4f','#3f6a72','#5f9aa8','#8fc7d9'] ];
     const p = palettes[t.tone];
     rect(x - 9 * s + 3, y - 2 * s + 11, 19 * s, 9 * s, '#344c3a');
     rect(x - 5 * s, y + 2 * s, 10 * s, 10 * s, '#69533a');
@@ -106,7 +109,7 @@
   }
   function drawRock(r) {
     const x = Math.round(r.x), y = Math.round(r.y), s = r.r;
-    const colors = [['#737765','#969781','#b5ad8b'], ['#686f67','#8b9280','#a8a88d'], ['#777565','#9d9677','#c0ad89']][r.tone];
+    const colors = [['#737765','#969781','#b5ad8b'], ['#686f67','#8b9280','#a8a88d'], ['#777565','#9d9677','#c0ad89'], ['#6d5b4b','#9d856b','#c8a878'], ['#5b4b6d','#8b759d','#b8a0c8'], ['#4b5b5b','#758b8b','#a8c8c8'], ['#6d4b4b','#9d7575','#c8a8a8'], ['#4b6d5b','#759d8b','#a8c8b8']][r.tone];
     rect(x - s + 2, y + s - 2, s * 2, 4, '#344b3b');
     rect(x - s, y - 2, s * 2, s, colors[0]); rect(x - s + 2, y - s + 1, s * 2 - 4, s, colors[1]);
     rect(x - s + 4, y - s + 1, s, 2, colors[2]);
@@ -165,7 +168,7 @@
     rect(-9,-18+bob,4,4,'#658150'); rect(6,-18+bob,4,4,'#658150');
     rect(-6,-19+bob,12,2,'#8ca66a'); rect(-2,-18+bob,3,6,'#d0bd86');
     // Neck, warm face, ears and hair.
-    rect(-3,-22+bob,6,4,'#b9855f'); rect(-7,-29+bob,14,9,'#d9aa7d');
+    rect(-3,-22+bob,6,4,'#b9855f'); rect(-7,-29+bob,14,9,'#d9aa7d'); rect(-4,-20+bob,8,3, female?'#7fd4c7':'#f4a7b9');
     rect(-8,-27+bob,2,4,'#c28b68'); rect(6,-27+bob,2,4,'#c28b68');
     const hair=female?'#4b352d':'#473c32';
     rect(-8,-30+bob,16,4,hair); rect(-7,-32+bob,13,3,hair); rect(-8,-27+bob,3,5,hair); rect(5,-27+bob,3,4,hair);
