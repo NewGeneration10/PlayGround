@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101513" />
+  <title>Last Light — Deadwood County</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Last Light zombie survival game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar" id="topbar" hidden>
+      <div class="brand"><span class="brand-mark">✦</span><span>LAST <b>LIGHT</b></span><i>DEADWOOD COUNTY</i></div>
+      <div class="day-card"><span class="day-icon">☼</span><span><small>UNTIL DAWN</small><strong id="time-left">03:00</strong></span></div>
+      <div class="wave-card"><span class="wave-label">THREAT</span><strong id="wave-number">01</strong><span class="wave-sub">WAVE</span></div>
+    </header>
+    <section class="status-panel" id="status-panel" hidden>
+      <div class="status-row"><span class="pixel-heart">♥</span><div class="bar-wrap"><div class="bar health" id="health-bar"></div></div><b id="health-value">100</b></div>
+      <div class="status-row"><span class="ammo-icon">✦</span><div class="bar-wrap"><div class="bar stamina" id="stamina-bar"></div></div><b id="stamina-value">100</b></div>
+      <div class="weapon"><span class="weapon-icon">╱</span><span><b>IRON PIPE</b><small>MELEE · READY</small></span><kbd>SPACE</kbd></div>
+    </section>
+    <div class="objective" id="objective" hidden><span class="objective-dot"></span><span>HOLD OUT UNTIL DAWN</span><span class="objective-divider"></span><span id="kills">0</span><small>ELIMINATED</small></div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="controls-hint" id="controls-hint" hidden><span>WASD</span> MOVE <i>·</i> <span>SPACE</span> SWING <i>·</i> <span>SHIFT</span> SPRINT</div>
+    <div class="mobile-controls" id="mobile-controls" hidden>
+      <div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-knob" id="joy-knob"></div></div>
+      <div class="action-buttons"><button class="action-btn sprint-btn" id="sprint-btn" aria-label="Sprint"><span>»</span><small>RUN</small></button><button class="action-btn attack-btn" id="attack-btn" aria-label="Attack"><span>⚔</span><small>SWING</small></button></div>
+    </div>
+    <section class="screen title-screen" id="title-screen">
+      <div class="title-content">
+        <div class="eyebrow"><span></span> A SURVIVAL STORY <span></span></div>
+        <h1>LAST<br /><em>LIGHT</em></h1>
+        <div class="title-rule"><span></span><b>✦</b><span></span></div>
+        <p class="subtitle">DEADWOOD COUNTY, 1994</p>
+        <p class="intro">The radio says rescue comes at dawn.<br />The dead say otherwise.</p>
+        <button class="primary-btn" id="start-btn"><span>ENTER THE NIGHT</span><b>→</b></button>
+        <div class="title-foot"><span>FIELD NOTE 01 / 07</span><span>NO ONE IS COMING BEFORE SUNRISE</span></div>
+      </div>
+      <div class="title-side-note">BLACK CREEK<br />EVACUATION ZONE <span>— 4 MI</span></div>
+    </section>
+    <section class="screen end-screen" id="end-screen" hidden>
+      <div class="end-card"><div class="eyebrow"><span></span> DEADWOOD COUNTY <span></span></div><h2 id="end-title">THE NIGHT<br /><em>CLAIMS YOU</em></h2><p id="end-copy">There are no more radio calls.</p><div class="final-stats"><span><b id="final-kills">0</b><small>INFECTED DOWN</small></span><span><b id="final-time">00:00</b><small>TIME SURVIVED</small></span></div><button class="primary-btn" id="restart-btn"><span>TRY AGAIN</span><b>↻</b></button></div>
+    </section>
+    <div class="screen pause-screen" id="pause-screen" hidden><div class="pause-card"><span class="eyebrow">SAFE FOR A MOMENT</span><h2>PAUSED</h2><button class="primary-btn" id="resume-btn"><span>BACK TO IT</span><b>→</b></button><small>PRESS ESC TO RESUME</small></div></div>
+    <footer class="bottom-note" id="bottom-note"><span>✦</span> KEEP MOVING. KEEP BREATHING. <span>✦</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

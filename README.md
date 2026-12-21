@@ -1,18 +1,12 @@
-# PlayGround
+# Last Light — Deadwood County
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+A small, original top-down pixel-art zombie survival game made for desktop and mobile browsers. Hold out for three minutes until rescue reaches Black Creek. Move through the woods, use your iron pipe to keep infected back, and collect supply crates to recover health.
 
-**Created using [OMGithub.com](https://go.ondev.store/).**
+## Play
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/NewGeneration10/PlayGround)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/NewGeneration10/PlayGround)
+Open `index.html` in a modern browser, or serve this folder locally (for example: `python3 -m http.server 3002`).
 
-- 🎮 [Open the project](https://go.ondev.store/NewGeneration10/PlayGround).
-- ✨ [Remix this project](https://go.ondev.store/NewGeneration10/PlayGround?remix=1).
-- 💻 [Explore the source](https://github.com/NewGeneration10/PlayGround).
-- 🛠️ [Check build runs](https://github.com/NewGeneration10/PlayGround/actions).
-- 🐛 [Report an issue](https://github.com/NewGeneration10/PlayGround/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/NewGeneration10).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-<!-- omgithub:readme:end -->
+- **Desktop:** WASD or arrow keys to move, **Space** to swing, **Shift** to sprint, **Esc** to pause.
+- **Touch:** drag the left joystick to move; use **RUN** and **SWING** on the right.
+
+The infected arrive in increasingly dangerous waves. Stay mobile, watch your stamina, and make it to dawn.
