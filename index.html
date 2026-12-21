@@ -117,7 +117,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
     <div class="stat"><span>Best</span><b id="bs" class="acc">0</b></div>
   </div>
   <div class="screen">
-    <canvas id="c" width="320" height="180"></canvas>
+    <canvas id="c" width="448" height="252"></canvas>
     <div class="banner" id="ban"></div>
     <div class="evt" id="evt" role="status" aria-live="polite"></div>
     <button class="use" id="use" hidden></button>
@@ -199,13 +199,14 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
 </main>
 <script>
 {
-const W=320,H=180,WW=640,WH=400;
+const W=224,H=126,WW=640,WH=400,Z=2; // W×H world units in view, drawn at Z device pixels per unit
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 cx.imageSmoothingEnabled=false;
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const R=Math.round;
+const RZ=v=>Math.round(v*Z)/Z; // snap to the hi-res pixel grid
 
 /* ---------- sprites ---------- */
 function mk(rows,pal){
@@ -220,9 +221,44 @@ function variant(src,mode){
   x.drawImage(src,0,0);x.globalCompositeOperation='source-atop';
   x.fillStyle=mode==='white'?'#fff':'rgba(40,10,10,.55)';x.fillRect(0,0,c.width,c.height);return c;
 }
-function sheet(frames,pal){
-  const r=frames.map(f=>mk(f,pal));
-  return{r,l:r.map(f=>variant(f,'flip')),w:r.map(f=>variant(f,'white')),d:variant(r[0],'dark'),w0:r[0].width,h0:r[0].height};
+// Hi-res pass: same pixel map, drawn at 2x with smoothed edges (Scale2x), light/shade bands,
+// cloth texture, eye glints and a crisp outline. Output has a 1 hi-res pixel border for the outline.
+function hd(src,pal,face){
+  const w=src.width,h=src.height,sd=src.getContext('2d').getImageData(0,0,w,h).data;
+  const K=(x,y)=>{if(x<0||y<0||x>=w||y>=h)return 0;const i=(y*w+x)*4;return sd[i+3]?((sd[i]<<16)|(sd[i+1]<<8)|sd[i+2])+1:0};
+  const W2=w*2,H2=h*2,E=new Int32Array(W2*H2);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const P=K(x,y),A=K(x,y-1),B=K(x+1,y),C=K(x-1,y),D=K(x,y+1);
+    let e0=P,e1=P,e2=P,e3=P;
+    if(P){if(C===A&&C!==D&&A!==B&&A)e0=A;if(A===B&&A!==C&&B!==D&&B)e1=B;if(D===C&&D!==B&&C!==A&&C)e2=C;if(B===D&&B!==A&&D!==C&&D)e3=D}
+    else{ // only round inner corners into empty space, never grow the silhouette much
+      if(C&&C===A&&C!==D&&A!==B&&K(x-1,y-1)===C)e0=C;if(A&&A===B&&A!==C&&B!==D&&K(x+1,y-1)===A)e1=A;
+      if(D&&D===C&&D!==B&&C!==A&&K(x-1,y+1)===D)e2=D;if(B&&B===D&&B!==A&&D!==C&&K(x+1,y+1)===B)e3=B}
+    E[(y*2)*W2+x*2]=e0;E[(y*2)*W2+x*2+1]=e1;E[(y*2+1)*W2+x*2]=e2;E[(y*2+1)*W2+x*2+1]=e3;
+  }
+  const G=(x,y)=>x<0||y<0||x>=W2||y>=H2?0:E[y*W2+x];
+  if(face)for(const[x,y,c]of face)E[y*W2+x]=c;
+  const eye=pal&&pal.e?parseInt(pal.e.slice(1),16)+1:-1;
+  const c=document.createElement('canvas');c.width=W2+2;c.height=H2+2;const cx2=c.getContext('2d'),img=cx2.createImageData(W2+2,H2+2),o=img.data;
+  const put=(x,y,r,g,b,a)=>{const i=((y+1)*(W2+2)+x+1)*4;o[i]=r;o[i+1]=g;o[i+2]=b;o[i+3]=a};
+  for(let y=-1;y<=H2;y++)for(let x=-1;x<=W2;x++){
+    const k=G(x,y);
+    if(!k){if(G(x-1,y)||G(x+1,y)||G(x,y-1)||G(x,y+1))put(x,y,10,6,8,235);continue}
+    let r=((k-1)>>16)&255,g=((k-1)>>8)&255,b=(k-1)&255,m=1;
+    const up=G(x,y-1),dn=G(x,y+1),rt=G(x+1,y);
+    if(k===eye){m=(x%2===0&&y%2===0)?1.6:1}
+    else{
+      if(up!==k)m=up?1.14:1.22;else if(dn!==k)m=.8;
+      if(rt!==k&&dn===k&&up===k)m*=.9;
+      if(up===k&&dn===k&&(x*3+y*5)%7===0)m*=.92;
+    }
+    put(x,y,Math.min(255,r*m+(m>1?12:0)),Math.min(255,g*m+(m>1?12:0)),Math.min(255,b*m+(m>1?12:0)),255);
+  }
+  cx2.putImageData(img,0,0);return c;
+}
+function sheet(frames,pal,face){
+  const lo=frames.map(f=>mk(f,pal)),r=lo.map(f=>hd(f,pal,face));
+  return{r,l:r.map(f=>variant(f,'flip')),w:r.map(f=>variant(f,'white')),d:variant(lo[0],'dark'),w0:lo[0].width,h0:lo[0].height};
 }
 function walk(rows,a,b){const f1=rows.slice(),f2=rows.slice();f1[f1.length-1]=a;f2[f2.length-1]=b;return[rows,f1,f2]}
 
@@ -231,7 +267,7 @@ const zRows=['..gggg..','.gGggGg.','.geggeg.','..gxgg..','gccccccg','g.cCcc.g','
 const bRows=['...gggggg...','..gGggggGg..','..ggeggegg..','...ggxxgg...','.gccccccccg.','ggccCccCccgg','gg.cccccc.gg','g..cccxcc..g','...cCccCc...','...pppppp...','...pp..pp...','..kkk..kkk..'];
 
 const SPR={
-  player:sheet(walk(humanRows,'.kk.....','.....kk.'),{h:'#3b2416',s:'#e3a982',j:'#d9822b',J:'#8f4f1c',p:'#2f3b52',k:'#16141a'}),
+  player:sheet(walk(humanRows,'.kk.....','.....kk.'),{h:'#3b2416',s:'#e3a982',j:'#d9822b',J:'#8f4f1c',p:'#2f3b52',k:'#16141a'},[[8,5,0x2a1a14+1],[11,5,0x2a1a14+1],[10,7,0xb9785a+1]]),
   walker:sheet(walk(zRows,'.kk.....','.....kk.'),{g:'#8fb35a',G:'#5f7f3a',e:'#ff3b2f',x:'#8a1a1a',c:'#6d5f8a',C:'#4b4163',p:'#3d3a2e',k:'#1b1a14'}),
   runner:sheet(walk(zRows,'.kk.....','.....kk.'),{g:'#c3cf8e',G:'#8d9a5c',e:'#ffdf3b',x:'#7a1010',c:'#b0392b',C:'#6e1d16',p:'#2b2b2b',k:'#111'}),
   brute:sheet(walk(bRows,'..kkk.......','.......kkk..'),{g:'#6f8f5e',G:'#4a633e',e:'#ff3b2f',x:'#7a1010',c:'#3f4f5c',C:'#28333d',p:'#4a3b2a',k:'#15120e'}),
@@ -1185,10 +1221,10 @@ motel:[
 };
 
 /* ---------- rendering ---------- */
-const dk=document.createElement('canvas');dk.width=W;dk.height=H;const dx=dk.getContext('2d');
+const dk=document.createElement('canvas');dk.width=W*Z;dk.height=H*Z;const dx=dk.getContext('2d');dx.setTransform(Z,0,0,Z,0,0);
 function drawSprite(sp,frame,face,x,y,sc,flash){
   const set=flash?sp.w:face<0?sp.l:sp.r;const im=set[frame];
-  cx.drawImage(im,R(x-sp.w0*sc/2),R(y-sp.h0*sc/2),sp.w0*sc,sp.h0*sc);
+  cx.drawImage(im,RZ(x-sp.w0*sc/2)-.5*sc,RZ(y-sp.h0*sc/2)-.5*sc,(sp.w0+1)*sc,(sp.h0+1)*sc);
 }
 function render(){
   const P=S?S.P:null;
@@ -1198,6 +1234,7 @@ function render(){
   camX=clamp(camX,0,WW-W);camY=clamp(camY,0,WH-H);
   const sk=shakeOn?shake:0,sx=sk>0?rnd(-sk,sk):0,sy=sk>0?rnd(-sk,sk):0;
   const ox=R(camX+sx),oy=R(camY+sy);
+  cx.setTransform(Z,0,0,Z,0,0);cx.imageSmoothingEnabled=false;
   cx.fillStyle='#000';cx.fillRect(0,0,W,H);
   cx.drawImage(ground,-ox,-oy);
   if(S)evDraw('ground',ox,oy);
@@ -1262,11 +1299,11 @@ function render(){
 function drawEyes(list,ox,oy){
   for(const z of list){
     const d=ZT[z.type],sc=d.sc||1,sp=SPR[z.type];
-    const ex=R(z.x-ox-sp.w0*sc/2),ey=R(z.y-oy-sp.h0*sc/2)+2*sc;
+    const ex=RZ(z.x-ox-sp.w0*sc/2),ey=RZ(z.y-oy-sp.h0*sc/2)+2*sc;
     cx.fillStyle=z.type==='runner'||z.type==='boss'?'#ffdf3b':'#ff3b2f';
     const e1=z.type==='brute'||z.type==='boss'?4:2,e2=z.type==='brute'||z.type==='boss'?7:5;
     const fe=z.face<0;
-    cx.fillRect(ex+(fe?sp.w0-1-e1:e1)*sc,ey,sc,sc);cx.fillRect(ex+(fe?sp.w0-1-e2:e2)*sc,ey,sc,sc);
+    const col=cx.fillStyle;for(const e of[e1,e2]){const X=ex+(fe?sp.w0-1-e:e)*sc;cx.fillStyle=col;cx.fillRect(X,ey,sc,sc);cx.fillStyle='#fff6d0';cx.fillRect(X,ey,sc/2,sc/2)}
   }
 }
 const DEMO=[];
@@ -1322,8 +1359,9 @@ function drawHud2(P,ox,oy){
 function drawGun(P,ox,oy){
   const c=Math.cos(P.a),s=Math.sin(P.a),bx=P.x-ox,by=P.y-oy;
   const len={shotgun:7,smg:6,rifle:9,launcher:7,flamer:7}[P.cur]||5;
-  if(P.cur==='launcher'||P.cur==='flamer'){cx.fillStyle=P.cur==='launcher'?'#3c4a2a':'#7a1f17';for(let i=3;i<=len-1;i++)cx.fillRect(R(bx+c*i+s),R(by+s*i-c),1,1)}
-  for(let i=2;i<=len;i++){cx.fillStyle=i>=len-1?'#8a8f99':'#2b2d33';cx.fillRect(R(bx+c*i),R(by+s*i),1,1)}
+  const q=1/Z;
+  if(P.cur==='launcher'||P.cur==='flamer'){cx.fillStyle=P.cur==='launcher'?'#3c4a2a':'#7a1f17';for(let i=3;i<=len-1;i+=q)cx.fillRect(RZ(bx+c*i+s*.8),RZ(by+s*i-c*.8),q*2,q*2)}
+  for(let i=2;i<=len;i+=q){cx.fillStyle=i>=len-1?'#b0b5bf':i>=len-2?'#8a8f99':'#2b2d33';cx.fillRect(RZ(bx+c*i),RZ(by+s*i),q*2,q*2);if(i<len-1){cx.fillStyle='#4a4d55';cx.fillRect(RZ(bx+c*i),RZ(by+s*i),q,q)}}
 }
 function lightLayer(P,ox,oy){
   let A=.8;
@@ -1348,7 +1386,7 @@ function lightLayer(P,ox,oy){
   }
   if(S)for(const l of S.L)glow(l.x-ox,l.y-oy,l.r,1);
   for(const e of evL())if(e.light)e.light(glow,ox,oy);
-  cx.drawImage(dk,0,0);
+  cx.drawImage(dk,0,0,W,H);
   lampPosts(ox,oy);
 }
 function lampPosts(ox,oy){
