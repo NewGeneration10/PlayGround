@@ -18,17 +18,19 @@
       ...CARS.map(c=>({x:c.x-19,y:c.y-10,w:39,h:20})),
     ];
   }
-  function resolveSolid(e,r){
+  // Entities are solid boxes matching their drawn sprite (hair top at -13,
+  // shadow bottom at +11, arms at ±7) so a character can never visually
+  // enter a structure — a small centre circle let the head clip through.
+  const BODY={hw:7,top:13,bot:11};
+  function resolveSolid(e){
     if(!game)return;
     for(const s of game.solids){
-      const cx=clamp(e.x,s.x,s.x+s.w),cy=clamp(e.y,s.y,s.y+s.h);
-      const dx=e.x-cx,dy=e.y-cy,d2=dx*dx+dy*dy;
-      if(d2>=r*r)continue;
-      if(d2>0.0004){const d=Math.sqrt(d2);e.x=cx+dx/d*r;e.y=cy+dy/d*r;}
-      else{ // centre ended up inside the rect: eject along the nearest edge
-        const l=e.x-s.x,ri=s.x+s.w-e.x,t=e.y-s.y,b=s.y+s.h-e.y,m=Math.min(l,ri,t,b);
-        if(m===l)e.x=s.x-r;else if(m===ri)e.x=s.x+s.w+r;else if(m===t)e.y=s.y-r;else e.y=s.y+s.h+r;
-      }
+      const l=e.x-BODY.hw,r=e.x+BODY.hw,t=e.y-BODY.top,b=e.y+BODY.bot;
+      if(r<=s.x||l>=s.x+s.w||b<=s.y||t>=s.y+s.h)continue; // no overlap
+      // Push out along the axis of least penetration (keeps wall sliding).
+      const pl=r-s.x,pr=s.x+s.w-l,pt=b-s.y,pb=s.y+s.h-t;
+      const m=Math.min(pl,pr,pt,pb);
+      if(m===pl)e.x-=m;else if(m===pr)e.x+=m;else if(m===pt)e.y-=m;else e.y+=m;
     }
   }
   function inSolid(x,y,pad){return game.solids.some(s=>x>s.x-pad&&x<s.x+s.w+pad&&y>s.y-pad&&y<s.y+s.h+pad);}
@@ -88,7 +90,7 @@
     if(game.sprinting){p.stamina=Math.max(0,p.stamina-25*dt);}else p.stamina=Math.min(100,p.stamina+14*dt);
     const speed=game.sprinting?58:37;
     p.x+=ix*speed*dt;p.y+=iy*speed*dt;p.step+=Math.hypot(ix,iy)*dt*(game.sprinting?15:10);
-    resolveSolid(p,6);
+    resolveSolid(p);
     if(mag>.1){p.dx=ix;p.dy=iy;}
     p.cooldown=Math.max(0,p.cooldown-dt);p.swing=Math.max(0,p.swing-dt);p.invuln=Math.max(0,p.invuln-dt);
     game.spawnClock-=dt;
@@ -98,7 +100,7 @@
       if(z.dead)continue;
       z.phase+=dt*5;z.hit=Math.max(0,z.hit-dt);z.attack-=dt;
       const dx=p.x-z.x,dy=p.y-z.y,d=Math.hypot(dx,dy)||1;
-      if(d>11){z.x+=dx/d*z.speed*dt;z.y+=dy/d*z.speed*dt;resolveSolid(z,6);}
+      if(d>11){z.x+=dx/d*z.speed*dt;z.y+=dy/d*z.speed*dt;resolveSolid(z);}
       if(d<15&&z.attack<=0&&p.invuln<=0){p.hp-=7+game.wave*.6;p.invuln=.8;game.shake=5;z.attack=1.15;burst(p.x,p.y,'#bd5949',5);if(p.hp<=0){p.hp=0;finish(false);}}
     }
     for(const l of game.loot){l.phase+=dt*2;if(!l.taken&&Math.hypot(l.x-p.x,l.y-p.y)<13){l.taken=true;p.hp=Math.min(100,p.hp+28);p.stamina=Math.min(100,p.stamina+30);toast('SUPPLIES FOUND · +28 HEALTH');burst(l.x,l.y,'#dfba68',9);}}
@@ -245,5 +247,5 @@
   function frame(now){const dt=Math.min(.05,(now-previous)/1000);previous=now;update(dt);requestAnimationFrame(frame);}
   requestAnimationFrame(frame);render();
   // Read-only state hook for automated smoke tests / debugging.
-  Object.defineProperty(window,'__lastLight',{get:()=>game?{player:{x:game.player.x,y:game.player.y,hp:game.player.hp},solids:game.solids.map(s=>({...s})),zombies:game.zombies.length,kills:game.kills}:null});
+  Object.defineProperty(window,'__lastLight',{get:()=>game?{player:{x:game.player.x,y:game.player.y,hp:game.player.hp},solids:game.solids.map(s=>({...s})),zombies:game.zombies.map(z=>({x:z.x,y:z.y})),kills:game.kills}:null});
 })();
