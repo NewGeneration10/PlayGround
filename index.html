@@ -371,7 +371,7 @@ const MAPS=[
   dumpster(400,78);dumpster(100,300);dumpster(600,76);dumpster(250,170);
   add(400,300,10,10,crate);add(411,300,10,10,crate);add(60,150,6,6,barrel);add(552,150,6,6,barrel);add(303,350,6,6,barrel);
  }},
-{id:'gas',name:'Gas Station',desc:'A roadside gas station and parking lot beside a dead highway.',
+{id:'gas',name:'Gas Station',day:1,desc:'A roadside gas station and parking lot beside a dead highway, in broad daylight.',
  start:[320,282],
  spawns:[[8,340],[632,340],[30,150],[610,20],[320,10],[100,10],[540,390],[8,240],[632,100]],
  lamps:[[230,180],[410,180],[230,245],[410,245],[310,124],[60,306],[580,306],[570,215]],
@@ -431,7 +431,7 @@ const MAPS=[
   for(const[x,y]of[[520,200],[531,200],[520,211],[210,270],[221,270],[344,240]])add(x,y,10,10,crate);
   for(const[x,y]of[[90,200],[98,206],[612,236],[340,120],[290,170]])add(x,y,6,6,barrel);
  }},
-{id:'motel',name:'Motel',desc:'An abandoned roadside motel with a fenced pool. Bullets fly over the water.',
+{id:'motel',name:'Motel',day:1,desc:'An abandoned roadside motel with a fenced pool, by day. Bullets fly over the water.',
  start:[290,262],
  spawns:[[8,368],[632,368],[20,10],[470,10],[612,10],[8,150],[632,250],[300,10]],
  lamps:[[160,200],[440,200],[300,330],[270,142],[610,296],[480,100],[60,340]],
@@ -1071,6 +1071,7 @@ function drawGun(P,ox,oy){
   for(let i=2;i<=len;i++){cx.fillStyle=i>=len-1?'#8a8f99':'#2b2d33';cx.fillRect(R(bx+c*i),R(by+s*i),1,1)}
 }
 function lightLayer(P,ox,oy){
+  if(MAP&&MAP.day){dayLayer(ox,oy);return}
   dx.globalCompositeOperation='source-over';dx.clearRect(0,0,W,H);
   dx.fillStyle='rgba(8,5,18,.8)';dx.fillRect(0,0,W,H);
   dx.globalCompositeOperation='destination-out';
@@ -1094,6 +1095,18 @@ function lightLayer(P,ox,oy){
   for(const[lx,ly]of LAMPS){cx.fillStyle='#1a1a1f';cx.fillRect(R(lx-ox),R(ly-oy)-1,2,4);cx.fillStyle='#ffe9a8';cx.fillRect(R(lx-ox),R(ly-oy)-2,2,1)}
 }
 
+function dayLayer(ox,oy){
+  // daytime: warm sun haze instead of darkness, lamps switched off
+  cx.globalCompositeOperation='screen';cx.fillStyle='rgba(58,56,52,.6)';cx.fillRect(0,0,W,H);
+  cx.globalCompositeOperation='soft-light';cx.fillStyle='rgba(255,226,170,.22)';cx.fillRect(0,0,W,H);
+  cx.globalCompositeOperation='source-over';
+  // slow cloud shadows drifting across the lot
+  for(let i=0;i<4;i++){const cxp=((i*197+t*6)%(WW+160))-80-ox,cyp=((i*131+40)%WH)-oy,r=46+i*9;
+    if(cxp<-r||cxp>W+r||cyp<-r||cyp>H+r)continue;
+    const g=cx.createRadialGradient(cxp,cyp,0,cxp,cyp,r);g.addColorStop(0,'rgba(20,30,50,.16)');g.addColorStop(1,'rgba(20,30,50,0)');cx.fillStyle=g;cx.fillRect(cxp-r,cyp-r,r*2,r*2)}
+  if(S)for(const l of S.L){const g=cx.createRadialGradient(l.x-ox,l.y-oy,0,l.x-ox,l.y-oy,l.r*.5);g.addColorStop(0,'rgba(255,240,190,.35)');g.addColorStop(1,'rgba(255,240,190,0)');cx.fillStyle=g;cx.fillRect(l.x-ox-l.r,l.y-oy-l.r,l.r*2,l.r*2)}
+  for(const[lx,ly]of LAMPS){cx.fillStyle='#1a1a1f';cx.fillRect(R(lx-ox),R(ly-oy)-1,2,4);cx.fillStyle='#8a8f99';cx.fillRect(R(lx-ox),R(ly-oy)-2,2,1)}
+}
 /* ---------- HUD & screens ---------- */
 let hudKey='';
 function hud(force){
@@ -1160,8 +1173,8 @@ function makePreviews(){
     buildWorld(i);const c=document.createElement('canvas');c.width=256;c.height=160;const x=c.getContext('2d');
     x.drawImage(ground,0,0,WW,WH,0,0,256,160);x.drawImage(props,0,0,WW,WH,0,0,256,160);
     for(const k of CARSPEC){x.save();x.translate(k.x*.4,k.y*.4);x.rotate(k.a);x.drawImage(k.img,-5.6,-3,11.2,6);x.restore()}
-    x.fillStyle='rgba(8,5,18,.3)';x.fillRect(0,0,256,160);
-    for(const[lx,ly]of LAMPS){const g=x.createRadialGradient(lx*.4,ly*.4,0,lx*.4,ly*.4,18);g.addColorStop(0,'rgba(255,233,168,.28)');g.addColorStop(1,'rgba(255,233,168,0)');x.fillStyle=g;x.fillRect(lx*.4-18,ly*.4-18,36,36)}
+    if(m.day){x.globalCompositeOperation='screen';x.fillStyle='rgba(58,56,52,.6)';x.fillRect(0,0,256,160);x.globalCompositeOperation='soft-light';x.fillStyle='rgba(255,226,170,.22)';x.fillRect(0,0,256,160);x.globalCompositeOperation='source-over'}else{x.fillStyle='rgba(8,5,18,.3)';x.fillRect(0,0,256,160)}
+    if(!m.day)for(const[lx,ly]of LAMPS){const g=x.createRadialGradient(lx*.4,ly*.4,0,lx*.4,ly*.4,18);g.addColorStop(0,'rgba(255,233,168,.28)');g.addColorStop(1,'rgba(255,233,168,0)');x.fillStyle=g;x.fillRect(lx*.4-18,ly*.4-18,36,36)}
     return c.toDataURL();
   });
   buildWorld(mapId);demoInit();
