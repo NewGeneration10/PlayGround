@@ -14,8 +14,10 @@
   function solidRects(){
     return [
       {x:CABIN.x-34,y:CABIN.y-34,w:68,h:50},
-      {x:SHACK.x-30,y:SHACK.y-31,w:60,h:44},
-      ...CARS.map(c=>({x:c.x-19,y:c.y-10,w:39,h:20})),
+      // shack drawn at 0.72: roof x±21.6, top -22.3, step bottom +9.4
+      {x:SHACK.x-22,y:SHACK.y-23,w:44,h:33},
+      // car drawn at sx 1.45 / sy 1.15: x -29..+29, y ±11.5 (covers either flip)
+      ...CARS.map(c=>({x:c.x-29,y:c.y-12,w:58,h:24})),
     ];
   }
   // Entities are solid boxes matching their drawn sprite (hair top at -13,
@@ -37,11 +39,22 @@
   const keys = new Set();
   let W=480,H=270,last=0,game=null,toastTimer=0;
   const TILE=16;
+  // The world is drawn one world-unit per canvas pixel, then the canvas is
+  // stretched to the screen. VIEW is how many CSS pixels one world pixel
+  // occupies. It is derived from the window alone, so the game renders at the
+  // same physical size everywhere — devicePixelRatio used to multiply the
+  // backing store, which halved every sprite on HiDPI phones and laptops.
+  function viewScale(){
+    const w=Math.max(320,innerWidth),h=Math.max(240,innerHeight);
+    // Zoom in on wide screens so sprites stay readable, but never so far that
+    // the play area drops below ~360 world pixels tall (the HUD eats the top
+    // and bottom of short windows, e.g. a phone held sideways).
+    return Math.min(Math.max(w/880,1.6),4.5,h/360);
+  }
   function resize(){
-    const dpr=window.devicePixelRatio||1;
-    const factor=Math.min(dpr,2);
-    canvas.width=Math.max(240,Math.floor(innerWidth*factor));
-    canvas.height=Math.max(160,Math.floor(innerHeight*factor));
+    const view=viewScale();
+    canvas.width=Math.max(240,Math.round(innerWidth/view));
+    canvas.height=Math.max(160,Math.round(innerHeight/view));
     W=canvas.width; H=canvas.height;
     ctx.imageSmoothingEnabled=false;
   }
@@ -53,7 +66,9 @@
       zombies:[],loot:[],particles:[],decor:[],solids:solidRects(),joy:{x:0,y:0},sprinting:false,swings:0,sprintHeld:false,attackHeld:false};
     for(let i=0;i<38;i++){
       const x=rand(-470,470),y=rand(-350,350);
-      if(Math.hypot(x,y)<75||inSolid(x,y,16))continue;
+      // Trees now draw up to ~55px across at their largest, so keep decor
+      // clear of structures and of the spawn point by a matching margin.
+      if(Math.hypot(x,y)<90||inSolid(x,y,30))continue;
       const kind=Math.random()<.58?'tree':Math.random()<.7?'shrub':'rock';
       game.decor.push({x,y,kind,seed:Math.random(),size:rand(.8,1.35)});
     }
@@ -160,7 +175,11 @@
     }
   }
   function drawTree(x,y,size,kind,seed){
-    const s=size,ox=x,oy=y;
+    // Proportion pass: a tree must tower over the 1.75m survivor (6.5m ≈ 3.7x),
+    // not sit at barely 1.4x. At size 1 a tree now draws ~71px tall with a
+    // ~41px canopy; shrubs (~15px) and boulders (~10px) scale too so ground
+    // clutter stays smaller than the character instead of matching them.
+    const s=size*(kind==='tree'?2.3:kind==='shrub'?1.7:1.6),ox=x,oy=y;
     box(ox-6*s,oy+3*s,13*s,4*s,'rgba(9,13,9,.35)');
     if(kind==='tree'){
       box(ox-2*s,oy-5*s,5*s,11*s,'#594b36');box(ox-1*s,oy-5*s,2*s,8*s,'#806344');
@@ -180,11 +199,14 @@
     box(x-25,y+9,52,3,'#493b2c');box(x-27,y+13,54,3,'#392f25');
   }
   function drawShack(x,y){
-    box(x-28,y+4,56,4,'rgba(6,10,8,.35)');box(x-25,y-22,50,32,'#5c4a35');box(x-22,y-19,44,26,'#6b563d');
-    box(x-30,y-27,60,8,'#3a3029');box(x-24,y-31,48,6,'#473a2d');
-    box(x-8,y+4,16,6,'#463a2c');box(x-6,y-16,11,9,'#b9945c');box(x-4,y-14,7,6,'#dfbb74');
-    box(x+9,y-15,8,14,'#4a3c2d');box(x+11,y-13,4,10,'#7d6244');
-    box(x-27,y+10,54,3,'#493b2c');
+    // Drawn at 0.72 so it reads as the smaller outbuilding it is (3.4m wide)
+    // instead of being nearly cabin-sized (60 vs 68).
+    const s=.72,b=(dx,dy,w,h,c)=>box(x+dx*s,y+dy*s,w*s,h*s,c);
+    b(-28,4,56,4,'rgba(6,10,8,.35)');b(-25,-22,50,32,'#5c4a35');b(-22,-19,44,26,'#6b563d');
+    b(-30,-27,60,8,'#3a3029');b(-24,-31,48,6,'#473a2d');
+    b(-8,4,16,6,'#463a2c');b(-6,-16,11,9,'#b9945c');b(-4,-14,7,6,'#dfbb74');
+    b(9,-15,8,14,'#4a3c2d');b(11,-13,4,10,'#7d6244');
+    b(-27,10,54,3,'#493b2c');
   }
   function drawLoot(l,x,y){const bob=Math.sin(l.phase)*2;box(x-5,y+5,11,3,'rgba(6,10,8,.4)');box(x-5,y-3+bob,10,8,'#806441');box(x-6,y-5+bob,12,3,'#b1884e');box(x-1,y-4+bob,2,2,'#e4cb7c');box(x-4,y+1+bob,8,2,'#574832');}
   function drawPerson(x,y,dirX,dirY,step,type,hit,swing){
@@ -232,7 +254,14 @@
     requestAnimationFrame(render);
   }
   function drawCar(x,y,flip){
-    ctx.save();if(flip){ctx.translate(x*2,0);ctx.scale(-1,1);}box(x-19,y-7,39,15,'#343c37');box(x-16,y-10,29,5,'#434a41');box(x-11,y-8,8,4,'#6d7565');box(x+1,y-8,9,4,'#6d7565');box(x-13,y+7,7,3,'#171c19');box(x+8,y+7,7,3,'#171c19');box(x+15,y-2,3,3,'#a7644a');box(x-18,y-2,3,3,'#b7a56e');ctx.restore();
+    // A wreck is 4.5m long against a 1.75m person (2.6x), but was drawn at
+    // only 1.8x — a stubby box. Lengthen more than height so it lands at
+    // ~57 x 23 (2.5:1, like a real car) instead of 39 x 20 (1.95:1).
+    const sx=1.45,sy=1.15,b=(dx,dy,w,h,c)=>box(x+dx*sx,y+dy*sy,w*sx,h*sy,c);
+    ctx.save();if(flip){ctx.translate(x*2,0);ctx.scale(-1,1);}
+    b(-19,-7,39,15,'#343c37');b(-16,-10,29,5,'#434a41');b(-11,-8,8,4,'#6d7565');b(1,-8,9,4,'#6d7565');
+    b(-13,7,7,3,'#171c19');b(8,7,7,3,'#171c19');b(15,-2,3,3,'#a7644a');b(-18,-2,3,3,'#b7a56e');
+    ctx.restore();
   }
   function drawMenuScene(){
     const camX=0,camY=0;drawGround(camX,camY);
