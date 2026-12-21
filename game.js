@@ -5,6 +5,33 @@
   const ui = { title:$('title-screen'), end:$('end-screen'), pause:$('pause-screen'), top:$('topbar'), status:$('status-panel'), objective:$('objective'), hint:$('controls-hint'), mobile:$('mobile-controls'), bottom:$('bottom-note'), toast:$('toast') };
   const rand = (a,b) => a + Math.random()*(b-a);
   const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
+  // Solid map structures, in world coordinates. Rects cover the drawn footprint
+  // (roof overhang + porch/steps included) so the player can never clip through.
+  const CABIN={x:-112,y:-48};
+  const SHACK={x:40,y:160};
+  const CARS=[{x:137,y:104,flip:false},{x:183,y:-114,flip:false}];
+  const LANDMARKS=[{x:CABIN.x,y:CABIN.y,type:'cabin'},{x:SHACK.x,y:SHACK.y,type:'shack'},...CARS.map(c=>({x:c.x,y:c.y,type:'car',flip:c.flip}))];
+  function solidRects(){
+    return [
+      {x:CABIN.x-34,y:CABIN.y-34,w:68,h:50},
+      {x:SHACK.x-30,y:SHACK.y-31,w:60,h:44},
+      ...CARS.map(c=>({x:c.x-19,y:c.y-10,w:39,h:20})),
+    ];
+  }
+  function resolveSolid(e,r){
+    if(!game)return;
+    for(const s of game.solids){
+      const cx=clamp(e.x,s.x,s.x+s.w),cy=clamp(e.y,s.y,s.y+s.h);
+      const dx=e.x-cx,dy=e.y-cy,d2=dx*dx+dy*dy;
+      if(d2>=r*r)continue;
+      if(d2>0.0004){const d=Math.sqrt(d2);e.x=cx+dx/d*r;e.y=cy+dy/d*r;}
+      else{ // centre ended up inside the rect: eject along the nearest edge
+        const l=e.x-s.x,ri=s.x+s.w-e.x,t=e.y-s.y,b=s.y+s.h-e.y,m=Math.min(l,ri,t,b);
+        if(m===l)e.x=s.x-r;else if(m===ri)e.x=s.x+s.w+r;else if(m===t)e.y=s.y-r;else e.y=s.y+s.h+r;
+      }
+    }
+  }
+  function inSolid(x,y,pad){return game.solids.some(s=>x>s.x-pad&&x<s.x+s.w+pad&&y>s.y-pad&&y<s.y+s.h+pad);}
   const keys = new Set();
   let W=480,H=270,last=0,game=null,toastTimer=0;
   const TILE=16;
@@ -21,10 +48,10 @@
   function newGame(){
     game={running:true,paused:false,over:false,won:false,elapsed:0,duration:180,kills:0,wave:1,spawnClock:2,shake:0,
       player:{x:0,y:0,dx:0,dy:1,hp:100,stamina:100,swing:0,cooldown:0,invuln:0,step:0},
-      zombies:[],loot:[],particles:[],decor:[],joy:{x:0,y:0},sprinting:false};
+      zombies:[],loot:[],particles:[],decor:[],solids:solidRects(),joy:{x:0,y:0},sprinting:false};
     for(let i=0;i<38;i++){
       const x=rand(-470,470),y=rand(-350,350);
-      if(Math.hypot(x,y)<75)continue;
+      if(Math.hypot(x,y)<75||inSolid(x,y,16))continue;
       const kind=Math.random()<.58?'tree':Math.random()<.7?'shrub':'rock';
       game.decor.push({x,y,kind,seed:Math.random(),size:rand(.8,1.35)});
     }
@@ -33,7 +60,7 @@
     updateHud(); toast('THE RADIO GOES QUIET. HOLD UNTIL DAWN.');
   }
   function isTouch(){return ('ontouchstart'in window)||navigator.maxTouchPoints>0;}
-  function spawnLoot(x,y){game.loot.push({x,y,phase:rand(0,6.2),taken:false});}
+  function spawnLoot(x,y){for(let i=0;i<6&&inSolid(x,y,8);i++){x+=rand(-30,30);y+=rand(-30,30);}if(inSolid(x,y,8))return;game.loot.push({x,y,phase:rand(0,6.2),taken:false});}
   function spawnZombie(){
     const angle=rand(0,Math.PI*2),dist=Math.max(W,H)*.65+rand(25,95);
     const health=game.wave>=4?3:2;
@@ -61,6 +88,7 @@
     if(game.sprinting){p.stamina=Math.max(0,p.stamina-25*dt);}else p.stamina=Math.min(100,p.stamina+14*dt);
     const speed=game.sprinting?58:37;
     p.x+=ix*speed*dt;p.y+=iy*speed*dt;p.step+=Math.hypot(ix,iy)*dt*(game.sprinting?15:10);
+    resolveSolid(p,6);
     if(mag>.1){p.dx=ix;p.dy=iy;}
     p.cooldown=Math.max(0,p.cooldown-dt);p.swing=Math.max(0,p.swing-dt);p.invuln=Math.max(0,p.invuln-dt);
     game.spawnClock-=dt;
@@ -70,7 +98,7 @@
       if(z.dead)continue;
       z.phase+=dt*5;z.hit=Math.max(0,z.hit-dt);z.attack-=dt;
       const dx=p.x-z.x,dy=p.y-z.y,d=Math.hypot(dx,dy)||1;
-      if(d>11){z.x+=dx/d*z.speed*dt;z.y+=dy/d*z.speed*dt;}
+      if(d>11){z.x+=dx/d*z.speed*dt;z.y+=dy/d*z.speed*dt;resolveSolid(z,6);}
       if(d<15&&z.attack<=0&&p.invuln<=0){p.hp-=7+game.wave*.6;p.invuln=.8;game.shake=5;z.attack=1.15;burst(p.x,p.y,'#bd5949',5);if(p.hp<=0){p.hp=0;finish(false);}}
     }
     for(const l of game.loot){l.phase+=dt*2;if(!l.taken&&Math.hypot(l.x-p.x,l.y-p.y)<13){l.taken=true;p.hp=Math.min(100,p.hp+28);p.stamina=Math.min(100,p.stamina+30);toast('SUPPLIES FOUND · +28 HEALTH');burst(l.x,l.y,'#dfba68',9);}}
@@ -137,6 +165,13 @@
     box(x-20,y-12,13,10,'#b89359');box(x-18,y-10,9,7,'#e1bd73');box(x+9,y-14,11,27,'#40352a');box(x+12,y-11,6,23,'#806044');box(x+14,y+3,2,2,'#d7b765');
     box(x-25,y+9,52,3,'#493b2c');box(x-27,y+13,54,3,'#392f25');
   }
+  function drawShack(x,y){
+    box(x-28,y+4,56,4,'rgba(6,10,8,.35)');box(x-25,y-22,50,32,'#5c4a35');box(x-22,y-19,44,26,'#6b563d');
+    box(x-30,y-27,60,8,'#3a3029');box(x-24,y-31,48,6,'#473a2d');
+    box(x-8,y+4,16,6,'#463a2c');box(x-6,y-16,11,9,'#b9945c');box(x-4,y-14,7,6,'#dfbb74');
+    box(x+9,y-15,8,14,'#4a3c2d');box(x+11,y-13,4,10,'#7d6244');
+    box(x-27,y+10,54,3,'#493b2c');
+  }
   function drawLoot(l,x,y){const bob=Math.sin(l.phase)*2;box(x-5,y+5,11,3,'rgba(6,10,8,.4)');box(x-5,y-3+bob,10,8,'#806441');box(x-6,y-5+bob,12,3,'#b1884e');box(x-1,y-4+bob,2,2,'#e4cb7c');box(x-4,y+1+bob,8,2,'#574832');}
   function drawPerson(x,y,dirX,dirY,step,type,hit,swing){
     const walk=Math.sin(step*8),ox=Math.round(x),oy=Math.round(y),flip=dirX<-.25;
@@ -165,8 +200,8 @@
     const camX=p.x+shake,camY=p.y;
     drawGround(camX,camY);
     // Cabin and roadside wrecks give the clearing a readable landmark.
-    const landmarks=[{x:-112,y:-48,type:'cabin'},{x:137,y:104,type:'car'},{x:183,y:-114,type:'car'}];
-    for(const o of landmarks){const x=o.x-camX+W/2,y=o.y-camY+H/2;if(x>-70&&x<W+70&&y>-50&&y<H+60){if(o.type==='cabin')drawCabin(x,y);else drawCar(x,y,o.x<0);}}
+    const landmarks=LANDMARKS;
+    for(const o of landmarks){const x=o.x-camX+W/2,y=o.y-camY+H/2;if(x>-70&&x<W+70&&y>-50&&y<H+60){if(o.type==='cabin')drawCabin(x,y);else if(o.type==='shack')drawShack(x,y);else drawCar(x,y,o.flip);}}
     const things=[];
     for(const d of game.decor){const x=d.x-camX+W/2,y=d.y-camY+H/2;if(x>-40&&x<W+40&&y>-50&&y<H+40)things.push({y,type:'decor',obj:d,x,y});}
     for(const l of game.loot){const x=l.x-camX+W/2,y=l.y-camY+H/2;things.push({y,type:'loot',obj:l,x,y});}
@@ -209,4 +244,6 @@
   let previous=performance.now();
   function frame(now){const dt=Math.min(.05,(now-previous)/1000);previous=now;update(dt);requestAnimationFrame(frame);}
   requestAnimationFrame(frame);render();
+  // Read-only state hook for automated smoke tests / debugging.
+  Object.defineProperty(window,'__lastLight',{get:()=>game?{player:{x:game.player.x,y:game.player.y,hp:game.player.hp},solids:game.solids.map(s=>({...s})),zombies:game.zombies.length,kills:game.kills}:null});
 })();
