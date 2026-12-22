@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Usual mode ends in victory after 200 waves; Endless mode never stops. Twenty maps including a Lunar Base, Abandoned Mall, Underground Bunker, Nuclear Power Plant, Redwood Forest, storm-tossed Cargo Ship, Warehouse, Research Lab, Mountain Observatory and Amusement Park. Usual mode ends at wave 200 with a giant final boss, The Hollow King, on every difficulty, and a victory screen when he falls. Achievements for surviving 10 minutes on every map and for unlocking every basic gun, every melee weapon and every heavy weapon; melee weapons (baseball bat, machete, katana, sledgehammer, chainsaw) in the shop; a cheat jumps straight to the final wave. Two boss kinds, seven extra shop guns including an LMG, double barrel, minigun and sniper rifle, crawlers, leapers, acid retchers, bursting gasbags and armored riot zombies join the horde, and a two-seat gun truck lets one drive while the other works the machine gun. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Usual mode ends in victory after 200 waves; Endless mode never stops. Twenty maps including a Lunar Base, Abandoned Mall, Underground Bunker, Nuclear Power Plant, Redwood Forest, storm-tossed Cargo Ship, Warehouse, Research Lab, Mountain Observatory and Amusement Park. Usual mode ends at wave 200 with a giant final boss, The Hollow King, on every difficulty, and a victory screen when he falls. Achievements for surviving 10 minutes on every map and for unlocking every basic gun, every melee weapon and every heavy weapon; melee weapons (baseball bat, machete, katana, sledgehammer, axe, combat knife, crowbar, shovel, pickaxe) in the shop; wave 100 brings a mid-game boss, The Siegebreaker, with a pack of bosses on every difficulty; a cheat jumps straight to the final wave. Two boss kinds, seven extra shop guns including an LMG, double barrel, minigun and sniper rifle, crawlers, leapers, acid retchers, bursting gasbags and armored riot zombies join the horde, and a two-seat gun truck lets one drive while the other works the machine gun. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -562,6 +562,8 @@ const ALLYDEF={
  army:{name:'Soldier',hp:80,rate:.45,dmg:1.6,spread:.04,col:'#fff2b0',snd:'shot',rows:['..hhhh..','.hHhhHh.','.hssssh.','..ssss..','.jjJjjj.','sjJjjJjs','sjjjJjjs','.jbbbbj.','.pp..pp.','.kk..kk.'],pal:{h:'#4f5e34',H:'#3a4626',s:'#b07a58',j:'#5c6b3a',J:'#3e4a26',b:'#2a2418',p:'#4a4a2a',k:'#2a2418'}},
 };
 SPR.boss_butcher=sheet(walk(BOSSROWS.butcher,'..kkk.......','.......kkk..'),{g:'#9aa070',G:'#6a7048',e:'#ffef5a',x:'#5a0a0a',c:'#3a2a24',a:'#c9c2b0',p:'#2a2420',k:'#0c0808'},[...dots('#8a1a14',[8,11],[10,13],[13,12],[11,15],[14,14],[9,15])]);
+const SIEGEROWS=["...hhhhhh...","..hvhhhhvh..","..hgeggegh..","...gxxxxg...","vvvvccccvvvv","vvcvccccvcvv","gg.cvvvvc.gg","gg.cccxcc.gg","g..cvccvc..g","...vvvvvv...","...pppppp...","...pp..pp...","..kkk..kkk.."];
+SPR.boss_siege=sheet(walk(SIEGEROWS,'..kkk.......','.......kkk..'),{h:'#3a3a40',v:'#6a6e78',g:'#7a8a5a',e:'#ffb020',x:'#3a0808',c:'#2a2c30',p:'#1c1d22',k:'#0a0a0c'},[]);
 const FINROWS=["..b..hhhh..b..","..bbhhhhhhbb..","...hhGhhGhh...","...hgeggegh...","....gxxxxg....",".bbbccccccbbb.","bbcaccccccacbb","gg.cabbbbac.gg","gg.ccaccacc.gg","g..cccxxccc..g","...cbccccbc...","...pppppppp...","...ppp..ppp...","..kkkk..kkkk.."];
 SPR.boss_final=sheet(walk(FINROWS,'..kkkk........','........kkkk..'),{b:'#e8dcc0',h:'#2a1018',G:'#5a2030',g:'#8a6a74',e:'#ff3b2f',x:'#3a0808',c:'#4a1420',a:'#c9b8a0',p:'#1e0c10',k:'#0a0606'},[]);
 SPR.boss_warden=sheet(walk(BOSSROWS.warden,'..kkk.......','.......kkk..'),{h:'#2a2c32',g:'#7f9f6a',G:'#5a7048',e:'#ff3b2f',x:'#5a0a0a',v:'#4a5060',c:'#1f2430',p:'#1a1d24',k:'#0c0c10'},[...dots('#f5c542',[11,9],[12,9]),...dots('#8a8f99',[6,2],[17,2])]);
@@ -1828,7 +1830,11 @@ const GUNS={
   machete:{name:'Machete',key:'',rate:.3,n:0,dmg:3.4,melee:1,reach:14,arc:1.4,knock:40,shake:1,len:9,tint:'#c8ccd2',grip:'#2a2a2a',snd:'swing'},
   katana:{name:'Katana',key:'',rate:.26,n:0,dmg:4.6,melee:1,reach:17,arc:1.6,knock:50,shake:1,len:11,tint:'#e8ecf0',grip:'#3a1a1a',snd:'swing'},
   sledge:{name:'Sledgehammer',key:'',rate:.85,n:0,dmg:10,melee:1,reach:15,arc:2,knock:170,shake:4,len:9,tint:'#5a5e66',grip:'#8a6a40',head:1,snd:'swing'},
-  chainsaw:{name:'Chainsaw',key:'',rate:.07,n:0,dmg:.9,melee:1,reach:14,arc:1.15,knock:14,shake:.6,len:10,tint:'#9aa0a8',grip:'#d8a020',saw:1,snd:'saw'},
+  axe:{name:'Axe',key:'',rate:.5,n:0,dmg:5.5,melee:1,reach:14,arc:1.5,knock:80,shake:2,len:10,tint:'#9aa0a8',grip:'#6b4a2a',head:1,headCol:'#9aa0a8',snd:'swing'},
+  knife:{name:'Combat Knife',key:'',rate:.18,n:0,dmg:2.2,melee:1,reach:10,arc:1.2,knock:15,shake:.5,len:6,tint:'#c8ccd2',grip:'#2a2a2a',snd:'swing'},
+  crowbar:{name:'Crowbar',key:'',rate:.36,n:0,dmg:3,melee:1,reach:13,arc:1.4,knock:60,shake:1.2,len:9,tint:'#a03028',grip:'#a03028',snd:'swing'},
+  shovel:{name:'Shovel',key:'',rate:.55,n:0,dmg:4,melee:1,reach:15,arc:1.8,knock:110,shake:2,len:11,tint:'#8a8f99',grip:'#8a6a40',head:1,headCol:'#8a8f99',snd:'swing'},
+  pickaxe:{name:'Pickaxe',key:'',rate:.75,n:0,dmg:8,melee:1,reach:15,arc:1.4,knock:120,shake:3,len:10,tint:'#6a6e76',grip:'#8a6a40',head:1,headCol:'#6a6e76',snd:'swing'},
   minigun:{name:'Minigun',key:'',rate:.035,n:1,spread:.13,spd:360,life:.6,dmg:1.3,shake:1.6,col:'#ffe27a',heavy:1,spin:1,snd:'smg',len:9,tint:'#4a4a52'},
   // special weapons: bought in the Armory with banked cash, kept for good on the save slot
   rpg:{name:'Homing Launcher',key:7,rate:1.2,n:1,spread:.02,spd:150,life:1.7,dmg:12,shake:4,col:'#ff7a3a',boom:42,heavy:1,sp:1,home:1,snd:'launcher',len:9,tint:'#5c6b3a'},
@@ -1915,13 +1921,17 @@ Object.assign(ICONSPEC,{
   machete:[[1,5,5,2,'#2a2a2a'],[6,4,1,4,'#5a5a5a'],[7,4,12,3,'#c8ccd2'],[7,4,12,1,'#eef2f6'],[19,5,1,2,'#c8ccd2']],
   katana:[[0,5,6,2,'#3a1a1a'],[1,5,1,2,'#c9a640'],[4,5,1,2,'#c9a640'],[6,4,1,4,'#c9a640'],[7,5,13,1,'#e8ecf0'],[7,6,12,1,'#9aa0a8']],
   sledge:[[1,5,12,2,'#8a6a40'],[13,1,6,10,'#5a5e66'],[13,1,6,2,'#8a8f99']],
-  chainsaw:[[1,3,8,6,'#d8a020'],[2,4,3,2,'#1b1a1c'],[9,4,11,3,'#9aa0a8'],[9,3,11,1,'#2b2d33'],[9,7,11,1,'#2b2d33']]});
+  axe:[[1,5,14,2,'#6b4a2a'],[14,1,5,7,'#9aa0a8'],[14,1,5,1,'#d8dce2'],[18,2,1,5,'#eef2f6']],
+  knife:[[3,5,6,2,'#2a2a2a'],[9,4,1,4,'#5a5a5a'],[10,5,8,2,'#c8ccd2'],[10,5,8,1,'#eef2f6']],
+  crowbar:[[2,5,14,2,'#a03028'],[16,3,2,4,'#a03028'],[17,2,2,2,'#a03028'],[1,6,2,2,'#a03028']],
+  shovel:[[1,5,12,2,'#8a6a40'],[0,4,2,4,'#2a2a2a'],[13,2,7,8,'#8a8f99'],[13,2,7,1,'#c8ccd2']],
+  pickaxe:[[1,5,13,2,'#8a6a40'],[14,1,3,10,'#6a6e76'],[13,1,2,2,'#6a6e76'],[13,9,2,2,'#6a6e76']]});
 const ICONURL={},ICONCV={};
 for(const id in ICONSPEC){const c=document.createElement('canvas');c.width=22;c.height=12;const x=c.getContext('2d');
   x.fillStyle='#000';for(const[a,b,w,h]of ICONSPEC[id])x.fillRect(a,b,w+2,h+2);
   for(const[a,b,w,h,col]of ICONSPEC[id]){x.fillStyle=col;x.fillRect(a+1,b+1,w,h)}
   ICONCV[id]=c;ICONURL[id]=c.toDataURL()}
-const SHORT={bat:'Bat',machete:'Mach',katana:'Kat',sledge:'Sldg',chainsaw:'Saw',revolver:'Rev',dbarrel:'2Brl',ar:'AR',combat:'Cmbt',lmg:'LMG',sniper:'Snpr',minigun:'Mini',pistol:'Pst',smg:'SMG',shotgun:'Shot',rifle:'Rifle',launcher:'Gren',flamer:'Fire',rpg:'RPG',blaster:'Blst',shock:'Shck',freeze:'Frz',incen:'Inc',cannon:'Cann',grenade:'Nade',molotov:'Molo'};
+const SHORT={bat:'Bat',machete:'Mach',katana:'Kat',sledge:'Sldg',axe:'Axe',knife:'Knife',crowbar:'Crow',shovel:'Shov',pickaxe:'Pick',revolver:'Rev',dbarrel:'2Brl',ar:'AR',combat:'Cmbt',lmg:'LMG',sniper:'Snpr',minigun:'Mini',pistol:'Pst',smg:'SMG',shotgun:'Shot',rifle:'Rifle',launcher:'Gren',flamer:'Fire',rpg:'RPG',blaster:'Blst',shock:'Shck',freeze:'Frz',incen:'Inc',cannon:'Cann',grenade:'Nade',molotov:'Molo'};
 const AMMO_DROP={revolver:18,dbarrel:12,ar:60,combat:16,lmg:90,sniper:6,minigun:180,smg:70,shotgun:18,rifle:12,launcher:4,flamer:80,rpg:2,blaster:40,shock:8,freeze:80,incen:3,cannon:3};
 const ZT={
   walker:{hp:3,spd:19,r:4,dmg:10,pts:10},
@@ -1937,7 +1947,7 @@ const ZT={
 
 /* ---------- cash & shop ---------- */
 const CASH={walker:5,runner:8,brute:20,crawler:6,spitter:12,bloater:14,riot:18,leaper:12,boss:150};
-const UP_COST={bat:[60,120,200],machete:[70,140,220],katana:[110,190,290],sledge:[100,180,280],chainsaw:[140,240,360],revolver:[70,140,220],dbarrel:[90,170,260],ar:[110,190,290],combat:[120,200,300],lmg:[150,250,380],sniper:[140,240,360],minigun:[200,340,500],pistol:[50,110,190],smg:[80,150,240],shotgun:[90,170,260],rifle:[100,180,280],launcher:[120,200,300],flamer:[100,180,270],rpg:[300,500,800],blaster:[250,450,700],shock:[300,500,800],freeze:[250,450,700],incen:[300,500,800],cannon:[350,600,900]};
+const UP_COST={bat:[60,120,200],machete:[70,140,220],katana:[110,190,290],sledge:[100,180,280],axe:[100,180,280],knife:[50,100,170],crowbar:[70,140,220],shovel:[80,150,240],pickaxe:[110,190,290],revolver:[70,140,220],dbarrel:[90,170,260],ar:[110,190,290],combat:[120,200,300],lmg:[150,250,380],sniper:[140,240,360],minigun:[200,340,500],pistol:[50,110,190],smg:[80,150,240],shotgun:[90,170,260],rifle:[100,180,280],launcher:[120,200,300],flamer:[100,180,270],rpg:[300,500,800],blaster:[250,450,700],shock:[300,500,800],freeze:[250,450,700],incen:[300,500,800],cannon:[350,600,900]};
 const AMMO_BUY={rpg:[4,90,'rockets'],blaster:[80,60,'cells'],shock:[20,70,'charges'],freeze:[150,60,'coolant'],incen:[6,90,'fire shells'],cannon:[6,100,'shells']};
 const UP_MAX=3;
 const SHOP=[
@@ -1969,7 +1979,11 @@ const SHOP=[
   {id:'gun_machete',cat:'Melee weapons',name:'Machete',desc:'Never runs out. Quick, sharp swings',cost:()=>130,ok:P=>!P.own.machete,no:'Owned',buy:P=>{P.own.machete=1}},
   {id:'gun_katana',cat:'Melee weapons',name:'Katana',desc:'Never runs out. Longest reach and fast cuts',cost:()=>260,ok:P=>!P.own.katana,no:'Owned',buy:P=>{P.own.katana=1}},
   {id:'gun_sledge',cat:'Melee weapons',name:'Sledgehammer',desc:'Never runs out. Slow, huge hits that send zombies flying',cost:()=>220,ok:P=>!P.own.sledge,no:'Owned',buy:P=>{P.own.sledge=1}},
-  {id:'gun_chainsaw',cat:'Melee weapons',name:'Chainsaw',desc:'Never runs out. Hold fire to keep cutting',cost:()=>380,ok:P=>!P.own.chainsaw,no:'Owned',buy:P=>{P.own.chainsaw=1}},
+  {id:'gun_knife',cat:'Melee weapons',name:'Combat knife',desc:'Never runs out. Very fast, short stabs',cost:()=>60,ok:P=>!P.own.knife,no:'Owned',buy:P=>{P.own.knife=1}},
+  {id:'gun_crowbar',cat:'Melee weapons',name:'Crowbar',desc:'Never runs out. Quick, solid hits',cost:()=>100,ok:P=>!P.own.crowbar,no:'Owned',buy:P=>{P.own.crowbar=1}},
+  {id:'gun_shovel',cat:'Melee weapons',name:'Shovel',desc:'Never runs out. Long, wide swing that shoves zombies back',cost:()=>140,ok:P=>!P.own.shovel,no:'Owned',buy:P=>{P.own.shovel=1}},
+  {id:'gun_axe',cat:'Melee weapons',name:'Axe',desc:'Never runs out. Heavy chops that split a crowd',cost:()=>180,ok:P=>!P.own.axe,no:'Owned',buy:P=>{P.own.axe=1}},
+  {id:'gun_pickaxe',cat:'Melee weapons',name:'Pickaxe',desc:'Never runs out. Slow, brutal strikes',cost:()=>240,ok:P=>!P.own.pickaxe,no:'Owned',buy:P=>{P.own.pickaxe=1}},
   {id:'med',cat:'Healing',name:'Medkit',desc:'+30 health',cost:()=>30,ok:P=>P.hp<100,no:'Health is full',buy:P=>{P.hp=Math.min(100,P.hp+30)}},
   {id:'surgery',cat:'Healing',name:'Field surgery',desc:'Back to full health',cost:()=>70,ok:P=>P.hp<100,no:'Health is full',buy:P=>{P.hp=100}},
   {id:'vest',cat:'Healing',name:'Body armor',desc:'+50 armor',cost:()=>45,ok:P=>P.armor<100,no:'Armor is full',buy:P=>{P.armor=Math.min(100,P.armor+50)}},
@@ -2183,7 +2197,7 @@ function lifeBosses(){const r=liveRun();return(+REC.bosses||0)+(r?r.bosses||0:0)
 function modeBosses(d){const r=liveRun();return((REC.modeBosses||{})[d]||0)+(r&&r.diff===d?r.bosses||0:0)}
 const achVal=a=>a.cat==='kills'?lifeKills():a.cat==='boss'?lifeBosses():a.cat==='special'?(+REC.nukes||0):a.cat==='final'?((REC.finals||{})[a.diff]||0):a.cat==='collect'?ALLCH.filter(c=>charOwned(c.id)).length:a.cat==='map'?mapVal(a):a.cat==='gun'?a.list.filter(gunVal).length:modeBosses(a.diff);
 function mapVal(a){const b=(REC.mapBest||{})[a.map]||{t:0,w:0},r=liveRun(),on=r&&MAPS[r.map]?.id===a.map;return a.kind==='t'?Math.max(b.t,on?r.time||0:0):Math.max(b.w,on?r.wave||0:0)}
-function gunVal(g){const r=liveRun();return(REC.gunsGot||{})[g]||(r&&r.own&&r.own[g])?1:0}
+function gunVal(g){const r=liveRun();return(REC.gunsGot||{})[g]||(g==='axe'&&(REC.gunsGot||{}).chainsaw)||(r&&r.own&&r.own[g])?1:0}
 const fmtT=s=>`${Math.floor(s/60)}m ${String(Math.floor(s%60)).padStart(2,'0')}s`;
 const nextAch=(cat='kills')=>ACH.find(a=>a.cat===cat&&!(REC.ach&&REC.ach[a.id]));
 const ACHQ=[];let achShowing=0;
@@ -2289,12 +2303,15 @@ function planWave(bonus){
   const BE=DIFF[S.diff].boss.every;
   const fin=S.mode!=='endless'&&w>=WIN_WAVE;
   if(fin){q.length=Math.min(q.length,Math.round(60*DIFF[S.diff].n));q.splice(2,0,'final');S.finWave=1}
+  else if(w===MID_WAVE){q.length=Math.min(q.length,Math.round(50*DIFF[S.diff].n));q.splice(2,0,'mid');const ne=MID_ESC[S.diff]||4;for(let i=0;i<ne;i++)q.splice(R((i+1)*q.length/(ne+1)),0,'boss')}
   else if(w%BE===0){for(let i=0;i<Math.floor(w/BE);i++)q.splice(R(q.length/2),0,'boss')}
   S.queue=q;S.spawnT=0;mapLoot();
   if(fin){banner('Final wave','The Hollow King is coming · kill him to win');snd('siren');return}
+  if(w===MID_WAVE){banner(`Wave ${w} · Siege`,`The Siegebreaker and ${MID_ESC[S.diff]||4} bosses are coming`);snd('siren');return}
   banner(`Wave ${w}`,(bonus?`+$${bonus} survival bonus · `:'')+(w%DIFF[S.diff].boss.every===0?'boss wave · something big is coming':`${q.length} dead incoming`));
 }
-function banner(a,b){$('ban').innerHTML=`${a}<small>${b}</small>`;banT=2.4}
+let banLock=0;
+function banner(a,b,lock){const now=performance.now();if(!lock&&banLock>now)return;$('ban').innerHTML=`${a}<small>${b}</small>`;banT=2.4;if(lock)banLock=now+2600}
 
 /* ---------- audio ---------- */
 let ac=null;
@@ -2425,16 +2442,18 @@ const BOSSNAME=['The Butcher','Old Grinner','The Warden','Mr. Hollow','The Grave
 const BOSSV={
   butcher:{sex:'male',names:['The Butcher','Jawbone','Old Grinner'],hp:1,spd:1.05,dmg:1.2,tip:'he charges often and hits hardest'},
   warden:{sex:'male',names:['The Warden','The Landlord','The Gravedigger','Mr. Hollow'],hp:1.35,spd:.85,dmg:1,tip:'armored · slams the ground when you get close'},
-  final:{sex:'male',final:1,names:['The Hollow King'],hp:9,spd:.8,dmg:1.6,tip:'charges, slams and calls the horde'},
+  siege:{sex:'male',special:1,names:['The Siegebreaker'],hp:4.5,spd:.85,dmg:1.35,tip:'armored giant · wide slams and charges'},
+  final:{sex:'male',final:1,special:1,names:['The Hollow King'],hp:9,spd:.8,dmg:1.6,tip:'charges, slams and calls the horde'},
 };
 function bossInit(z){
   const B=DIFF[S.diff].boss;
   z.hp=z.max=Math.ceil(z.max*B.hp);z.spd*=B.spd;
-  const ks=Object.keys(BOSSV).filter(k=>!BOSSV[k].final),v=z.bv&&BOSSV[z.bv]?z.bv:ks[Math.floor(Math.random()*ks.length)],V=BOSSV[v];
+  const ks=Object.keys(BOSSV).filter(k=>!BOSSV[k].special),v=z.bv&&BOSSV[z.bv]?z.bv:ks[Math.floor(Math.random()*ks.length)],V=BOSSV[v];
   z.hp=z.max=Math.ceil(z.max*V.hp);z.spd*=V.spd;z.spr=SPR['boss_'+v];
   z.bs={v,name:V.names[Math.floor(Math.random()*V.names.length)],st:'walk',t:0,cd:rnd(B.cd[0],B.cd[1])*.6,sp:rnd(3,5),ax:0,ay:0,dmg:B.dmg*V.dmg,atk:B.enrage>.4?.4:.5,rage:0};
-  if(V.final){z.fin=1;z.sc=3;z.hr=17;z.bs.call=rnd(6,9);z.bs.atk=.45}
-  banner(z.bs.name,`${V.final?'final boss':'boss'} · ${DIFF[S.diff].label.toLowerCase()} · ${V.tip}`);snd('roar');shake=Math.max(shake,V.final?9:4);if(V.final){snd('siren');S.L.push({x:z.x,y:z.y,r:200,t:.4})}
+  if(V.final){z.fin=1;z.big=1;z.sc=3;z.hr=17;z.bs.call=rnd(6,9);z.bs.atk=.45}
+  if(v==='siege'){z.mid=1;z.big=1;z.sc=2.6;z.hr=14;z.bs.atk=.45}
+  banner(z.bs.name,`${V.final?'final boss':v==='siege'?'mid-game boss':'boss'} · ${DIFF[S.diff].label.toLowerCase()} · ${V.tip}`);snd('roar');shake=Math.max(shake,V.final?9:4);if(V.final){snd('siren');S.L.push({x:z.x,y:z.y,r:200,t:.4})}
 }
 function bossStun(z){const b=z.bs;b.st='stun';b.t=.9;shake=Math.max(shake,5);snd('thud');
   for(let i=0;i<14;i++)S.FX.push({x:z.x+z.ax*10,y:z.y+z.ay*10,vx:rnd(-50,50),vy:rnd(-50,50),life:rnd(.2,.4),col:i&1?'#8f897c':'#5a5452'})}
@@ -2448,7 +2467,7 @@ function bossAI(z,dt,pd){
     if(b.v==='final'){b.call-=dt;if(b.call<=0){b.call=rnd(b.rage?5:7,b.rage?7:10);snd('roar');shake=Math.max(shake,5);if(state==='play')banner(b.name+' calls the horde','more dead are coming');banT=Math.min(banT,1.4);
       for(let k=0;k<(b.rage?5:3);k++){const a=rnd(0,6.283),x=clamp(z.x+Math.cos(a)*30,10,WW-10),y=clamp(z.y+Math.sin(a)*24,10,WH-10);if(!inOb(x,y))spawnZ(Math.random()<.5?'runner':'walker',{x,y})}}}
     if(b.sp<=0&&!(z.frz>1)&&!(z.stun>0)){
-      if((b.v==='warden'||b.v==='final')&&pd<(b.v==='final'?66:46)&&!S.drive){b.st='slam';b.t=.65;snd('roar');return{vx:0,vy:0,m:0}}
+      if((b.v==='warden'||b.v==='final'||b.v==='siege')&&pd<(b.v==='final'?66:b.v==='siege'?58:46)&&!S.drive){b.st='slam';b.t=.65;snd('roar');return{vx:0,vy:0,m:0}}
     }
     if(b.cd<=0&&pd<150&&pd>24&&!S.drive){b.st='wind';b.t=B.wind*(b.rage?.75:1);snd('roar')}
     return null}
@@ -2463,7 +2482,7 @@ function bossAI(z,dt,pd){
   if(b.st==='slam'){b.t-=dt;z.flash=Math.floor(b.t*20)%2?.05:0;
     if(b.t<=0){b.st='walk';b.sp=rnd(5.5,7.5);shake=Math.max(shake,8);snd('boom');snd('thud');
       for(let k=0;k<36;k++){const a=k/36*6.283;S.FX.push({x:z.x+Math.cos(a)*6,y:z.y+8+Math.sin(a)*4,vx:Math.cos(a)*120,vy:Math.sin(a)*80,life:.3,col:k&1?'#8f897c':'#5a5452'})}
-      const SR=b.v==='final'?62:40;if(b.v==='final')for(let k=0;k<24;k++){const a=k/24*6.283;S.FX.push({x:z.x,y:z.y+8,vx:Math.cos(a)*190,vy:Math.sin(a)*130,life:.35,col:k&1?'#ff3b2f':'#5a5452'})}
+      const SR=b.v==='final'?62:b.v==='siege'?54:40;if(b.v==='final'||b.v==='siege')for(let k=0;k<24;k++){const a=k/24*6.283;S.FX.push({x:z.x,y:z.y+8,vx:Math.cos(a)*190,vy:Math.sin(a)*130,life:.35,col:k&1?'#ff3b2f':'#5a5452'})}
       const d=Math.hypot(P.x-z.x,P.y-z.y);if(d<SR&&!S.drive){hurt(ZT.boss.dmg*b.dmg*.8,z.x,z.y,'blast');const k=(SR-d)/SR*14/(d||1);P.x+=(P.x-z.x)*k;P.y+=(P.y-z.y)*k;solid(P)}
       for(const a of S.AL)if(!a.car&&Math.hypot(a.x-z.x,a.y-z.y)<40){a.hp-=20;a.flash=.15}
       for(const c of S.C)if(!c.wreck&&Math.hypot(c.x-z.x,c.y-z.y)<44)carHurt(c,10)}
@@ -2480,7 +2499,7 @@ function bossBar(){
   el.hidden=false;$('bossName').textContent=name;$('bossFill').style.width=pct+'%';el.classList.toggle('rage',rage);el.setAttribute('aria-label',`${name}: ${Math.ceil(pct)}% health`);
 }
 function spawnZ(type,at){
-  let fin=0;if(type==='final'){type='boss';fin=1}
+  let fin=0;if(type==='final'){type='boss';fin=1}else if(type==='mid'){type='boss';fin=2}
   const P=S.P;let x,y,tries=0;
   if(at){x=clamp(at.x+rnd(-5,5),8,WW-8);y=clamp(at.y+rnd(-5,5),8,WH-8)}
   else do{
@@ -2490,7 +2509,7 @@ function spawnZ(type,at){
   }while((Math.hypot(x-P.x,y-P.y)<170||inOb(x,y))&&tries<30);
   const d=ZT[type],D=DIFF[S.diff],hpScale=(1+Math.max(0,S.wave-4)*.08)*D.hp;
   const z={type,x,y,r:d.r,hp:Math.ceil(d.hp*hpScale),max:Math.ceil(d.hp*hpScale),spd:d.spd*D.spd*rnd(.88,1.12)*(1+Math.min(S.wave,15)*.015),flash:0,face:1,wt:rnd(0,1),side:Math.random()<.5?1:-1,stuck:0,kx:0,ky:0,atk:0};
-  if(type==='boss'){if(fin)z.bv='final';else if(S.nextBV)z.bv=S.nextBV;bossInit(z)}
+  if(type==='boss'){if(fin)z.bv=fin===2?'siege':'final';else if(S.nextBV)z.bv=S.nextBV;bossInit(z)}
   S.Z.push(z);
 }
 function fire(){
@@ -2536,7 +2555,7 @@ function blood(x,y,n,spd=50,col){
 }
 function killZ(z,i){
   const d=ZT[z.type];if(z.type==='bloater'&&!S.demo)bloaterBurst(z);
-  S.Z.splice(i,1);S.score+=d.pts*(z.fin?20:1);S.kills++;if(z.fin&&!S.demo)finalDown(z);if(z.type==='boss')S.bosses=(S.bosses||0)+1;if(!S.demo)checkAch();earn(CASH[z.type],z.x,z.y-8);
+  S.Z.splice(i,1);S.score+=d.pts*(z.fin?20:z.mid?8:1);S.kills++;if(z.mid&&!S.demo){banner('The Siegebreaker has fallen','+$500 bounty · halfway there',1);banT=2.6;earn(500,z.x,z.y-14);snd('roar');shake=10;S.L.push({x:z.x,y:z.y,r:160,t:.4})}if(z.fin&&!S.demo)finalDown(z);if(z.type==='boss')S.bosses=(S.bosses||0)+1;if(!S.demo)checkAch();earn(CASH[z.type],z.x,z.y-8);
   blood(z.x,z.y,z.type==='boss'?60:z.type==='brute'?26:14,z.type==='boss'?110:70);
   const sp=z.spr||SPR[z.type],sc=z.sc||d.sc||1;
   gx.globalAlpha=.85;gx.drawImage(sp.d,R(z.x-sp.w0*sc/2),R(z.y-sp.h0*sc/2+2),sp.w0*sc,sp.h0*sc);gx.globalAlpha=1;
@@ -2768,7 +2787,7 @@ function drawNuke(ox,oy){
 }
 function finalDown(z){
   if(S.FIN)return;const win=S.mode!=='endless'&&S.wave>=WIN_WAVE;S.FIN={x:z.x,y:z.y,t:0,win,k:0};S.queue.length=0;
-  banner(z.bs.name+' is dead',win?'the horde is collapsing':'the horde falters');banT=3;snd('roar');shake=12;S.L.push({x:z.x,y:z.y,r:220,t:.5});
+  banner(z.bs.name+' is dead',win?'the horde is collapsing':'the horde falters',1);banT=3;snd('roar');shake=12;S.L.push({x:z.x,y:z.y,r:220,t:.5});
 }
 function finTick(dt){const F=S.FIN;if(!F)return;F.t+=dt;
   if(F.k<6&&F.t>F.k*.32){F.k++;const a=rnd(0,6.283),d=rnd(0,26);blast(F.x+Math.cos(a)*d,F.y+Math.sin(a)*d*.7,20,0);snd('boom');shake=Math.max(shake,8)}
@@ -3602,7 +3621,7 @@ function render(){
       if(z.bs&&z.bs.st==='wind'){const k=1-z.bs.t/DIFF[S.diff].boss.wind;cx.strokeStyle=`rgba(226,59,46,${.4+.5*k})`;cx.lineWidth=1;cx.beginPath();cx.arc(z.x-ox,z.y-oy,z.r+10-k*6,0,7);cx.stroke();
         cx.beginPath();cx.moveTo(z.x-ox,z.y-oy);cx.lineTo(z.x-ox+z.bs.ax*40*k,z.y-oy+z.bs.ay*40*k);cx.stroke()}
             if(z.type==='boss'||z.type==='brute'&&z.hp<z.max){
-        const w=z.fin?44:z.type==='boss'?24:12;cx.fillStyle='#000';cx.fillRect(R(z.x-w/2-ox),R(z.y-sp.h0*sc/2-4-oy),w,2);
+        const w=z.fin?44:z.mid?36:z.type==='boss'?24:12;cx.fillStyle='#000';cx.fillRect(R(z.x-w/2-ox),R(z.y-sp.h0*sc/2-4-oy),w,2);
         cx.fillStyle='#e23b2e';cx.fillRect(R(z.x-w/2-ox),R(z.y-sp.h0*sc/2-4-oy),Math.max(0,R(w*z.hp/z.max)),2);
       }
     }
@@ -3648,7 +3667,7 @@ function render(){
   drawHud2(P,ox,oy);
 }
 function drawEyes(list,ox,oy){
-  for(const z of list){if(z.type==='crawler'||z.type==='riot'||z.lpT>0||z.fin)continue;
+  for(const z of list){if(z.type==='crawler'||z.type==='riot'||z.lpT>0||z.big)continue;
     const d=ZT[z.type],sc=z.sc||d.sc||1,sp=z.spr||SPR[z.type];
     const ex=RZ(z.x-ox-sp.w0*sc/2),ey=RZ(z.y-oy-sp.h0*sc/2)+2*sc;
     cx.fillStyle=z.type==='runner'||z.type==='boss'?'#ffdf3b':'#ff3b2f';
@@ -3717,7 +3736,7 @@ function drawGun(P,ox,oy){
     let a=P.a;if(sw>=0)a=g.saw?P.a+rnd(-.08,.08):P.a-g.arc/2+g.arc*sw;else if(!g.saw)a=P.a-.5;
     const ca=Math.cos(a),sa=Math.sin(a),grip=g.head?len-2:Math.min(4,len*.4);
     if(sw>=0&&!g.saw){cx.strokeStyle=`rgba(255,255,255,${.35*(1-sw)})`;cx.lineWidth=1;cx.beginPath();cx.arc(bx,by,len,P.a-g.arc/2,a);cx.stroke()}
-    for(let i=2;i<=len;i+=q){const head=i>grip;cx.fillStyle=head?(g.head?'#5a5e66':tint):g.grip;const w=head&&g.head?3:head&&(P.cur==='bat'&&i>len-3)?2.5:2;
+    for(let i=2;i<=len;i+=q){const head=i>grip;cx.fillStyle=head?(g.head?(g.headCol||'#5a5e66'):tint):g.grip;const w=head&&g.head?3:head&&(P.cur==='bat'&&i>len-3)?2.5:2;
       cx.fillRect(RZ(bx+ca*i-sa*(w-2)/2),RZ(by+sa*i+ca*(w-2)/2),q*w,q*w)}
     if(g.saw&&sw>=0){cx.fillStyle='#2b2d33';for(let i=grip;i<len;i+=1)if(((i+t*40)|0)%2)cx.fillRect(RZ(bx+ca*i+sa),RZ(by+sa*i-ca),q,q)}
     return}
@@ -3988,7 +4007,7 @@ function renderCheat(focus){
   $('chList').innerHTML=
     sec('Player',[b('god','God mode','No damage, full health and armor',{on:C.god}),b('ammo','Infinite ammo','Every weapon and throwable never runs dry',{on:C.ammo}),b('cash','Infinite cash','Shop and Armory are free',{on:C.cash}),b('allguns','All weapons','Every gun and throwable, fully loaded')])+
     sec('Zombies',[b('frz','Freeze zombies','They stop where they stand',{on:C.frz}),b('nospawn','Stop spawns','No new zombies or waves',{on:C.nospawn}),b('zs','Zombie speed','Tap to change',{tag:'x'+(C.zs||1)}),
-      b('z_walker','Spawn 10 walkers','Near you'),b('z_runner','Spawn 10 runners','Near you'),b('z_brute','Spawn 5 brutes','Near you'),...['crawler','leaper','spitter','bloater','riot'].map(ty=>b('z_'+ty,'Spawn 5 '+(ty==='riot'?'riot zombies':ty==='spitter'?'retchers':ty==='bloater'?'gasbags':ty+'s'),'Near you')),b('z_boss','Spawn a boss','Random kind, near you'),...Object.keys(BOSSV).map(v=>b('zb_'+v,'Spawn '+BOSSV[v].names[0],'Boss · near you')),b('kill','Kill all zombies','Clears the street'),b('wave','Next wave','Skip straight to it'),b('final','Final wave',S.mode==='endless'?'Usual mode only':S.wave>=WIN_WAVE?'You are on it':'Jump to wave '+WIN_WAVE+' and face The Hollow King',{dis:S.mode==='endless'||S.wave>=WIN_WAVE,tag:WIN_WAVE})])+
+      b('z_walker','Spawn 10 walkers','Near you'),b('z_runner','Spawn 10 runners','Near you'),b('z_brute','Spawn 5 brutes','Near you'),...['crawler','leaper','spitter','bloater','riot'].map(ty=>b('z_'+ty,'Spawn 5 '+(ty==='riot'?'riot zombies':ty==='spitter'?'retchers':ty==='bloater'?'gasbags':ty+'s'),'Near you')),b('z_boss','Spawn a boss','Random kind, near you'),...Object.keys(BOSSV).map(v=>b('zb_'+v,'Spawn '+BOSSV[v].names[0],'Boss · near you')),b('kill','Kill all zombies','Clears the street'),b('wave','Next wave','Skip straight to it'),b('mid','Mid-game boss wave',S.wave>=MID_WAVE?'Already past it':'Jump to wave '+MID_WAVE+' and face The Siegebreaker',{dis:S.wave>=MID_WAVE,tag:MID_WAVE}),b('final','Final wave',S.mode==='endless'?'Usual mode only':S.wave>=WIN_WAVE?'You are on it':'Jump to wave '+WIN_WAVE+' and face The Hollow King',{dis:S.mode==='endless'||S.wave>=WIN_WAVE,tag:WIN_WAVE})])+
     sec('Weather',[...CHWX.map(([id,n])=>b('wx_'+id,n,id==='def'?'Back to this map\'s own weather':'Changes the weather now',{on:wxNow===id})),b('storm','Storm','Heavier weather',{on:C.storm})])+
     sec('Weapons',[b('allguns','Add all weapons to inventory','Every gun and throwable at once, fully loaded',{tag:'ALL'}),...Object.keys(GUNS).filter(g=>g!=='pistol').map(g=>b('g_'+g,GUNS[g].name,S.P.own[g]?'Owned · tap to refill':'Spawn it in your hands',{icon:g}))])+
     sec(`Vehicles · cooldown after ${VLIMIT}`,CHVEH.map(([id,n])=>{const w=chWhyVeh();return b('v_'+id,n,w||'Spawns next to you',{dis:!!w,icon:VEH[id]?id:null})}))+
@@ -4009,6 +4028,7 @@ function cheat(id){
   else if(id==='zs'){const o=[1,1.5,2,.5];C.zs=o[(o.indexOf(C.zs||1)+1)%o.length]}
   else if(id.startsWith('z_')||id.startsWith('zb_')){const bv=id.startsWith('zb_')?id.slice(3):null,ty=bv?'boss':id.slice(2),n=ty==='boss'?1:ty==='walker'||ty==='runner'?10:5;
     for(let i=0;i<n;i++){let x,y,q=0;do{const a=rnd(0,7),d=rnd(60,95);x=clamp(P.x+Math.cos(a)*d,10,WW-10);y=clamp(P.y+Math.sin(a)*d,10,WH-10);q++}while(inOb(x,y)&&q<20);if(bv)S.nextBV=bv;spawnZ(ty,{x,y});S.nextBV=null}}
+  else if(id==='mid'){if(S.wave>=MID_WAVE||S.FIN)return;for(let i=S.Z.length-1;i>=0;i--){S.Z[i].hp=0;killZ(S.Z[i],i)}S.RISE.length=0;S.queue.length=0;S.wave=MID_WAVE-1;S.inter=0;C.nospawn=0}
   else if(id==='final'){if(S.mode==='endless'||S.wave>=WIN_WAVE||S.FIN)return;for(let i=S.Z.length-1;i>=0;i--){S.Z[i].hp=0;killZ(S.Z[i],i)}S.RISE.length=0;S.queue.length=0;S.wave=WIN_WAVE-1;S.inter=0;C.nospawn=0}
   else if(id==='kill'||id==='wave'){for(let i=S.Z.length-1;i>=0;i--){S.Z[i].hp=0;killZ(S.Z[i],i)}if(id==='wave'){S.queue.length=0;S.inter=0;C.nospawn=0}}
   else if(id.startsWith('wx_')){const w=CHWX.find(q=>q[0]===id.slice(3));C.wx=w[2]}
@@ -4032,7 +4052,7 @@ $('armList').addEventListener('click',e=>{const b=e.target.closest('.si');if(b&&
 $('wpn').onclick=()=>{if(state==='play')cycle(1)};
 $('wpn').addEventListener('touchstart',e=>{e.preventDefault();if(state==='play')cycle(1)},{passive:false});
 $('shopClose').onclick=closeShop;
-let runMode='normal';const WIN_WAVE=200;
+let runMode='normal';const WIN_WAVE=200,MID_WAVE=100,MID_ESC={easy:3,normal:4,hard:6};
 function newGamePick(){au();if(!ACTIVE){start();return}snd('click');show('ovStart');menuView('newrun')}
 function start(){
   au();
@@ -4051,6 +4071,7 @@ function restoreRun(r){
   Object.assign(S.P,{hp:r.hp,armor:r.armor||0,own:{...S.P.own,...r.own},ammo:{...S.P.ammo,...r.ammo},cur:GUNS[r.cur]?r.cur:'pistol'});
   S.mode=r.mode||'normal';runMode=S.mode;if(r.cheat)S.CH.on=1;if(r.mag)S.P.mag={...r.mag};
   S.time=r.time||0;S.score=r.score||0;S.kills=r.kills||0;S.cash=r.cash||0;S.earned=r.earned||0;S.bosses=r.bosses||0;if(r.lv)S.P.lv={...S.P.lv,...r.lv};
+  if(r.own&&r.own.chainsaw){S.P.own.axe=1;if(r.cur==='chainsaw')S.P.cur='axe'}
   grantArsenal(S.P);if(!S.P.own[S.P.cur])S.P.cur='pistol';
   for(const a of r.allies||[])if(ALLYDEF[a.type]){let x,y,q=0;do{x=S.P.x+rnd(-30,30);y=S.P.y+rnd(-24,24);q++}while(!freeSpot(x,y,4)&&q<20);const n=addAlly(a.type,x,y,a.hp);if(a.inf){n.inf=n.inf0=a.inf}}
 }
