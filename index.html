@@ -74,14 +74,16 @@ body.touch .use kbd{display:none}
 .achpop svg{width:30px;height:30px;flex:none;shape-rendering:crispEdges}
 .achpop em{display:block;font-style:normal;color:#f5c542;font-size:.85em;letter-spacing:.05em}
 .achpop b{display:block;color:var(--bone);font-weight:400;font-size:1.25em;margin:2px 0}
-.achhead{width:min(100%,760px);display:flex;flex-direction:column;gap:5px;font-size:clamp(8px,1.5cqi,10px);line-height:1.6;color:var(--dim);text-align:left;background:#a8841f;border:2px solid #000;padding:8px 10px;color:#fff;text-shadow:1px 1px 0 #000}
+.achhead{width:min(100%,760px);display:flex;flex-direction:column;gap:5px;font-size:clamp(8px,1.5cqi,10px);line-height:1.6;color:var(--dim);text-align:left;background:#2f7a3a;border:2px solid #000;padding:8px 10px;color:#fff;text-shadow:1px 1px 0 #000}
 .achhead b{color:#fff3b0;font-weight:400}.achhead .big{font-size:1.5em;color:var(--bone)}.achhead .prog{height:8px}.achhead .modes{display:flex;flex-wrap:wrap;gap:4px 16px}
 .achhead .cheat{color:#ff9a7a}
 .achl{width:min(100%,760px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:6px;text-align:left}
-.ac{display:flex;gap:8px;align-items:flex-start;background:#a8841f;border:2px solid #000;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);padding:6px 8px;font-size:clamp(7px,1.3cqi,9px);line-height:1.55;color:#fff;text-shadow:1px 1px 0 #000}
+.ac{display:flex;gap:8px;align-items:flex-start;background:#55585e;border:2px solid #000;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);padding:6px 8px;position:relative;font-size:clamp(7px,1.3cqi,9px);line-height:1.55;color:#fff;text-shadow:1px 1px 0 #000}
 .ac svg{width:24px;height:24px;flex:none;shape-rendering:crispEdges}.ac div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .ac b{color:#fff;font-weight:400;font-size:1.15em}.ac em{font-style:normal;color:#fff3b0}
-.ac.got{border-color:#fff3b0;background:#c99a22}.ac:not(.got) svg{opacity:.35;filter:grayscale(1)}.ac:not(.got) b{color:#fff}.ac:not(.got) svg{opacity:.6}
+.ac.got{border-color:#000;background:#a8841f}
+.ac:not(.got)::after{content:'';position:absolute;right:6px;top:6px;width:14px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h1v3H5V1H2v3H1V1h1z' fill='%23d8dce2'/%3E%3Cpath d='M0 3h7v5H0z' fill='%23111'/%3E%3Cpath d='M1 4h5v3H1z' fill='%23c9a640'/%3E%3Cpath d='M3 5h1v1H3z' fill='%23111'/%3E%3C/svg%3E") no-repeat center/contain;image-rendering:pixelated}
+.ac:not(.got) div{padding-right:16px}.ac:not(.got) em{color:#e6e6e6}.ac:not(.got) svg{filter:grayscale(1)}.ac:not(.got) b{color:#fff}
 .ac.next{border-color:var(--acc)}
 .acth{grid-column:1/-1;margin:6px 0 0;font-size:clamp(8px,1.5cqi,11px);font-weight:400;color:var(--bone)}.acth:first-child{margin-top:0}
 .rot{display:none}
@@ -248,7 +250,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Undead</h2>
         <p class="tag">Kill the hordes. Survive the silent world.</p>
-        <p class="ver" aria-label="Game version">v1.50</p>
+        <p class="ver" aria-label="Game version">v1.51</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
@@ -2015,25 +2017,25 @@ function reloadTick(dt){const P=S.P;if(!(P.rl>0))return;if(P.cur!==P.rlw||S.driv
   P.rl-=dt;if(P.rl<=0){P.rl=0;P.mag[P.rlw]=magCap(P.rlw);snd('rl2')}}
 const START_AMMO={rpg:6,blaster:120,shock:30,freeze:200,incen:8,cannon:8,plasma:60,disint:24,laser:300};
 const ARMORY=[
- {id:'rpg',price:4000,desc:'Rockets steer into the nearest zombie and blow the crowd apart'},
- {id:'blaster',price:6000,desc:'Rapid energy bolts that punch through one zombie into the next'},
- {id:'shock',price:8000,desc:'Every hit arcs lightning into up to 3 nearby zombies'},
- {id:'freeze',price:10000,desc:'A freezing spray: zombies slow down, then freeze solid'},
- {id:'incen',price:12500,desc:'Shells burst into a pool of fire that keeps burning'},
- {id:'cannon',price:15000,desc:'A huge shell that ploughs through every zombie in line, then explodes'},
- {id:'plasma',price:18000,desc:'Glowing plasma balls that splash the crowd. Zombies melt into green goo'},
- {id:'disint',price:22000,desc:'A spiralling bolt that tears through 3 zombies and crumbles them into glowing dust'},
- {id:'laser',price:26000,desc:'A continuous beam that cuts through every zombie in line and slices them in two'},
+ {id:'rpg',price:3000,desc:'Rockets steer into the nearest zombie and blow the crowd apart'},
+ {id:'blaster',price:4000,desc:'Rapid energy bolts that punch through one zombie into the next'},
+ {id:'shock',price:5000,desc:'Every hit arcs lightning into up to 3 nearby zombies'},
+ {id:'freeze',price:6000,desc:'A freezing spray: zombies slow down, then freeze solid'},
+ {id:'incen',price:7000,desc:'Shells burst into a pool of fire that keeps burning'},
+ {id:'cannon',price:9000,desc:'A huge shell that ploughs through every zombie in line, then explodes'},
+ {id:'plasma',price:10000,desc:'Glowing plasma balls that splash the crowd. Zombies melt into green goo'},
+ {id:'disint',price:12000,desc:'A spiralling bolt that tears through 3 zombies and crumbles them into glowing dust'},
+ {id:'laser',price:14000,desc:'A continuous beam that cuts through every zombie in line and slices them in two'},
 ];
 const VEH={
- van:{name:'Riot Van',price:6000,res:.5,L:8,cr:6.8,maxV:135,acc:1,ram:2.2,desc:'Armored van with a push bar and light bar. Takes half the damage of a car and ploughs through the horde'},
- apc:{name:'APC',price:15000,res:.3,L:8.5,cr:7.5,maxV:110,acc:.85,ram:1.8,turret:'mg',desc:'Eight-wheeled armored carrier. Left stick drives, right stick aims and fires its twin machine guns'},
- gun:{name:'Gun Truck',price:12000,res:.45,L:8,cr:6.8,maxV:125,acc:.9,ram:1.6,turret:'hmg',toff:-6,seats:2,desc:'Patrol truck with a heavy machine gun on the back. Two seats: one drives, one shoots. X or the seat button changes seats'},
- cruiser:{name:'Police Cruiser',price:5000,res:.7,L:7,cr:6.5,maxV:165,acc:1.15,ram:1.6,siren:'police',col:'#1b2130',desc:'Fast patrol car with a working siren. Siren button or G: nearby zombies head for the car, even after you step out'},
- ambulance:{name:'Ambulance',price:7000,res:.6,L:8,cr:7,maxV:135,acc:.95,ram:1.8,siren:'ems',doors:1,col:'#f2f0ea',desc:'Siren button or G lures nearby zombies. Back doors button or T drops medkits and armor behind it'},
- missile:{name:'Missile Launcher Truck',price:30000,res:.35,L:8.5,cr:7.5,maxV:115,acc:.85,ram:1.6,turret:'missile',toff:-5,col:'#55623a',desc:'Locks onto the biggest crowd. Fire button, G, Space or click sends 4 homing missiles, then reloads'},
- tank:{name:'Tank',price:25000,res:.18,L:9.5,cr:8.5,maxV:72,acc:.6,ram:3,track:1,turret:'cannon',desc:'Modern battle tank. Left stick drives, right stick turns the turret and fires the main gun'},
- stank:{name:'Super Tank',price:50000,res:.07,L:11,cr:10,maxV:64,acc:.55,ram:4,track:1,turret:'super',col:'#4a4f56',desc:'Heavy assault tank: the horde barely scratches it, and its huge cannon levels whole crowds'},
+ van:{name:'Riot Van',price:5000,res:.5,L:8,cr:6.8,maxV:135,acc:1,ram:2.2,desc:'Armored van with a push bar and light bar. Takes half the damage of a car and ploughs through the horde'},
+ apc:{name:'APC',price:12000,res:.3,L:8.5,cr:7.5,maxV:110,acc:.85,ram:1.8,turret:'mg',desc:'Eight-wheeled armored carrier. Left stick drives, right stick aims and fires its twin machine guns'},
+ gun:{name:'Gun Truck',price:9000,res:.45,L:8,cr:6.8,maxV:125,acc:.9,ram:1.6,turret:'hmg',toff:-6,seats:2,desc:'Patrol truck with a heavy machine gun on the back. Two seats: one drives, one shoots. X or the seat button changes seats'},
+ cruiser:{name:'Police Cruiser',price:4000,res:.7,L:7,cr:6.5,maxV:165,acc:1.15,ram:1.6,siren:'police',col:'#1b2130',desc:'Fast patrol car with a working siren. Siren button or G: nearby zombies head for the car, even after you step out'},
+ ambulance:{name:'Ambulance',price:6000,res:.6,L:8,cr:7,maxV:135,acc:.95,ram:1.8,siren:'ems',doors:1,col:'#f2f0ea',desc:'Siren button or G lures nearby zombies. Back doors button or T drops medkits and armor behind it'},
+ missile:{name:'Missile Launcher Truck',price:22000,res:.35,L:8.5,cr:7.5,maxV:115,acc:.85,ram:1.6,turret:'missile',toff:-5,col:'#55623a',desc:'Locks onto the biggest crowd. Fire button, G, Space or click sends 4 homing missiles, then reloads'},
+ tank:{name:'Tank',price:18000,res:.18,L:9.5,cr:8.5,maxV:72,acc:.6,ram:3,track:1,turret:'cannon',desc:'Modern battle tank. Left stick drives, right stick turns the turret and fires the main gun'},
+ stank:{name:'Super Tank',price:35000,res:.07,L:11,cr:10,maxV:64,acc:.55,ram:4,track:1,turret:'super',col:'#4a4f56',desc:'Heavy assault tank: the horde barely scratches it, and its huge cannon levels whole crowds'},
 };
 /* ---------- sirens, missile truck, sentry guns and supply drops ---------- */
 const SIREN_R=210,SENT_R=112,SENT_MAX=4,SENT_CARRY=3,SENT_AMMO=300,MS_CD=4.5;
@@ -2372,10 +2374,11 @@ function drawCharFX(ox,oy){const P=S.P,o=S.drive||P;
 }
 const SUPPORT=[
  {id:'strike',name:'Airstrike',price:1500,desc:'A jet bombs a line through the nearest crowd'},
- {id:'gunship',name:'Helicopter gunship',price:5000,desc:'Flies in, circles you and shreds zombies for 4 waves, then flies home'},
- {id:'swat',name:'SWAT team',price:4000,desc:'A helicopter drops 7 SWAT officers who fight beside you. Fallen allies stay dead'},
- {id:'army',name:'Army squad',price:4000,desc:'A helicopter drops 7 soldiers who fight beside you. Fallen allies stay dead'},
- {id:'nuke',name:'Nuke',price:1000000,desc:'Wipes out everything and ends the shift in victory'},
+ {id:'bomber',name:'Bomber run',price:2500,desc:'A heavy bomber crosses the whole map and carpet-bombs a line through the biggest crowd'},
+ {id:'gunship',name:'Helicopter gunship',price:4000,desc:'Flies in, circles you and shreds zombies for 4 waves, then flies home'},
+ {id:'swat',name:'SWAT team',price:3000,desc:'A helicopter drops 7 SWAT officers who fight beside you. Fallen allies stay dead'},
+ {id:'army',name:'Army squad',price:3000,desc:'A helicopter drops 7 soldiers who fight beside you. Fallen allies stay dead'},
+ {id:'nuke',name:'Nuke',price:250000,desc:'Wipes out everything and ends the shift in victory'},
 ];
 const GEAR=[{id:'grenade',price:600,n:5,desc:'Throw where you aim. Blows up where it lands'},{id:'molotov',price:800,n:5,desc:'Throw where you aim. Shatters into a patch of fire'},
  {id:'smoke',price:500,n:5,desc:'A thick cloud for 12s: zombies inside lose track of you and stumble around slowly'},
@@ -2410,6 +2413,7 @@ const ICONSPEC={
   gun:[[3,0,3,1,'#111'],[13,0,3,1,'#111'],[3,9,3,1,'#111'],[13,9,3,1,'#111'],[0,1,18,8,'#5c6b3a'],[12,1,6,8,'#6f7f4e'],[13,2,3,6,'#2e3a40'],[1,2,10,6,'#3a4226'],[4,3,4,4,'#262b1b'],[6,4,13,1,'#1d1d1d'],[17,3,2,3,'#1d1d1d']],
   apc:[[2,0,3,2,'#111'],[8,0,3,2,'#111'],[13,0,3,2,'#111'],[2,8,3,2,'#111'],[8,8,3,2,'#111'],[13,8,3,2,'#111'],[0,2,18,6,'#6b7350'],[15,2,3,6,'#7d8560'],[6,3,4,4,'#3a3f2c'],[10,4,7,1,'#2c321f']],
   tank:[[0,1,18,2,'#141414'],[0,7,18,2,'#141414'],[1,2,16,6,'#4a5634'],[2,2,14,1,'#5f6d44'],[6,3,6,4,'#56633c'],[12,4,8,1,'#2c321f'],[7,3,3,1,'#6f7f4e']],
+  bomber:[[1,4,18,2,'#5a6068'],[7,0,4,10,'#3a3e44'],[8,1,2,8,'#5a6068'],[5,2,1,1,'#2a2c30'],[5,7,1,1,'#2a2c30'],[12,2,1,1,'#2a2c30'],[12,7,1,1,'#2a2c30'],[0,3,2,4,'#3a3e44'],[17,4,2,2,'#7fd0ff']],
   strike:[[2,4,15,2,'#6f7b80'],[16,4,3,2,'#4a5055'],[7,1,4,8,'#4a5055'],[8,2,3,6,'#6f7b80'],[1,3,3,4,'#4a5055'],[13,4,2,1,'#7fd0ff'],[0,4,1,2,'#ff9a2a']],
   gunship:[[0,4,8,2,'#3a4030'],[0,2,2,6,'#3a4030'],[7,2,8,6,'#3a4030'],[8,3,6,2,'#566048'],[14,3,3,4,'#7fb0d8'],[2,0,16,1,'#1d1d1d'],[10,8,4,1,'#c0392b']],
   swat:[[8,0,4,3,'#1d1f24'],[8,2,4,1,'#4a6a8a'],[7,3,6,5,'#252b3d'],[8,4,4,1,'#e8e2d0'],[7,8,2,2,'#1d1f24'],[11,8,2,2,'#1d1f24'],[13,4,6,1,'#2b2d33']],
@@ -2543,7 +2547,7 @@ function armoryHTML(){
 function vehWhy(id){if(S.C.some(c=>c.kind===id&&!c.wreck))return 'yours is still on the street';if(cdLeft(id)>0)return `next delivery in ${cdLeft(id)}s`;return vsWhy()}
 const inShift=()=>S&&!S.ended&&!S.demo&&(state==='play'||state==='shop'||state==='pause');
 // why a support item can't be bought right now ('' when it can)
-const SUPCD={strike:30,gunship:120,swat:90,army:90},VEHCD=120,REDELIVER=300,VLIMIT=10,VCOOL=45;
+const SUPCD={strike:30,bomber:60,gunship:120,swat:90,army:90},VEHCD=120,REDELIVER=300,VLIMIT=10,VCOOL=45;
 const cdKey=id=>id==='army'?'swat':id;
 const cdLeft=id=>Math.ceil((S&&S.SCD&&S.SCD[cdKey(id)])||0);
 // every vehicle, helicopter or jet that is spawned counts; after 10 the spawner rests so the game doesn't bog down
@@ -2556,7 +2560,8 @@ function supWhy(id){
   if(!inShift())return 'Call it in from the shop during a shift';
   if(S.NUKE)return 'The nuke is on its way';
   if(id!=='nuke'&&cdLeft(id)>0)return `Cooling down · ready in ${cdLeft(id)}s`;
-  if(id!=='nuke'&&id!=='strike'&&S.HELI.length>=2)return 'The sky is busy · wait for a helicopter to leave';
+  if(id==='bomber'&&S.BOMBERS.length)return 'A bomber is already on its run';
+  if(id!=='nuke'&&id!=='strike'&&id!=='bomber'&&S.HELI.length>=2)return 'The sky is busy · wait for a helicopter to leave';
   if(id!=='nuke'&&vsWhy())return vsWhy();
   if(id==='gunship'&&S.HELI.some(h=>h.kind==='gun'&&h.st!=='out'))return 'A gunship is already overhead';
   if((id==='swat'||id==='army')&&S.AL.length>7)return 'Your squad is at full strength';
@@ -2580,7 +2585,7 @@ function buyArmory(id){
   saveRec();snd('pick');
   if(S&&!S.ended&&!S.demo){grantArsenal(S.P);if(a)swap(id);
     if(v){const c=spawnVehicle(id,S.P.x,S.P.y);if(c){vsCount();if(again)S.SCD[id]=VEHCD}evMsg(c?`${v.name} delivered nearby`:`${v.name} will be waiting next shift`,'#b6e35a')}
-    if(u){if(id!=='nuke'){S.SCD[cdKey(id)]=SUPCD[id];if(id!=='strike')vsCount()}if(id==='strike')airstrike();else if(id==='gunship'){heliCall('gun');evMsg('Gunship inbound','#9cc4ff')}else if(id==='nuke')nukeStart();else{heliCall('drop',id);evMsg(`${id==='swat'?'SWAT team':'Army squad'} inbound`,'#9cc4ff')}
+    if(u){if(id!=='nuke'){S.SCD[cdKey(id)]=SUPCD[id];if(id!=='strike')vsCount()}if(id==='strike')airstrike();else if(id==='bomber')bomberRun();else if(id==='gunship'){heliCall('gun');evMsg('Gunship inbound','#9cc4ff')}else if(id==='nuke')nukeStart();else{heliCall('drop',id);evMsg(`${id==='swat'?'SWAT team':'Army squad'} inbound`,'#9cc4ff')}
       if(state==='shop')closeShop()}
     saveRun();hud(true)}
   if(state==='shop')renderShop();if(view==='armory'&&state==='title')renderArmory();syncMenu();
@@ -2802,7 +2807,7 @@ function newGame(wave=1,ch){
   ch=charById(ch||(charOwned(REC.char)?REC.char:'survivor'));CM=ch.m;SPR.player=CHSPR[ch.id];
   S={char:ch.id,bosses:0,P:{x:MAP.start[0],y:MAP.start[1],r:3.5,hp:100,armor:CM.armor0||0,since:0,rg:0,inv:0,cd:0,cur:'pistol',mag:{},rl:0,rlT:1,rlw:'',trail:[],own:{pistol:1,smg:0,shotgun:0,rifle:0,launcher:0,flamer:0,revolver:0,dbarrel:0,ar:0,combat:0,lmg:0,sniper:0,minigun:0},ammo:{smg:0,shotgun:0,rifle:0,launcher:0,flamer:0,revolver:0,dbarrel:0,ar:0,combat:0,lmg:0,sniper:0,minigun:0},lv:{pistol:0,smg:0,shotgun:0,rifle:0,launcher:0,flamer:0,revolver:0,dbarrel:0,ar:0,combat:0,lmg:0,sniper:0,minigun:0},walkT:0,moving:0,a:0},
      C:CARSPEC.map(c=>({...c,v:0,hp:100,hit:0,wreck:false,smoke:0})),drive:null,
-     Z:[],B:[],FX:[],PK:[],L:[],ARC:[],FIRES:[],RISE:[],SPIT:[],ACID:[],AL:[],HELI:[],SWEEP:[],CLOUD:[],DECOY:[],FLASH:0,DA:[],DUST:[],BEAM:[],SENT:[],DROP:[],MS:[],BOOMS:[],LU:[],place:null,dropT:0,JETS:[],NUKE:null,CH:{},SCD:{},VS:{n:0,cd:0},score:0,wave:wave,diff,ended:false,map:mapId,queue:[],spawnT:0,inter:2.2,kills:0,cash:0,earned:0,TX:[]};
+     Z:[],B:[],FX:[],PK:[],L:[],ARC:[],FIRES:[],RISE:[],SPIT:[],ACID:[],AL:[],HELI:[],SWEEP:[],CLOUD:[],DECOY:[],FLASH:0,DA:[],DUST:[],BEAM:[],SENT:[],DROP:[],MS:[],BOOMS:[],LU:[],place:null,dropT:0,JETS:[],BOMBERS:[],NUKE:null,CH:{},SCD:{},VS:{n:0,cd:0},score:0,wave:wave,diff,ended:false,map:mapId,queue:[],spawnT:0,inter:2.2,kills:0,cash:0,earned:0,TX:[]};
   for(const g in GUNS){if(!(g in S.P.own))S.P.own[g]=0;if(g!=='pistol'&&!(g in S.P.ammo))S.P.ammo[g]=0;if(!(g in S.P.lv))S.P.lv[g]=0}
   grantArsenal(S.P);
   for(const k in VEH)if((REC.garage||{})[k])spawnVehicle(k,MAP.start[0],MAP.start[1]);
@@ -3266,6 +3271,30 @@ function drawHeli(h,ox,oy){
   cx.fillStyle=dk;cx.fillRect(-1.2,-1.2,2.4,2.4);
   cx.restore();
 }
+/* ---------- bomber run: a heavy bomber crosses the whole map left to right (or back), carpet-bombing one row ---------- */
+function bomberRun(){
+  const P=S.P,cand=S.Z.filter(z=>z.type!=='boss'||true);let y=P.y-34;
+  if(cand.length){let best=-1;for(let yy=20;yy<WH-20;yy+=10){const n=cand.filter(z=>Math.abs(z.y-yy)<16).length-(Math.abs(P.y-yy)<20?99:0);if(n>best){best=n;y=yy}}}
+  y=clamp(y,18,WH-18);const dir=P.x<WW/2?1:-1,pts=[];
+  for(let x=14;x<WW-10;x+=24)pts.push({x:dir>0?x:WW-x,y:y+rnd(-7,7),hit:0,fall:0});
+  S.BOMBERS.push({y,dir,pts,t:0,x:dir>0?-50:WW+50});evMsg('Bomber inbound! Stay clear of the red lane','#ff7a5a');snd('siren');
+}
+function bomberUpdate(dt){for(let i=S.BOMBERS.length-1;i>=0;i--){const b=S.BOMBERS[i];b.t+=dt;
+  if(b.t>2){if(!b.sn){b.sn=1;snd('jet')}b.x+=b.dir*230*dt;
+    for(const p of b.pts)if(!p.hit&&(b.dir>0?b.x>=p.x:b.x<=p.x)){p.hit=1;p.fall=.4}}
+  for(const p of b.pts)if(p.fall>0){p.fall-=dt;if(p.fall<=0){p.fall=-1;blast(p.x,p.y,30,14);shake=Math.max(shake,7)}}
+  if(b.t>2&&(b.dir>0?b.x>WW+100:b.x<-100)&&b.pts.every(p=>p.fall<0))S.BOMBERS.splice(i,1)}}
+function drawBomber(b,ox,oy){
+  if(b.t<2.6){const pa=.5+.5*Math.sin(b.t*14);cx.globalAlpha=.45+.55*pa;cx.fillStyle='rgba(255,60,40,.22)';cx.fillRect(R(-ox),R(b.y-12-oy),WW,24);cx.strokeStyle='rgba(255,60,40,.85)';cx.lineWidth=1;cx.setLineDash([4,3]);
+    for(const d of[-12,12]){cx.beginPath();cx.moveTo(-ox,R(b.y+d-oy)+.5);cx.lineTo(WW-ox,R(b.y+d-oy)+.5);cx.stroke()}cx.setLineDash([]);cx.globalAlpha=1}
+  for(const p of b.pts)if(p.fall>0){const h=p.fall/.4*60;cx.fillStyle='#1b1a16';cx.fillRect(R(p.x-ox)-1,R(p.y-oy-h)-2,3,5);cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(R(p.x-ox)-1,R(p.y-oy),3,1)}
+  if(b.t<2)return;const X=R(b.x-ox),Y=R(b.y-oy-60),k=b.dir;
+  const body=(c,dx,dy,col,wing,tail)=>{c.fillStyle=col;c.fillRect(dx-16,dy-2,32,5);c.fillRect(dx+k*14-(k>0?0:4),dy-1,4,3);c.fillStyle=wing;c.fillRect(dx-4,dy-20,8,42);c.fillRect(dx-k*13-2,dy-8,4,18);c.fillStyle=tail;c.fillRect(dx-k*15-2,dy-1,3,3)};
+  body(cx,X+22,Y+68,'rgba(0,0,0,.28)','rgba(0,0,0,.24)','rgba(0,0,0,.2)');
+  body(cx,X,Y,'#5a6068','#3a3e44','#2a2c30');
+  cx.fillStyle='#7fd0ff';cx.fillRect(X+k*10-1,Y-1,3,2);
+  for(const e of[-14,-7,7,14]){cx.fillStyle='#24272b';cx.fillRect(X-1,Y+e-1,4,3);cx.fillStyle=Math.random()<.5?'#ffd25a':'#ff7a1a';cx.fillRect(X-k*3-1,Y+e,2,1)}
+}
 /* ---------- airstrike: a jet bombs a line through the nearest crowd ---------- */
 function airstrike(){
   const P=S.P;let a=P.a;const near=S.Z.filter(z=>Math.hypot(z.x-P.x,z.y-P.y)<220);
@@ -3639,7 +3668,7 @@ function update(dt){
     else if(pd<z.r+P.r+1.5&&z.atk<=0){z.atk=z.bs?z.bs.atk:.5;hurt(d.dmg*(z.bs?z.bs.dmg:1),z.x,z.y)}
   }
   if(S.Z.length&&Math.random()<dt*.35)snd('groan');
-  allyUpdate(dt);heliUpdate(dt);jetUpdate(dt);nukeUpdate(dt);hazTick(dt);navTick(dt);vehTick(dt);deathTick(dt);nadeTick(dt);charTick(dt);
+  allyUpdate(dt);heliUpdate(dt);jetUpdate(dt);bomberUpdate(dt);nukeUpdate(dt);hazTick(dt);navTick(dt);vehTick(dt);deathTick(dt);nadeTick(dt);charTick(dt);
 
   // pickups
   for(let i=S.PK.length-1;i>=0;i--){
@@ -4217,6 +4246,7 @@ function render(){
   drawSpit(ox,oy);
   drawAbFX(ox,oy);drawCharFX(ox,oy);
   for(const j of S.JETS)drawJet(j,ox,oy);
+  for(const bm of S.BOMBERS)drawBomber(bm,ox,oy);
   for(const h of S.HELI)drawHeli(h,ox,oy);
   for(const d of S.DROP)drawDrop(d,ox,oy,1);drawVehUI(ox,oy);
   evDraw('top',ox,oy);
@@ -4562,7 +4592,7 @@ function cheatTick(){const C=S.CH;if(C.cash)S.cash=999999;if(C.god){S.P.hp=100;S
   if(C.ammo){const P=S.P;for(const g in P.own)if(P.own[g]&&g!=='pistol'&&P.ammo[g]<99)P.ammo[g]=99}}
 const CHWX=[['def','Map weather',null],['clear','Clear',''],['rain','Rain','rain'],['snow','Snow','snow'],['sand','Sandstorm','sand']];
 const CHVEH=[['car','Car'],['mil','Patrol truck'],['gun','Gun Truck'],['van','Riot Van'],['cruiser','Police Cruiser'],['ambulance','Ambulance'],['apc','APC'],['missile','Missile Launcher Truck'],['tank','Tank'],['stank','Super Tank']];
-const CHSUP=[['strike','Airstrike'],['gunship','Helicopter gunship'],['swat','SWAT team'],['army','Army squad'],['nuke','Nuke']];
+const CHSUP=[['strike','Airstrike'],['bomber','Bomber run'],['gunship','Helicopter gunship'],['swat','SWAT team'],['army','Army squad'],['nuke','Nuke']];
 function openCheat(){
   if(!S||(state!=='play'&&state!=='pause')||S.NUKE)return;
   state='shop';S.chOpen=1;keys.clear();mouse.down=false;touch.move=touch.aim=null;
@@ -4617,7 +4647,7 @@ function cheat(id){
   else if(id.startsWith('v_')){if(vsWhy())return;const k=id.slice(2),c=spawnVehicle(k,P.x,P.y);if(c){vsCount();evMsg(`${c.vname} spawned`,'#b6e35a')}else evMsg('No room for it here','#ff9a7a')}
   else if(id.startsWith('s_')){const k=id.slice(2);if(chWhySup(k))return;
     if(k==='nuke'){closeShop();nukeStart();return}
-    vsCount();if(k==='strike')airstrike();else if(k==='gunship'){heliCall('gun');evMsg('Gunship inbound','#9cc4ff')}else{heliCall('drop',k);evMsg(`${k==='swat'?'SWAT team':'Army squad'} inbound`,'#9cc4ff')}}
+    vsCount();if(k==='strike')airstrike();else if(k==='bomber')bomberRun();else if(k==='gunship'){heliCall('gun');evMsg('Gunship inbound','#9cc4ff')}else{heliCall('drop',k);evMsg(`${k==='swat'?'SWAT team':'Army squad'} inbound`,'#9cc4ff')}}
   snd('click');hud(true);renderCheat(id);saveRun();
 }
 function openShop(){
@@ -4672,7 +4702,7 @@ function menuView(v){
   if(v==='achs'){$('achSlot').textContent=ACTIVE?'· slot '+ACTIVE:'';renderAch('achHead','achList')}
   if(v==='slots'){renderSlots();if(!coarse){document.querySelector('#slotList .sl.on .mi, #slotList .mi')?.focus({preventScroll:true});return}}
   if(v==='chars'&&!coarse){$('charList').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}
-  if(v==='newrun'){const r=REC.run;$('nrCont').hidden=!r;$('newrunMsg').textContent=(r?`You have a saved game: ${charById(r.char).name} on ${MAPS[r.map]?.name||'a map'}, ${DIFF[r.diff]?.label||''}, ${r.mode==='endless'?'endless':'usual'} mode, wave ${r.wave}, ${r.kills} kills. Starting a new game ends it, and its kills count toward unlocks. `:'')+`Usual mode ends in victory after wave ${WIN_WAVE}. Endless mode keeps going until you fall.`}
+  if(v==='newrun'){const r=REC.run;$('nrCont').hidden=!r;$('newrunMsg').textContent=(r?`You have a saved game: ${charById(r.char).name} on ${MAPS[r.map]?.name||'a map'}, ${DIFF[r.diff]?.label||''}, ${r.mode==='endless'?'endless':'usual'} mode, wave ${r.wave}, ${r.kills||0} kills. Starting a new game ends it, and its kills count toward unlocks. `:'')+`Usual mode ends in victory after wave ${WIN_WAVE}. Endless mode keeps going until you fall.`}
   if(v!=='slots')$('slotHint').textContent='Each slot keeps its own kills, characters, records, settings and saved shift.';
   if(v==='maps'){renderMaps();if(!coarse){$('mapList').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}}
   focusFirst(document.querySelector(`#ovStart [data-v="${v}"]`));
