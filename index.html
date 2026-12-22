@@ -138,10 +138,10 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
 [data-v="main"] .mlist .mi:not(.go):hover,[data-v="main"] .mlist .mi:not(.go):focus-visible{border-color:var(--bone);filter:brightness(1.18)}
 #charBtn{background:#2f5fa8}#mapBtn{background:#24806f}#diffBtn{background:#b8602a}#armBtn{background:#a3302c}#achBtn{background:#a8841f}
 [data-v="main"] [data-go="how"]{background:#4a5a72}[data-v="main"] [data-go="opts"]{background:#4a5a72}[data-v="main"] [data-go="recs"]{background:#85553a}#slotBtn{background:#3a7a3e}
-[data-v="main"] .mlist .mi.go{background:#3d8a2a;color:#fff;text-shadow:1px 1px 0 #000;border:2px solid #000}
-[data-v="main"] .mlist .mi.go:hover::before,[data-v="main"] .mlist .mi.go:focus-visible::before{color:#fff}
+[data-v="main"] .mlist .mi.go,[data-v="newrun"] .mlist .mi.go,[data-v="ovw"] .mlist .mi.go{background:#3d8a2a;color:#fff;text-shadow:1px 1px 0 #000;border:2px solid #000}
+[data-v="newrun"] .mlist .mi.go:hover::before,[data-v="ovw"] .mlist .mi.go:hover::before,[data-v="main"] .mlist .mi.go:hover::before,[data-v="main"] .mlist .mi.go:focus-visible::before{color:#fff}
 [data-v="main"] .mlist .mi.go b{color:#ffe9a8}
-[data-v="main"] .mlist .mi.go:hover,[data-v="main"] .mlist .mi.go:focus-visible{border-color:var(--bone);filter:brightness(1.12)}
+[data-v="newrun"] .mlist .mi.go:hover,[data-v="ovw"] .mlist .mi.go:hover,[data-v="main"] .mlist .mi.go:hover,[data-v="main"] .mlist .mi.go:focus-visible{border-color:var(--bone);filter:brightness(1.12)}
 .mi.go{background:var(--acc);color:#111;box-shadow:4px 4px 0 #000;margin-bottom:6px}
 .mi.go:hover,.mi.go:focus-visible{border-color:var(--bone)}
 .mi.go:hover::before,.mi.go:focus-visible::before{color:#111}
@@ -248,7 +248,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Undead</h2>
         <p class="tag">Kill the hordes. Survive the silent world.</p>
-        <p class="ver" aria-label="Game version">v1.47</p>
+        <p class="ver" aria-label="Game version">v1.48</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
@@ -294,6 +294,14 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
         <nav class="mlist" aria-label="Confirm delete">
           <button class="mi" id="delNo">No, keep it</button>
           <button class="mi danger" id="delYes">Yes, delete it forever</button>
+        </nav>
+      </div>
+      <div class="view" data-v="ovw" hidden>
+        <h3>Overwrite this save?</h3>
+        <p class="hint" id="ovwMsg"></p>
+        <nav class="mlist" aria-label="Confirm overwrite">
+          <button class="mi" id="ovwNo">No, leave it</button>
+          <button class="mi go" id="ovwYes">Yes, save over it</button>
         </nav>
       </div>
       <div class="view" data-v="newrun" hidden>
@@ -4751,7 +4759,7 @@ function renderSlots(){
       `<dt>Best</dt><dd>${o.best.easy} / ${o.best.normal} / ${o.best.hard}</dd><dt>Top wave</dt><dd>${Math.max(o.wave.easy,o.wave.normal,o.wave.hard)||'—'}</dd>`+
       `<dt>Shifts</dt><dd>${o.games}</dd><dt>Bosses</dt><dd>${o.bosses||0}</dd>`+
       `<dt>Saved shift</dt><dd>${r?`wave ${r.wave}, $${r.cash}`:'none'}</dd><dt>Last played</dt><dd>${fmtDate(o.updated)}</dd></dl>`+
-      `<div class="row">${n===ACTIVE?`<button class="mi" data-load="${n}">${r?'Continue':'Play'}</button>`:`<button class="mi" data-load="${n}">Load</button>`}<button class="mi danger" data-del="${n}">Delete</button></div></div>`;
+      `<div class="row">${n===ACTIVE?`<button class="mi" data-ovw="${n}">Overwrite save</button>`:`<button class="mi" data-load="${n}">Load</button>`}<button class="mi danger" data-del="${n}">Delete</button></div></div>`;
   }
   $('slotList').innerHTML=h;
 }
@@ -4760,9 +4768,13 @@ $('slotList').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.new){if(newSlot(+b.dataset.new)){snd('pick');menuView('main')}else{renderSlots()}}
   else if(b.dataset.load){const n=+b.dataset.load;if(n===ACTIVE||loadSlot(n)){snd('pick');menuView('main')}}
+  else if(b.dataset.ovw){if(+b.dataset.ovw!==ACTIVE)return renderSlots();snd('click');
+    $('ovwMsg').textContent=`Slot ${ACTIVE} will be saved over with your progress right now: ${REC.kills} kills, ${REC.unlocked.length} characters, ${REC.games} shifts${REC.run?`, and your saved shift at wave ${REC.run.wave}`:''}. The old copy is replaced.`;menuView('ovw');$('ovwNo').focus?.({preventScroll:true})}
   else if(b.dataset.del){delN=+b.dataset.del;const o=delN===ACTIVE?REC:readSlot(delN);if(!o)return renderSlots();snd('click');
     $('delMsg').textContent=`Slot ${delN}: ${o.kills} kills, ${o.unlocked.length} characters, ${o.games} shifts${o.run?', and a saved shift':''}. This cannot be undone.`;menuView('del');$('delNo').focus?.({preventScroll:true})}
 });
+$('ovwNo').onclick=()=>{snd('click');menuView('slots')};
+$('ovwYes').onclick=()=>{const ok=ACTIVE&&writeSlot(REC);snd(ok?'pick':'hurt');menuView('slots');const p=document.querySelector('#slotList .sl.on b');if(p)p.textContent=`Slot ${ACTIVE} · ${ok?'saved just now':'could not save'}`};
 $('delNo').onclick=()=>{snd('click');menuView('slots')};
 $('delYes').onclick=()=>{if(delN){deleteSlot(delN);delN=0;snd('crash')}menuView('slots')};
 $('nrCont').onclick=continueRun;$('nrNew').onclick=()=>{runMode='normal';view='newrun';start()};$('nrEnd').onclick=()=>{runMode='endless';view='newrun';start()};
