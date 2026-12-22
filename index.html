@@ -1144,14 +1144,33 @@ function drawTurret(c,x,y){
   cx.save();cx.translate(x,y);cx.rotate(c.ta||0);
   const dark=c.wreck?'#1d1a16':'#262b1b',mid=c.wreck?'#2a2420':c.turret==='cannon'?'#56633c':'#737b56',hi=c.wreck?'#3a302a':c.turret==='cannon'?'#6f7f4e':'#8c946c';
   if(c.turret==='cannon'){
-    const rk=c.cd>.95?-2:0;
-    cx.fillStyle=dark;cx.fillRect(4+rk,-1.5,15,3);cx.fillStyle=mid;cx.fillRect(5+rk,-.9,13,1.2);cx.fillStyle=dark;cx.fillRect(17+rk,-2,3,4);cx.fillStyle=mid;cx.fillRect(9+rk,-2,2.5,4);
-    cx.fillStyle=dark;cx.beginPath();cx.moveTo(-8,-6);cx.lineTo(4,-6);cx.lineTo(8.5,-3);cx.lineTo(8.5,3);cx.lineTo(4,6);cx.lineTo(-8,6);cx.lineTo(-9.5,4);cx.lineTo(-9.5,-4);cx.closePath();cx.fill();
-    cx.fillStyle=mid;cx.beginPath();cx.moveTo(-7,-5);cx.lineTo(3.5,-5);cx.lineTo(7.3,-2.5);cx.lineTo(7.3,2.5);cx.lineTo(3.5,5);cx.lineTo(-7,5);cx.lineTo(-8.4,3.4);cx.lineTo(-8.4,-3.4);cx.closePath();cx.fill();
-    cx.fillStyle=hi;cx.fillRect(-6.5,-4.2,9.5,1.6);
-    cx.fillStyle=dark;cx.fillRect(-5,.8,4,3);cx.fillStyle=mid;cx.fillRect(-4.4,1.4,2.8,1.8);
-    cx.fillStyle='#1d2a30';cx.fillRect(1,-4,3,2);cx.fillStyle='#7fd0ff';cx.fillRect(2,-3.6,1,1);
-    cx.fillStyle='#34362c';cx.fillRect(-11,-3.5,2,7);cx.fillStyle=dark;cx.fillRect(-4.5,-2,1,1);
+    const rk=c.cd>.95?-2:0,lo=c.wreck?'#151310':'#3c4629';
+    // long gun with fume extractor and squared muzzle brake
+    cx.fillStyle=dark;cx.fillRect(6+rk,-1.4,15,2.8);cx.fillStyle=mid;cx.fillRect(6+rk,-.8,14,1.1);
+    cx.fillStyle=dark;cx.fillRect(11+rk,-2,3.5,4);cx.fillStyle=mid;cx.fillRect(11.5+rk,-1.5,2.5,1);
+    cx.fillStyle=dark;cx.fillRect(19.5+rk,-2.2,3,4.4);cx.fillStyle=lo;cx.fillRect(20+rk,-1.6,2,1);
+    // gun mantlet
+    cx.fillStyle=dark;cx.fillRect(5,-3,3,6);cx.fillStyle=mid;cx.fillRect(5.5,-2.5,2,2);
+    // rear bustle basket
+    cx.fillStyle=dark;cx.fillRect(-13,-5.5,4,11);cx.fillStyle=lo;cx.fillRect(-12.5,-5,3,10);
+    for(let k=-4;k<=4;k+=2){cx.fillStyle=dark;cx.fillRect(-12.5,k-.2,3,.5)}
+    // flat slab-sided turret box with a slightly angled front
+    cx.fillStyle=dark;cx.beginPath();cx.moveTo(-10,-7);cx.lineTo(4,-7);cx.lineTo(6,-5.5);cx.lineTo(6,5.5);cx.lineTo(4,7);cx.lineTo(-10,7);cx.closePath();cx.fill();
+    cx.fillStyle=mid;cx.beginPath();cx.moveTo(-9,-6);cx.lineTo(3.6,-6);cx.lineTo(5,-5);cx.lineTo(5,5);cx.lineTo(3.6,6);cx.lineTo(-9,6);cx.closePath();cx.fill();
+    // armour panel seams and top highlight
+    cx.fillStyle=hi;cx.fillRect(-8.5,-5.6,12,1.2);
+    cx.fillStyle=lo;cx.fillRect(-9,-1.1,14,.5);cx.fillRect(-3,-6,.5,12);
+    // side storage boxes
+    cx.fillStyle=dark;cx.fillRect(-8,-8,7,1.4);cx.fillRect(-8,6.6,7,1.4);
+    // smoke grenade launchers on the front corners
+    cx.fillStyle=dark;cx.fillRect(2,-8.2,3,1.6);cx.fillRect(2,6.6,3,1.6);cx.fillStyle=hi;cx.fillRect(2.5,-7.8,.8,.8);cx.fillRect(3.8,-7.8,.8,.8);cx.fillRect(2.5,7,.8,.8);cx.fillRect(3.8,7,.8,.8);
+    // commander's hatch with sight block, loader's hatch, gunner's sight
+    cx.fillStyle=dark;cx.fillRect(-7,1.2,4.6,4);cx.fillStyle=mid;cx.fillRect(-6.5,1.7,3.6,3);cx.fillStyle=hi;cx.fillRect(-6.5,1.7,3.6,.8);
+    cx.fillStyle=dark;cx.fillRect(-1.5,1.6,3,3);
+    cx.fillStyle=dark;cx.fillRect(-6.5,-4.6,4,2.4);cx.fillStyle=mid;cx.fillRect(-6,-4.1,3,1.4);
+    cx.fillStyle='#1d2a30';cx.fillRect(1,-4.6,3,2.4);cx.fillStyle=c.wreck?'#2a2420':'#7fd0ff';cx.fillRect(3,-4.1,1,1.2);
+    // antenna stubs on the rear corners
+    cx.fillStyle='#1a1a1a';cx.fillRect(-10,-6.6,1,1);cx.fillRect(-10,5.6,1,1);
   }else{
     cx.fillStyle=dark;cx.fillRect(3,-2.4,10,1.3);cx.fillRect(3,1.1,10,1.3);
     cx.fillStyle=dark;cx.fillRect(-4.5,-4.5,9,9);cx.fillStyle=mid;cx.fillRect(-3.5,-3.5,7,7);cx.fillStyle=hi;cx.fillRect(-3.5,-3.5,7,1.5);cx.fillStyle='#1d2a30';cx.fillRect(1,-1,2,2);
