@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in and fight beside you, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in and fight beside you, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats switch off achievements). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +49,8 @@ body.touch .use kbd{display:none}
 .slots{display:none!important}
 .ov.win h2{color:var(--acc)}
 .shb{right:112px;font:inherit;font-size:16px;color:#f5c542}
-.achb{right:60px}.achb svg{width:22px;height:22px;shape-rendering:crispEdges}
+.achb{right:60px}.chb{right:164px}.chb svg{width:24px;height:24px;shape-rendering:crispEdges}
+.chhead{margin:0 0 6px;color:var(--dim)}.chhead b{color:#ff9a7a}.si.on{border-color:#6fae2a;background:rgba(40,70,20,.55)}.si.on em{color:#b6e35a}.achb svg{width:22px;height:22px;shape-rendering:crispEdges}
 .achpop{position:absolute;left:50%;top:10px;transform:translate(-50%,-140%);z-index:20;display:flex;align-items:center;gap:10px;min-width:min(70%,300px);max-width:min(86%,460px);background:linear-gradient(#2a1a08,#140a04);border:3px solid #000;box-shadow:inset 0 0 0 2px #f5c542,4px 4px 0 #000;padding:8px 12px;line-height:1.45;font-size:clamp(7px,1.3cqi,10px);color:var(--dim);text-align:left;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .35s;opacity:0}
 .achpop.on{transform:translate(-50%,0);opacity:1}
 .achpop svg{width:30px;height:30px;flex:none;shape-rendering:crispEdges}
@@ -202,6 +203,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
     <button class="use" id="use" hidden></button>
     <button class="pz" id="pz" hidden aria-label="Pause"><i></i><i></i></button>
     <button class="pz shb" id="shb" hidden aria-label="Open shop">$</button>
+    <button class="pz chb" id="chb" hidden aria-label="Cheats"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#9cf06a" d="M2 3h8v1h1v1h1v4h-1v1H9V9H3v1H1V9H0V5h1V4h1z"/><path fill="#1a2a10" d="M3 5h1v1h1v1H4v1H3V7H2V6h1zM8 5h1v1H8zM9 6h1v1H9zM7 6h1v1H7zM8 7h1v1H8z"/></svg></button>
     <button class="pz achb" id="achb" hidden aria-label="Achievements"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#f5c542" d="M3 1h6v1h2v3h-1v1H9v1H8v1H7v1h1v1h1v1H3v-1h1V9h1V8H4V7H3V6H2V5H1V2h2zM2 3v1h1V3zm8 0H9v1h1z"/><path fill="#b88a1c" d="M7 2h1v4H7zM5 9h2v1H5z"/><path fill="#fff6c8" d="M4 2h1v2H4z"/></svg></button>
     <div class="ov menu" id="ovStart">
       <div class="view" data-v="main">
@@ -271,7 +273,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       </div>
       <div class="view" data-v="how" hidden>
         <h3>How to play</h3>
-        <p class="kp"><b>WASD</b> move · <b>Mouse</b> aim · <b>Click</b> or <b>Space</b> shoot<br><b>1</b> to <b>6</b>, <b>Q</b> or wheel swap gun · <b>E</b> drive / get out · <b>B</b> shop · <b>P</b> pause · <b>M</b> mute<br>In a car: <b>W S</b> gas and brake · <b>A D</b> steer</p>
+        <p class="kp"><b>WASD</b> move · <b>Mouse</b> aim · <b>Click</b> or <b>Space</b> shoot<br><b>1</b> to <b>6</b>, <b>Q</b> or wheel swap gun · <b>E</b> drive / get out · <b>B</b> shop · <b>C</b> cheats · <b>P</b> pause · <b>M</b> mute<br>In a car: <b>W S</b> gas and brake · <b>A D</b> steer</p>
         <p class="tp"><b>Left thumb</b> on the left half moves · <b>Right thumb</b> drag to aim, push further to fire · tap a gun to swap · tap <b>Drive</b> near a car, then steer with the left thumb · tap <b>$</b> for the shop</p>
         <div class="cards" id="howList"></div>
         <button class="mi back">Back</button>
@@ -308,6 +310,12 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <p>Cash <b class="cash" id="shopCash">$0</b> · Bank <b class="cash" id="shopBank">$0</b> · the street waits while you shop</p>
       <div class="shop" id="shopList"></div>
       <nav class="mlist" aria-label="Shop"><button class="mi go" id="shopClose">Back to the street</button></nav>
+    </div>
+    <div class="ov" id="ovCheat" hidden>
+      <h2>Cheats</h2>
+      <p class="chhead" id="chHead"></p>
+      <div class="shop" id="chList"></div>
+      <nav class="mlist" aria-label="Cheats"><button class="mi go" id="chClose">Back to the street</button></nav>
     </div>
     <div class="ov" id="ovAch" hidden>
       <h2>Achievements</h2>
@@ -1114,10 +1122,12 @@ function vehImg(kind){
   return c;
 }
 function spawnVehicle(kind,x0,y0){
-  const v=VEH[kind];
+  const v=VEH[kind]||{};
   for(let k=0;k<80;k++){const a=rnd(0,7),d=26+k*1.4,x=x0+Math.cos(a)*d,y=y0+Math.sin(a)*d;
     if(!freeSpot(x,y,15)||!freeSpot(x+10,y,9)||!freeSpot(x-10,y,9)||S.C.some(c=>Math.hypot(c.x-x,c.y-y)<34)||Math.hypot(S.P.x-x,S.P.y-y)<18)continue;
     if(MAP.tracks&&MAP.tracks.some(q=>y>q.y0-16&&y<q.y1+16))continue;
+    if(!VEH[kind]){const cols=kind==='mil'?['olive','tan','sand']:['red','blue','yellow','gray','green','white','orange','teal'],cc=CARCOL[cols[Math.floor(Math.random()*cols.length)]],img=carImg(cc[0],cc[1],kind==='mil'?'mil':undefined);
+      const c={x,y,a:0,col:cc[0],dark:cc[1],kind:kind==='mil'?'mil':undefined,vname:kind==='mil'?'Patrol truck':'Car',img,wreckImg:burnt(img),v:0,hp:100,hit:0,wreck:false,smoke:0};S.C.push(c);return c}
     const img=vehImg(kind),c={kind,vname:v.name,x,y,a:0,ta:0,cd:0,v:0,hp:100,hit:0,wreck:false,smoke:0,img,wreckImg:burnt(img),res:v.res,L:v.L,cr:v.cr,maxV:v.maxV,acc:v.acc,ram:v.ram,track:v.track,turret:v.turret,col:'#4a5634'};
     S.C.push(c);return c}
   return null;
@@ -1268,23 +1278,37 @@ function grantArsenal(P){
   for(const{id}of GEAR){P.ammo[id]=G[id]||0;P.own[id]=P.ammo[id]>0?1:0}
 }
 function armoryHTML(){
-  const bk=bank(),A=REC.arsenal||{},G=REC.gear||{};
-  const it=(id,name,price,desc,ok,no)=>{const poor=ok&&bk<price;
+  const bk=cheatCash()?1e15:bank(),A=REC.arsenal||{},G=REC.gear||{};
+  const it=(id,name,price,desc,ok,no)=>{const poor=ok&&bk<price&&!cheatCash();
     return `<button class="si arm${poor?' poor':''}" data-arm="${id}" ${ok&&!poor?'':'disabled'}><b><img src="${ICONURL[id]}" alt="">${name}</b><em>${ok?'$'+fmtN(price):''}</em><span>${ok?(poor?desc+' · need $'+fmtN(price-bk)+' more':desc):no}</span></button>`};
-  return `<h4>Special weapons · bank $${fmtN(bk)} · yours for good on this save</h4><div class="sg">`+
+  return `<h4>Special weapons · bank ${cheatCash()?'unlimited':'$'+fmtN(bk)} · yours for good on this save</h4><div class="sg">`+
     ARMORY.map(a=>it(a.id,GUNS[a.id].name,a.price,a.desc,!A[a.id],`Owned · ${START_AMMO[a.id]} ${AMMO_BUY[a.id][2]} every shift, more in the shop`)).join('')+
     `</div><h4>Explosives · select them like a weapon, aim and fire to throw</h4><div class="sg">`+
     GEAR.map(g=>it(g.id,`${GUNS[g.id].name} (${g.n} pack)`,g.price,`${g.desc} · you have ${G[g.id]||0}`,true,'')).join('')+
     `</div><h4>Vehicles · yours for good, parked near you at the start of every shift</h4><div class="sg">`+
-    Object.entries(VEH).map(([id,v])=>it(id,v.name,v.price,v.desc,!(REC.garage||{})[id],'Owned · parked near you every shift')).join('')+
+    Object.entries(VEH).map(([id,v])=>{const own=(REC.garage||{})[id];if(own&&inShift()){const w=vehWhy(id);return it(id,v.name+' · call in again',REDELIVER,'Owned · a fresh one is delivered next to you',!w,'Owned · '+w)}
+      return it(id,v.name,v.price,v.desc,!own,'Owned · parked near you every shift')}).join('')+
     `</div><h4>Support · one use, called in during a shift</h4><div class="sg">`+
     SUPPORT.map(u=>{const w=supWhy(u.id);return it(u.id,u.name,u.price,u.desc,!w,w)}).join('')+'</div>';
 }
+function vehWhy(id){if(S.C.some(c=>c.kind===id&&!c.wreck))return 'yours is still on the street';if(cdLeft(id)>0)return `next delivery in ${cdLeft(id)}s`;return vsWhy()}
 const inShift=()=>S&&!S.ended&&!S.demo&&(state==='play'||state==='shop'||state==='pause');
 // why a support item can't be bought right now ('' when it can)
+const SUPCD={strike:30,gunship:120,swat:90,army:90},VEHCD=120,REDELIVER=300,VLIMIT=10,VCOOL=45;
+const cdKey=id=>id==='army'?'swat':id;
+const cdLeft=id=>Math.ceil((S&&S.SCD&&S.SCD[cdKey(id)])||0);
+// every vehicle, helicopter or jet that is spawned counts; after 10 the spawner rests so the game doesn't bog down
+function vsWhy(){return S.VS.cd>0?`Too many vehicles · ready in ${Math.ceil(S.VS.cd)}s`:''}
+function vsCount(){S.VS.n++;if(S.VS.n>=VLIMIT){S.VS.n=0;S.VS.cd=VCOOL;evMsg(`Vehicle limit reached · ${VCOOL}s cooldown`,'#ff9a7a')}
+  // clear the oldest wrecks so the street never fills up
+  let w=S.C.filter(c=>c.wreck&&c!==S.drive);while(S.C.length>26&&w.length){const c=w.shift();S.C.splice(S.C.indexOf(c),1)}}
+function cdTick(dt){for(const k in S.SCD)if(S.SCD[k]>0)S.SCD[k]-=dt;if(S.VS.cd>0)S.VS.cd-=dt}
 function supWhy(id){
   if(!inShift())return 'Call it in from the shop during a shift';
   if(S.NUKE)return 'The nuke is on its way';
+  if(id!=='nuke'&&cdLeft(id)>0)return `Cooling down · ready in ${cdLeft(id)}s`;
+  if(id!=='nuke'&&id!=='strike'&&S.HELI.length>=2)return 'The sky is busy · wait for a helicopter to leave';
+  if(id!=='nuke'&&vsWhy())return vsWhy();
   if(id==='gunship'&&S.HELI.some(h=>h.kind==='gun'&&h.st!=='out'))return 'A gunship is already overhead';
   if((id==='swat'||id==='army')&&S.AL.length>7)return 'Your squad is at full strength';
   return '';
@@ -1293,14 +1317,16 @@ function buyArmory(id){
   if(!ACTIVE){menuView('slots');return}
   const a=ARMORY.find(x=>x.id===id),g=GEAR.find(x=>x.id===id),v=VEH[id],u=SUPPORT.find(x=>x.id===id),it=a||g||(v&&{price:v.price})||u;if(!it)return;
   REC.arsenal=REC.arsenal||{};REC.gear=REC.gear||{};REC.garage=REC.garage||{};
-  if(a&&REC.arsenal[id])return;if(v&&REC.garage[id])return;if(u&&supWhy(id))return;
-  if(bank()<it.price){snd('click');return}
-  REC.spent=(+REC.spent||0)+it.price;
+  const again=v&&REC.garage[id]&&inShift();
+  if(a&&REC.arsenal[id])return;if(v&&REC.garage[id]&&!again)return;if(again&&vehWhy(id))return;if(u&&supWhy(id))return;
+  const price=again?REDELIVER:it.price,free=cheatCash();
+  if(!free&&bank()<price){snd('click');return}
+  if(!free)REC.spent=(+REC.spent||0)+price;
   if(a)REC.arsenal[id]=1;else if(g)REC.gear[id]=(REC.gear[id]||0)+g.n;else if(v)REC.garage[id]=1;
   saveRec();snd('pick');
   if(S&&!S.ended&&!S.demo){grantArsenal(S.P);if(a)swap(id);
-    if(v){const c=spawnVehicle(id,S.P.x,S.P.y);evMsg(c?`${v.name} delivered nearby`:`${v.name} will be waiting next shift`,'#b6e35a')}
-    if(u){if(id==='strike')airstrike();else if(id==='gunship'){heliCall('gun');evMsg('Gunship inbound','#9cc4ff')}else if(id==='nuke')nukeStart();else{heliCall('drop',id);evMsg(`${id==='swat'?'SWAT team':'Army squad'} inbound`,'#9cc4ff')}
+    if(v){const c=spawnVehicle(id,S.P.x,S.P.y);if(c){vsCount();if(again)S.SCD[id]=VEHCD}evMsg(c?`${v.name} delivered nearby`:`${v.name} will be waiting next shift`,'#b6e35a')}
+    if(u){if(id!=='nuke'){S.SCD[cdKey(id)]=SUPCD[id];if(id!=='strike')vsCount()}if(id==='strike')airstrike();else if(id==='gunship'){heliCall('gun');evMsg('Gunship inbound','#9cc4ff')}else if(id==='nuke')nukeStart();else{heliCall('drop',id);evMsg(`${id==='swat'?'SWAT team':'Army squad'} inbound`,'#9cc4ff')}
       if(state==='shop')closeShop()}
     saveRun();hud(true)}
   if(state==='shop')renderShop();if(view==='armory'&&state==='title')renderArmory();syncMenu();
@@ -1464,7 +1490,7 @@ checkAch();
 function markCheat(why){if(!ACTIVE||REC.cheat)return;REC.cheat=why||'cheats were used';writeSlot(REC)}
 const saveRec=()=>{if(ACTIVE)writeSlot(REC)};
 const saveCfg=()=>{const st={muted,shake:shakeOn,diff,map:mapId};try{localStorage.setItem('lamplit-cfg',JSON.stringify(st))}catch(e){}if(ACTIVE){REC.settings=st;writeSlot(REC)}};
-function runData(){const P=S.P;return{map:S.map,diff:S.diff,char:S.char,cash:S.cash,earned:S.earned,lv:{...P.lv},wave:S.wave,score:S.score,kills:S.kills,bosses:S.bosses||0,hp:Math.ceil(P.hp),armor:Math.round(P.armor),own:{...P.own},ammo:{...P.ammo},cur:P.cur,allies:(S.AL||[]).map(a=>({type:a.type,hp:Math.ceil(a.hp)})),at:Date.now()}}
+function runData(){const P=S.P;return{map:S.map,diff:S.diff,char:S.char,cash:S.CH&&S.CH.cash?(S.CH.cash0||0):S.cash,earned:S.earned,lv:{...P.lv},wave:S.wave,score:S.score,kills:S.kills,bosses:S.bosses||0,hp:Math.ceil(P.hp),armor:Math.round(P.armor),own:{...P.own},ammo:{...P.ammo},cur:P.cur,allies:(S.AL||[]).map(a=>({type:a.type,hp:Math.ceil(a.hp)})),at:Date.now()}}
 function saveRun(){if(!ACTIVE||!S||S.ended||S.demo||S.P.hp<=0)return;REC.run=runData();writeSlot(REC)}
 function loadSlot(n){
   const o=readSlot(n);if(!o)return false;
@@ -1496,7 +1522,7 @@ function newGame(wave=1,ch){
   ch=charById(ch||(REC.unlocked&&REC.unlocked.includes(REC.char)?REC.char:'survivor'));CM=ch.m;SPR.player=CHSPR[ch.id];
   S={char:ch.id,bosses:0,P:{x:MAP.start[0],y:MAP.start[1],r:3.5,hp:100,armor:CM.armor0||0,since:0,rg:0,inv:0,cd:0,cur:'pistol',own:{pistol:1,smg:0,shotgun:0,rifle:0,launcher:0,flamer:0},ammo:{smg:0,shotgun:0,rifle:0,launcher:0,flamer:0},lv:{pistol:0,smg:0,shotgun:0,rifle:0,launcher:0,flamer:0},walkT:0,moving:0,a:0},
      C:CARSPEC.map(c=>({...c,v:0,hp:100,hit:0,wreck:false,smoke:0})),drive:null,
-     Z:[],B:[],FX:[],PK:[],L:[],ARC:[],FIRES:[],AL:[],HELI:[],JETS:[],NUKE:null,score:0,wave:wave,diff,ended:false,map:mapId,queue:[],spawnT:0,inter:2.2,kills:0,cash:0,earned:0,TX:[]};
+     Z:[],B:[],FX:[],PK:[],L:[],ARC:[],FIRES:[],AL:[],HELI:[],JETS:[],NUKE:null,CH:{},SCD:{},VS:{n:0,cd:0},score:0,wave:wave,diff,ended:false,map:mapId,queue:[],spawnT:0,inter:2.2,kills:0,cash:0,earned:0,TX:[]};
   for(const g in GUNS){if(!(g in S.P.own))S.P.own[g]=0;if(g!=='pistol'&&!(g in S.P.ammo))S.P.ammo[g]=0;if(!(g in S.P.lv))S.P.lv[g]=0}
   grantArsenal(S.P);
   for(const k in VEH)if((REC.garage||{})[k])spawnVehicle(k,MAP.start[0],MAP.start[1]);
@@ -1585,11 +1611,11 @@ addEventListener('keydown',e=>{
     if(state==='title'&&document.activeElement?.id==='diffBtn'&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();cycleDiff(k==='arrowright'?1:-1);return}
     if(state==='title'&&document.activeElement?.id==='mapBtn'&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();selectMap(mapId+(k==='arrowright'?1:-1));return}
     if(state==='title'&&view!=='main'&&(k==='escape'||k==='backspace')){menuView('main');return}
-    if(state==='shop'&&(k==='escape'||k==='b')){closeShop();return}
+    if(state==='shop'&&(k==='escape'||k==='b'||(k==='c'&&S.chOpen))){closeShop();return}
     if(state==='ach'&&(k==='escape'||k==='h')){closeAch();return}
   }
   if(state==='play'){
-    for(const id in GUNS)if(GUNS[id].key!==''&&String(GUNS[id].key).toLowerCase()===k)swap(id);if(k==='q')cycle(1);if(k==='e'||k==='f')useCar();if(k==='b')openShop();if(k==='h')openAch();
+    for(const id in GUNS)if(GUNS[id].key!==''&&String(GUNS[id].key).toLowerCase()===k)swap(id);if(k==='q')cycle(1);if(k==='e'||k==='f')useCar();if(k==='b')openShop();if(k==='c')openCheat();if(k==='h')openAch();
     if(k==='p'||k==='escape')pause(true);
   }else if(state==='pause'&&(k==='p'||k==='escape'))pause(false);
   if(k==='m')toggleMute();
@@ -1675,10 +1701,10 @@ function spawnZ(type,at){
 }
 function fire(){
   const P=S.P,g=GUNS[P.cur];
-  if(P.cur!=='pistol'){if(P.ammo[P.cur]<=0){cycle(-1);return}P.ammo[P.cur]--}
+  if(P.cur!=='pistol'){if(P.ammo[P.cur]<=0){cycle(-1);return}if(!S.CH.ammo)P.ammo[P.cur]--}
   const lv=P.lv[P.cur]||0;P.cd=g.rate*(1-.1*lv)*(CM.rate||1);
   const mx=P.x+Math.cos(P.a)*7,my=P.y-1+Math.sin(P.a)*7;
-  if(g.gear){REC.gear=REC.gear||{};REC.gear[P.cur]=Math.max(0,(REC.gear[P.cur]||0)-1);saveRec()}
+  if(g.gear&&!S.CH.ammo){REC.gear=REC.gear||{};REC.gear[P.cur]=Math.max(0,(REC.gear[P.cur]||0)-1);saveRec()}
   for(let i=0;i<g.n;i++){
     const a=P.a+rnd(-g.spread,g.spread)*(g.n>1?1:.5)*(CM.acc||1),sp=g.spd*rnd(.9,1.1);
     let life=g.life*rnd(.85,1.1);
@@ -1886,6 +1912,7 @@ function victory(){
   setTimeout(()=>{if(state==='over'){show('ovOver');focusFirst($('ovOver'))}},300);
 }
 function hurt(dmg,fx,fy,kind='z'){
+  if(S.CH.god){S.P.hp=100;return}
   const P=S.P;if(P.inv>0)return;
   const km=kind==='z'?(CM.zres||1):kind==='fire'?(CM.fire||1):kind==='blast'?(CM.blast||1):1;
   let dm=Math.round(dmg*DIFF[S.diff].dmg*(CM.res||1)*km);P.since=0;
@@ -1940,6 +1967,8 @@ function update(dt){
   if(firing&&P.cd<=0)fire();
 
   // waves
+  cdTick(dt);cheatTick();
+  if(S.CH.nospawn){S.queue.length=0;S.inter=Math.max(S.inter,.5)}
   if(S.inter>0){S.inter-=dt}
   else if(S.queue.length){
     S.spawnT-=dt;
@@ -2023,8 +2052,9 @@ function update(dt){
     if(z.stuck>0&&spm===1){vx+=-dy*z.side*1.4;vy+=dx*z.side*1.4;z.stuck-=dt}
     const vl=Math.hypot(vx,vy)||1;
     const ox0=z.x,oy0=z.y;
+    if(S.CH.frz)z.frz=Math.max(z.frz||0,2.6);
     let fz=1;if(z.frz>0){fz=Math.max(z.type==='boss'?.45:0,1-z.frz/2.2);z.frz-=dt*.55;if(fz<.05)z.atk=Math.max(z.atk,.3)}
-    z.x+=(vx/vl*z.spd*esp*spm*fz+z.kx)*dt+sx*.3;z.y+=(vy/vl*z.spd*esp*spm*fz+z.ky)*dt+sy*.3;
+    const zsm=S.CH.zs||1;z.x+=(vx/vl*z.spd*esp*spm*fz*zsm+z.kx)*dt+sx*.3;z.y+=(vy/vl*z.spd*esp*spm*fz*zsm+z.ky)*dt+sy*.3;
     z.kx*=Math.pow(.002,dt);z.ky*=Math.pow(.002,dt);
     solid(z);z.ram-=dt;
     const moved=Math.hypot(z.x-ox0,z.y-oy0);
@@ -2615,9 +2645,9 @@ function lightLayer(P,ox,oy){
 const WX=Array.from({length:240},(_,i)=>({x:Math.random()*W,y:Math.random()*H,s:.5+Math.random(),p:Math.random()*7}));
 let wxT=0;
 function weather(ox,oy){
-  const k=MAP&&MAP.wx;if(!k)return;
+  const k=S&&S.CH&&S.CH.wx!=null?S.CH.wx:MAP&&MAP.wx;if(!k)return;
   const dt=Math.min(.05,Math.max(0,t-wxT));wxT=t;
-  let m=1;if(S)for(const e of evL())if(e.wx)m=Math.max(m,e.wx());
+  let m=1;if(S)for(const e of evL())if(e.wx)m=Math.max(m,e.wx());if(S&&S.CH&&S.CH.storm)m=Math.max(m,2.2);
   if(k==='snow'){
     const n=Math.min(WX.length,R(90*m));
     for(let i=0;i<n;i++){const d=WX[i];d.y+=(10+d.s*14)*dt*(m>1?1.6:1);d.x+=(Math.sin(t*.8+d.p)*6-(m>1?60:6)*d.s)*dt;
@@ -2679,7 +2709,7 @@ function hud(force){
   }).join('');
 }
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&state==='play')swap(b.dataset.w)});
-function show(id){for(const o of['ovStart','ovPause','ovOver','ovShop','ovAch'])$(o).hidden=o!==id}
+function show(id){for(const o of['ovStart','ovPause','ovOver','ovShop','ovAch','ovCheat'])$(o).hidden=o!==id}
 let achFrom='play';
 function openAch(){
   if(!S||(state!=='play'&&state!=='pause'))return;achFrom=state;
@@ -2705,12 +2735,72 @@ function buy(id){
   snd('pick');hud(true);renderShop(id);saveRun();
   const b=$('shopList').querySelector(`[data-id="${id}"]`);if(b){b.classList.add('bought');setTimeout(()=>b.classList.remove('bought'),250)}
 }
+/* ---------- cheats: any use switches off achievements for this save slot ---------- */
+const cheatCash=()=>!!(S&&S.CH&&S.CH.cash&&!S.ended);
+function cheatTick(){const C=S.CH;if(C.cash)S.cash=999999;if(C.god){S.P.hp=100;S.P.armor=Math.max(S.P.armor,100)}
+  if(C.ammo){const P=S.P;for(const g in P.own)if(P.own[g]&&g!=='pistol'&&P.ammo[g]<99)P.ammo[g]=99}}
+const CHWX=[['def','Map weather',null],['clear','Clear',''],['rain','Rain','rain'],['snow','Snow','snow'],['sand','Sandstorm','sand']];
+const CHVEH=[['car','Car'],['mil','Patrol truck'],['van','Riot Van'],['apc','APC'],['tank','Tank']];
+const CHSUP=[['strike','Airstrike'],['gunship','Helicopter gunship'],['swat','SWAT team'],['army','Army squad'],['nuke','Nuke']];
+function openCheat(){
+  if(!S||(state!=='play'&&state!=='pause')||S.NUKE)return;
+  state='shop';S.chOpen=1;keys.clear();mouse.down=false;touch.move=touch.aim=null;
+  renderCheat();show('ovCheat');if(!coarse){const f=$('chList').querySelector('button:not(:disabled)')||$('chClose');f.focus({preventScroll:true})}snd('click');
+}
+function chWhyVeh(){return vsWhy()}
+function chWhySup(id){if(id==='nuke')return '';if(vsWhy())return vsWhy();
+  if(id==='strike'&&S.JETS.length>=3)return 'Three jets already inbound';
+  if(id!=='strike'&&S.HELI.length>=4)return 'Four helicopters already up';
+  if((id==='swat'||id==='army')&&S.AL.length>21)return 'Your squad is full (28 max)';return ''}
+function renderCheat(focus){
+  const C=S.CH,on=!!(C.on||REC.cheat);
+  $('chHead').innerHTML=on?`<b>Achievements are switched off for this save slot.</b> Vehicles and helicopters: ${vsWhy()||`${VLIMIT-S.VS.n} more before a ${VCOOL}s cooldown`}.`:
+    `Turning cheats on <b>switches off achievements for this save slot for good</b>. Your other slots are not touched.`;
+  const b=(id,name,desc,o={})=>`<button class="si${o.on?' on':''}" data-ch="${id}" ${o.dis?'disabled':''}><b>${o.icon&&ICONURL[o.icon]?`<img src="${ICONURL[o.icon]}" alt="">`:''}${name}</b><em>${o.on?'ON':o.tag||''}</em><span>${desc}</span></button>`;
+  if(!on){$('chList').innerHTML=`<div class="sg">${b('enable','Turn on cheats','Switches off achievements for this save slot')}</div>`;return}
+  const sec=(t,x)=>`<h4>${t}</h4><div class="sg">${x.join('')}</div>`;
+  const wxNow=C.wx==null?'def':(CHWX.find(w=>w[2]===C.wx)||[])[0];
+  $('chList').innerHTML=
+    sec('Player',[b('god','God mode','No damage, full health and armor',{on:C.god}),b('ammo','Infinite ammo','Every weapon and throwable never runs dry',{on:C.ammo}),b('cash','Infinite cash','Shop and Armory are free',{on:C.cash}),b('allguns','All weapons','Every gun and throwable, fully loaded')])+
+    sec('Zombies',[b('frz','Freeze zombies','They stop where they stand',{on:C.frz}),b('nospawn','Stop spawns','No new zombies or waves',{on:C.nospawn}),b('zs','Zombie speed','Tap to change',{tag:'x'+(C.zs||1)}),
+      b('z_walker','Spawn 10 walkers','Near you'),b('z_runner','Spawn 10 runners','Near you'),b('z_brute','Spawn 5 brutes','Near you'),b('z_boss','Spawn a boss','Near you'),b('kill','Kill all zombies','Clears the street'),b('wave','Next wave','Skip straight to it')])+
+    sec('Weather',[...CHWX.map(([id,n])=>b('wx_'+id,n,id==='def'?'Back to this map\'s own weather':'Changes the weather now',{on:wxNow===id})),b('storm','Storm','Heavier weather',{on:C.storm})])+
+    sec('Weapons',Object.keys(GUNS).filter(g=>g!=='pistol').map(g=>b('g_'+g,GUNS[g].name,S.P.own[g]?'Owned · tap to refill':'Spawn it in your hands',{icon:g})))+
+    sec(`Vehicles · cooldown after ${VLIMIT}`,CHVEH.map(([id,n])=>{const w=chWhyVeh();return b('v_'+id,n,w||'Spawns next to you',{dis:!!w,icon:VEH[id]?id:null})}))+
+    sec('Support',CHSUP.map(([id,n])=>{const w=chWhySup(id);return b('s_'+id,n,w||(id==='nuke'?'Ends the shift in victory':'Free, called in now'),{dis:!!w,icon:id})}));
+  if(focus){const el=$('chList').querySelector(`[data-ch="${focus}"]`);if(el&&!el.disabled&&!coarse)el.focus({preventScroll:true})}
+}
+function cheat(id){
+  const C=S.CH,P=S.P;
+  if(id==='enable'){C.on=1;markCheat('cheats were used');snd('pick');renderCheat();return}
+  if(!(C.on||REC.cheat))return;markCheat('cheats were used');
+  const tog=k=>{C[k]=C[k]?0:1};
+  if(id==='god')tog('god');
+  else if(id==='ammo'){tog('ammo');if(!C.ammo)grantArsenal(P)}
+  else if(id==='cash'){tog('cash');if(C.cash)C.cash0=S.cash;else S.cash=C.cash0||0}
+  else if(id==='allguns'){for(const g in GUNS){P.own[g]=1;if(g!=='pistol')P.ammo[g]=Math.max(P.ammo[g]||0,99)}}
+  else if(id==='frz'){tog('frz');if(!C.frz)for(const z of S.Z)z.frz=0}
+  else if(id==='nospawn'){tog('nospawn');if(!C.nospawn){S.inter=2}}
+  else if(id==='zs'){const o=[1,1.5,2,.5];C.zs=o[(o.indexOf(C.zs||1)+1)%o.length]}
+  else if(id.startsWith('z_')){const ty=id.slice(2),n=ty==='boss'?1:ty==='brute'?5:10;
+    for(let i=0;i<n;i++){let x,y,q=0;do{const a=rnd(0,7),d=rnd(60,95);x=clamp(P.x+Math.cos(a)*d,10,WW-10);y=clamp(P.y+Math.sin(a)*d,10,WH-10);q++}while(inOb(x,y)&&q<20);spawnZ(ty,{x,y})}}
+  else if(id==='kill'||id==='wave'){for(let i=S.Z.length-1;i>=0;i--){S.Z[i].hp=0;killZ(S.Z[i],i)}if(id==='wave'){S.queue.length=0;S.inter=0;C.nospawn=0}}
+  else if(id.startsWith('wx_')){const w=CHWX.find(q=>q[0]===id.slice(3));C.wx=w[2]}
+  else if(id==='storm')tog('storm');
+  else if(id.startsWith('g_')){const g=id.slice(2);P.own[g]=1;P.ammo[g]=Math.max(P.ammo[g]||0,GUNS[g].gear?20:99);swap(g)}
+  else if(id.startsWith('v_')){if(vsWhy())return;const k=id.slice(2),c=spawnVehicle(k,P.x,P.y);if(c){vsCount();evMsg(`${c.vname} spawned`,'#b6e35a')}else evMsg('No room for it here','#ff9a7a')}
+  else if(id.startsWith('s_')){const k=id.slice(2);if(chWhySup(k))return;
+    if(k==='nuke'){closeShop();nukeStart();return}
+    vsCount();if(k==='strike')airstrike();else if(k==='gunship'){heliCall('gun');evMsg('Gunship inbound','#9cc4ff')}else{heliCall('drop',k);evMsg(`${k==='swat'?'SWAT team':'Army squad'} inbound`,'#9cc4ff')}}
+  snd('click');hud(true);renderCheat(id);saveRun();
+}
 function openShop(){
   if(!S||(state!=='play'&&state!=='pause')||S.NUKE)return;
-  state='shop';keys.clear();mouse.down=false;touch.move=touch.aim=null;
+  state='shop';S.chOpen=0;keys.clear();mouse.down=false;touch.move=touch.aim=null;
   renderShop();show('ovShop');if(!coarse){const f=$('shopList').querySelector('button:not(:disabled)')||$('shopClose');f.focus({preventScroll:true})}snd('click');
 }
-function closeShop(){if(state!=='shop')return;state='play';show(null);au();hud(true)}
+function closeShop(){if(state!=='shop')return;state='play';S.chOpen=0;show(null);au();hud(true)}
+$('chList').addEventListener('click',e=>{const b=e.target.closest('.si');if(b&&!b.disabled&&b.dataset.ch)cheat(b.dataset.ch)});
 $('shopList').addEventListener('click',e=>{const b=e.target.closest('.si');if(!b||b.disabled)return;if(b.dataset.arm)buyArmory(b.dataset.arm);else buy(b.dataset.id)});
 $('armList').addEventListener('click',e=>{const b=e.target.closest('.si');if(b&&!b.disabled&&b.dataset.arm)buyArmory(b.dataset.arm)});
 $('wpn').onclick=()=>{if(state==='play')cycle(1)};
@@ -2883,7 +2973,7 @@ $('play').onclick=start;$('again').onclick=start;$('restart').onclick=start;$('r
 $('quit').onclick=toMenu;
 $('use').onclick=()=>useCar();
 $('pz').onclick=()=>pause(true);
-$('shb').onclick=openShop;$('achb').onclick=openAch;$('achClose').onclick=closeAch;
+$('shb').onclick=openShop;$('chb').onclick=openCheat;$('chClose').onclick=closeShop;$('chb').addEventListener('touchstart',e=>{e.preventDefault();openCheat()},{passive:false});$('achb').onclick=openAch;$('achClose').onclick=closeAch;
 $('achb').addEventListener('touchstart',e=>{e.preventDefault();openAch()},{passive:false});
 $('rotFs').onclick=()=>$('fs').click();$('pshop').onclick=openShop;
 $('shb').addEventListener('touchstart',e=>{e.preventDefault();openShop()},{passive:false});
@@ -2915,7 +3005,7 @@ function loop(now){
   if(banT>0){banT-=dt;$('ban').style.opacity=clamp(banT,0,1)}
   $('ban').style.visibility=$('evt').style.visibility=state==='play'?'visible':'hidden';
   render();hud();useBtn();bossBar();
-  const pzh=state!=='play';if($('pz').hidden!==pzh){$('pz').hidden=pzh;$('shb').hidden=pzh;$('achb').hidden=pzh;$('wpn').hidden=pzh}
+  const pzh=state!=='play';if($('pz').hidden!==pzh){$('pz').hidden=pzh;$('shb').hidden=pzh;$('chb').hidden=pzh;$('achb').hidden=pzh;$('wpn').hidden=pzh}
   requestAnimationFrame(loop);
 }
 
