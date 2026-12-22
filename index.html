@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Normal mode ends in victory after 200 waves; Endless mode never stops. Twenty maps including a Lunar Base, Abandoned Mall, Underground Bunker, Nuclear Power Plant, Redwood Forest, storm-tossed Cargo Ship, Warehouse, Research Lab, Mountain Observatory and Amusement Park. Two boss kinds, seven extra shop guns including an LMG, double barrel, minigun and sniper rifle, crawlers, leapers, acid spitters, bursting bloaters and armored riot zombies join the horde, and a two-seat gun truck lets one drive while the other works the machine gun. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Normal mode ends in victory after 200 waves; Endless mode never stops. Twenty maps including a Lunar Base, Abandoned Mall, Underground Bunker, Nuclear Power Plant, Redwood Forest, storm-tossed Cargo Ship, Warehouse, Research Lab, Mountain Observatory and Amusement Park. Normal mode ends at wave 200 with a giant final boss, The Hollow King, on every difficulty, and a victory screen when he falls. Two boss kinds, seven extra shop guns including an LMG, double barrel, minigun and sniper rifle, crawlers, leapers, acid spitters, bursting bloaters and armored riot zombies join the horde, and a two-seat gun truck lets one drive while the other works the machine gun. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +53,8 @@ body.touch .use kbd{display:none}
 /* weapon buttons by the health bar are replaced by the on-screen weapon switcher */
 .slots{display:none!important}
 .ov.win h2{color:var(--acc)}
+.ov.final h2{color:#ffe27a;text-shadow:0 0 12px rgba(255,80,40,.7),3px 3px 0 #5a0a0a;font-size:clamp(28px,6cqi,56px)}
+.finhead{display:block;font-size:1.35em;color:#ff7a5a;margin-bottom:6px;letter-spacing:1px}
 .shb{right:112px;font:inherit;font-size:16px;color:#f5c542}
 .achb{right:60px}
 .abl{top:60px;right:8px;overflow:hidden}.abl img{width:28px;height:28px;image-rendering:pixelated;position:relative}
@@ -558,6 +560,8 @@ const ALLYDEF={
  army:{name:'Soldier',hp:80,rate:.45,dmg:1.6,spread:.04,col:'#fff2b0',snd:'shot',rows:['..hhhh..','.hHhhHh.','.hssssh.','..ssss..','.jjJjjj.','sjJjjJjs','sjjjJjjs','.jbbbbj.','.pp..pp.','.kk..kk.'],pal:{h:'#4f5e34',H:'#3a4626',s:'#b07a58',j:'#5c6b3a',J:'#3e4a26',b:'#2a2418',p:'#4a4a2a',k:'#2a2418'}},
 };
 SPR.boss_butcher=sheet(walk(BOSSROWS.butcher,'..kkk.......','.......kkk..'),{g:'#9aa070',G:'#6a7048',e:'#ffef5a',x:'#5a0a0a',c:'#3a2a24',a:'#c9c2b0',p:'#2a2420',k:'#0c0808'},[...dots('#8a1a14',[8,11],[10,13],[13,12],[11,15],[14,14],[9,15])]);
+const FINROWS=["..b..hhhh..b..","..bbhhhhhhbb..","...hhGhhGhh...","...hgeggegh...","....gxxxxg....",".bbbccccccbbb.","bbcaccccccacbb","gg.cabbbbac.gg","gg.ccaccacc.gg","g..cccxxccc..g","...cbccccbc...","...pppppppp...","...ppp..ppp...","..kkkk..kkkk.."];
+SPR.boss_final=sheet(walk(FINROWS,'..kkkk........','........kkkk..'),{b:'#e8dcc0',h:'#2a1018',G:'#5a2030',g:'#8a6a74',e:'#ff3b2f',x:'#3a0808',c:'#4a1420',a:'#c9b8a0',p:'#1e0c10',k:'#0a0606'},[]);
 SPR.boss_warden=sheet(walk(BOSSROWS.warden,'..kkk.......','.......kkk..'),{h:'#2a2c32',g:'#7f9f6a',G:'#5a7048',e:'#ff3b2f',x:'#5a0a0a',v:'#4a5060',c:'#1f2430',p:'#1a1d24',k:'#0c0c10'},[...dots('#f5c542',[11,9],[12,9]),...dots('#8a8f99',[6,2],[17,2])]);
 const ALZSPR={};for(const k in ALLYDEF){const D=ALLYDEF[k];ALZSPR[k]=sheet(walk(D.rows,'.kk.....','.....kk.'),{...D.pal,s:'#7d9a5a',v:'#3a4a3a'},[...dots('#ff3b2f',[8,5],[11,5]),...dots('#5a1a14',[9,7],[10,7]),...dots('#7a1a14',[6,10],[11,12],[7,14])])}
 const ALSPR={};for(const k in ALLYDEF)ALSPR[k]=sheet(walk(ALLYDEF[k].rows,'.kk.....','.....kk.'),ALLYDEF[k].pal,[]);
@@ -2132,8 +2136,11 @@ ACH.push(...[
  {id:'bnormal',cat:'bmode',diff:'normal',k:1,n:'By the Book',d:'Kill a boss on Normal.'},
  {id:'bhard',cat:'bmode',diff:'hard',k:1,n:'Against the Odds',d:'Kill a boss on Hard, where the first one comes at wave 5.'},
  {id:'nuked',cat:'special',k:1,n:'Nuked',d:'Call in the nuke and end a shift in victory.'},
+ {id:'feasy',cat:'final',diff:'easy',k:1,n:'Crown of Bones',d:'Beat The Hollow King at wave 200 on Easy.'},
+ {id:'fnormal',cat:'final',diff:'normal',k:1,n:'Kingslayer',d:'Beat The Hollow King at wave 200 on Normal.'},
+ {id:'fhard',cat:'final',diff:'hard',k:1,n:'Last One Standing',d:'Beat The Hollow King at wave 200 on Hard.'},
 );
-const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'},special:{label:'Special',unit:'nukes'}};
+const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'},special:{label:'Special',unit:'nukes'},final:{label:'Final boss',unit:'wins'}};
 const fmtN=n=>Number(n).toLocaleString('en-US');
 // lifetime counts: every finished shift, plus the shift being played (or saved) right now, which will count when it ends
 const cheatRun=()=>!!(S&&!S.ended&&!S.demo&&S.CH&&S.CH.on);
@@ -2141,7 +2148,7 @@ const liveRun=()=>cheatRun()?null:S&&!S.ended&&!S.demo?{kills:S.kills,bosses:S.b
 function lifeKills(){const r=liveRun();return(+REC.kills||0)+(r?r.kills||0:0)}
 function lifeBosses(){const r=liveRun();return(+REC.bosses||0)+(r?r.bosses||0:0)}
 function modeBosses(d){const r=liveRun();return((REC.modeBosses||{})[d]||0)+(r&&r.diff===d?r.bosses||0:0)}
-const achVal=a=>a.cat==='kills'?lifeKills():a.cat==='boss'?lifeBosses():a.cat==='special'?(+REC.nukes||0):modeBosses(a.diff);
+const achVal=a=>a.cat==='kills'?lifeKills():a.cat==='boss'?lifeBosses():a.cat==='special'?(+REC.nukes||0):a.cat==='final'?((REC.finals||{})[a.diff]||0):modeBosses(a.diff);
 const nextAch=(cat='kills')=>ACH.find(a=>a.cat===cat&&!(REC.ach&&REC.ach[a.id]));
 const ACHQ=[];let achShowing=0;
 function checkAch(quiet){
@@ -2153,11 +2160,11 @@ function checkAch(quiet){
 const trophySVG=(c='#f5c542',d='#b88a1c')=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="${c}" d="M3 1h6v1h2v3h-1v1H9v1H8v1H7v1h1v1h1v1H3v-1h1V9h1V8H4V7H3V6H2V5H1V2h2zM2 3v1h1V3zm8 0H9v1h1z"/><path fill="${d}" d="M7 2h1v4H7zM5 9h2v1H5z"/><path fill="#fff6c8" d="M4 2h1v2H4z"/></svg>`;
 // boss achievements get a skull badge in place of the trophy
 const skullSVG=(c='#e8d9ff',d='#6a4580')=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="${c}" d="M3 1h6v1h1v1h1v4h-1v1H9v2H8v1H4v-1H3V8H2V7H1V3h1V2h1z"/><path fill="${d}" d="M3 4h2v2H3zM7 4h2v2H7zM5 7h2v1H5zM4 9h1v1H4zM6 9h1v1H6z"/><path fill="#ff3b2f" d="M4 5h1v1H4zM8 5h1v1H8z"/></svg>`;
-const badge=a=>a.cat==='kills'?trophySVG():a.cat==='special'?trophySVG('#ff7a3a','#a0401a'):skullSVG();
+const badge=a=>a.cat==='kills'?trophySVG():a.cat==='special'?trophySVG('#ff7a3a','#a0401a'):a.cat==='final'?trophySVG('#ffe27a','#c0392b'):skullSVG();
 function achPump(){
   if(achShowing||!ACHQ.length)return;const a=ACHQ.shift(),el=document.getElementById('achPop');if(!el)return;
-  achShowing=1;const nx=a.cat==='bmode'?null:nextAch(a.cat);
-  el.innerHTML=badge(a)+`<div><em>${a.cat==='kills'?'ACHIEVEMENT UNLOCKED':'BOSS ACHIEVEMENT UNLOCKED'}</em><b>${a.n}</b>${a.d}${nx?`<br>Next: ${nx.n} at ${fmtN(nx.k)} ${ACHCAT[a.cat].unit}`:''}</div>`;
+  achShowing=1;const nx=a.cat==='bmode'||a.cat==='final'?null:nextAch(a.cat);
+  el.innerHTML=badge(a)+`<div><em>${a.cat==='kills'?'ACHIEVEMENT UNLOCKED':a.cat==='final'?'FINAL BOSS DEFEATED':'BOSS ACHIEVEMENT UNLOCKED'}</em><b>${a.n}</b>${a.d}${nx?`<br>Next: ${nx.n} at ${fmtN(nx.k)} ${ACHCAT[a.cat].unit}`:''}</div>`;
   el.classList.add('on');try{snd('ach')}catch(e){}
   setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{achShowing=0;achPump()},450)},3600);
 }
@@ -2183,8 +2190,8 @@ function renderAch(head,list){
     (REC.cheat?`<span class="cheat">Achievement progress is switched off for this slot: ${REC.cheat}</span>`:'');
   $(list).innerHTML=Object.entries(ACHCAT).map(([cat,c])=>{
     const nx=nextAch(cat);
-    return `<h4 class="acth">${c.label}</h4>`+ACH.filter(a=>a.cat===cat).map(a=>{const t=REC.ach[a.id],isN=cat!=='bmode'&&nx&&a.id===nx.id,v=achVal(a);
-      return `<div class="ac${t?' got':''}${isN?' next':''}">${badge(a)}<div><b>${a.n}</b><span>${a.d}</span><em>${t?'Unlocked '+fmtDate(t):cat==='bmode'?`Not yet on ${DIFF[a.diff].label}`:isN?`${fmtN(v)} / ${fmtN(a.k)} ${c.unit}`:`Needs ${fmtN(a.k)} ${c.unit}`}</em></div></div>`}).join('')}).join('');
+    return `<h4 class="acth">${c.label}</h4>`+ACH.filter(a=>a.cat===cat).map(a=>{const t=REC.ach[a.id],isN=cat!=='bmode'&&cat!=='final'&&nx&&a.id===nx.id,v=achVal(a);
+      return `<div class="ac${t?' got':''}${isN?' next':''}">${badge(a)}<div><b>${a.n}</b><span>${a.d}</span><em>${t?'Unlocked '+fmtDate(t):cat==='bmode'||cat==='final'?`Not yet on ${DIFF[a.diff].label}`:isN?`${fmtN(v)} / ${fmtN(a.k)} ${c.unit}`:`Needs ${fmtN(a.k)} ${c.unit}`}</em></div></div>`}).join('')}).join('');
 }
 checkAch();
 function markCheat(why){if(!ACTIVE||REC.cheat)return;REC.cheat=why||'cheats were used';writeSlot(REC)}
@@ -2242,8 +2249,11 @@ function planWave(bonus){
     q.push(ty);
   }
   const BE=DIFF[S.diff].boss.every;
-  if(w%BE===0){for(let i=0;i<Math.floor(w/BE);i++)q.splice(R(q.length/2),0,'boss')}
+  const fin=S.mode!=='endless'&&w>=WIN_WAVE;
+  if(fin){q.length=Math.min(q.length,Math.round(60*DIFF[S.diff].n));q.splice(2,0,'final');S.finWave=1}
+  else if(w%BE===0){for(let i=0;i<Math.floor(w/BE);i++)q.splice(R(q.length/2),0,'boss')}
   S.queue=q;S.spawnT=0;mapLoot();
+  if(fin){banner('Final wave','The Hollow King is coming · kill him to win');snd('siren');return}
   banner(`Wave ${w}`,(bonus?`+$${bonus} survival bonus · `:'')+(w%DIFF[S.diff].boss.every===0?'boss wave · something big is coming':`${q.length} dead incoming`));
 }
 function banner(a,b){$('ban').innerHTML=`${a}<small>${b}</small>`;banT=2.4}
@@ -2376,14 +2386,16 @@ const BOSSNAME=['The Butcher','Old Grinner','The Warden','Mr. Hollow','The Grave
 const BOSSV={
   butcher:{sex:'male',names:['The Butcher','Jawbone','Old Grinner'],hp:1,spd:1.05,dmg:1.2,tip:'he charges often and hits hardest'},
   warden:{sex:'male',names:['The Warden','The Landlord','The Gravedigger','Mr. Hollow'],hp:1.35,spd:.85,dmg:1,tip:'armored · slams the ground when you get close'},
+  final:{sex:'male',final:1,names:['The Hollow King'],hp:9,spd:.8,dmg:1.6,tip:'final boss · charges, slams and calls the horde'},
 };
 function bossInit(z){
   const B=DIFF[S.diff].boss;
   z.hp=z.max=Math.ceil(z.max*B.hp);z.spd*=B.spd;
-  const ks=Object.keys(BOSSV),v=z.bv&&BOSSV[z.bv]?z.bv:ks[Math.floor(Math.random()*ks.length)],V=BOSSV[v];
+  const ks=Object.keys(BOSSV).filter(k=>!BOSSV[k].final),v=z.bv&&BOSSV[z.bv]?z.bv:ks[Math.floor(Math.random()*ks.length)],V=BOSSV[v];
   z.hp=z.max=Math.ceil(z.max*V.hp);z.spd*=V.spd;z.spr=SPR['boss_'+v];
   z.bs={v,name:V.names[Math.floor(Math.random()*V.names.length)],st:'walk',t:0,cd:rnd(B.cd[0],B.cd[1])*.6,sp:rnd(3,5),ax:0,ay:0,dmg:B.dmg*V.dmg,atk:B.enrage>.4?.4:.5,rage:0};
-  banner(z.bs.name,`boss · ${DIFF[S.diff].label.toLowerCase()} · ${V.tip}`);snd('roar');shake=Math.max(shake,4);
+  if(V.final){z.fin=1;z.sc=3;z.hr=17;z.bs.call=rnd(6,9);z.bs.atk=.45}
+  banner(z.bs.name,`${V.final?'final boss':'boss'} · ${DIFF[S.diff].label.toLowerCase()} · ${V.tip}`);snd('roar');shake=Math.max(shake,V.final?9:4);if(V.final){snd('siren');S.L.push({x:z.x,y:z.y,r:200,t:.4})}
 }
 function bossStun(z){const b=z.bs;b.st='stun';b.t=.9;shake=Math.max(shake,5);snd('thud');
   for(let i=0;i<14;i++)S.FX.push({x:z.x+z.ax*10,y:z.y+z.ay*10,vx:rnd(-50,50),vy:rnd(-50,50),life:rnd(.2,.4),col:i&1?'#8f897c':'#5a5452'})}
@@ -2394,8 +2406,10 @@ function bossAI(z,dt,pd){
     if(state==='play')banner(b.name+' is enraged','it moves faster and charges more often');banT=Math.min(banT,1.6)}
   const cdm=b.rage?.6:1;
   if(b.st==='walk'){b.cd-=dt;b.sp-=dt*(b.rage?1.4:1);
+    if(b.v==='final'){b.call-=dt;if(b.call<=0){b.call=rnd(b.rage?5:7,b.rage?7:10);snd('roar');shake=Math.max(shake,5);if(state==='play')banner(b.name+' calls the horde','more dead are coming');banT=Math.min(banT,1.4);
+      for(let k=0;k<(b.rage?5:3);k++){const a=rnd(0,6.283),x=clamp(z.x+Math.cos(a)*30,10,WW-10),y=clamp(z.y+Math.sin(a)*24,10,WH-10);if(!inOb(x,y))spawnZ(Math.random()<.5?'runner':'walker',{x,y})}}}
     if(b.sp<=0&&!(z.frz>1)&&!(z.stun>0)){
-      if(b.v==='warden'&&pd<46&&!S.drive){b.st='slam';b.t=.65;snd('roar');return{vx:0,vy:0,m:0}}
+      if((b.v==='warden'||b.v==='final')&&pd<(b.v==='final'?66:46)&&!S.drive){b.st='slam';b.t=.65;snd('roar');return{vx:0,vy:0,m:0}}
     }
     if(b.cd<=0&&pd<150&&pd>24&&!S.drive){b.st='wind';b.t=B.wind*(b.rage?.75:1);snd('roar')}
     return null}
@@ -2410,7 +2424,8 @@ function bossAI(z,dt,pd){
   if(b.st==='slam'){b.t-=dt;z.flash=Math.floor(b.t*20)%2?.05:0;
     if(b.t<=0){b.st='walk';b.sp=rnd(5.5,7.5);shake=Math.max(shake,8);snd('boom');snd('thud');
       for(let k=0;k<36;k++){const a=k/36*6.283;S.FX.push({x:z.x+Math.cos(a)*6,y:z.y+8+Math.sin(a)*4,vx:Math.cos(a)*120,vy:Math.sin(a)*80,life:.3,col:k&1?'#8f897c':'#5a5452'})}
-      const d=Math.hypot(P.x-z.x,P.y-z.y);if(d<40&&!S.drive){hurt(ZT.boss.dmg*b.dmg*.8,z.x,z.y,'blast');const k=(40-d)/40*14/(d||1);P.x+=(P.x-z.x)*k;P.y+=(P.y-z.y)*k;solid(P)}
+      const SR=b.v==='final'?62:40;if(b.v==='final')for(let k=0;k<24;k++){const a=k/24*6.283;S.FX.push({x:z.x,y:z.y+8,vx:Math.cos(a)*190,vy:Math.sin(a)*130,life:.35,col:k&1?'#ff3b2f':'#5a5452'})}
+      const d=Math.hypot(P.x-z.x,P.y-z.y);if(d<SR&&!S.drive){hurt(ZT.boss.dmg*b.dmg*.8,z.x,z.y,'blast');const k=(SR-d)/SR*14/(d||1);P.x+=(P.x-z.x)*k;P.y+=(P.y-z.y)*k;solid(P)}
       for(const a of S.AL)if(!a.car&&Math.hypot(a.x-z.x,a.y-z.y)<40){a.hp-=20;a.flash=.15}
       for(const c of S.C)if(!c.wreck&&Math.hypot(c.x-z.x,c.y-z.y)<44)carHurt(c,10)}
     return{vx:0,vy:0,m:0}}
@@ -2426,6 +2441,7 @@ function bossBar(){
   el.hidden=false;$('bossName').textContent=name;$('bossFill').style.width=pct+'%';el.classList.toggle('rage',rage);el.setAttribute('aria-label',`${name}: ${Math.ceil(pct)}% health`);
 }
 function spawnZ(type,at){
+  let fin=0;if(type==='final'){type='boss';fin=1}
   const P=S.P;let x,y,tries=0;
   if(at){x=clamp(at.x+rnd(-5,5),8,WW-8);y=clamp(at.y+rnd(-5,5),8,WH-8)}
   else do{
@@ -2435,7 +2451,7 @@ function spawnZ(type,at){
   }while((Math.hypot(x-P.x,y-P.y)<170||inOb(x,y))&&tries<30);
   const d=ZT[type],D=DIFF[S.diff],hpScale=(1+Math.max(0,S.wave-4)*.08)*D.hp;
   const z={type,x,y,r:d.r,hp:Math.ceil(d.hp*hpScale),max:Math.ceil(d.hp*hpScale),spd:d.spd*D.spd*rnd(.88,1.12)*(1+Math.min(S.wave,15)*.015),flash:0,face:1,wt:rnd(0,1),side:Math.random()<.5?1:-1,stuck:0,kx:0,ky:0,atk:0};
-  if(type==='boss'){if(S.nextBV)z.bv=S.nextBV;bossInit(z)}
+  if(type==='boss'){if(fin)z.bv='final';else if(S.nextBV)z.bv=S.nextBV;bossInit(z)}
   S.Z.push(z);
 }
 function fire(){
@@ -2467,9 +2483,9 @@ function blood(x,y,n,spd=50,col){
 }
 function killZ(z,i){
   const d=ZT[z.type];if(z.type==='bloater'&&!S.demo)bloaterBurst(z);
-  S.Z.splice(i,1);S.score+=d.pts;S.kills++;if(z.type==='boss')S.bosses=(S.bosses||0)+1;if(!S.demo)checkAch();earn(CASH[z.type],z.x,z.y-8);
+  S.Z.splice(i,1);S.score+=d.pts*(z.fin?20:1);S.kills++;if(z.fin&&!S.demo)finalDown(z);if(z.type==='boss')S.bosses=(S.bosses||0)+1;if(!S.demo)checkAch();earn(CASH[z.type],z.x,z.y-8);
   blood(z.x,z.y,z.type==='boss'?60:z.type==='brute'?26:14,z.type==='boss'?110:70);
-  const sp=z.spr||SPR[z.type],sc=d.sc||1;
+  const sp=z.spr||SPR[z.type],sc=z.sc||d.sc||1;
   gx.globalAlpha=.85;gx.drawImage(sp.d,R(z.x-sp.w0*sc/2),R(z.y-sp.h0*sc/2+2),sp.w0*sc,sp.h0*sc);gx.globalAlpha=1;
   snd(z.type==='boss'?'boom':'die');if(z.type==='boss')shake=8;
   const ch=z.type==='boss'?1:z.type==='brute'?.45:.11;
@@ -2676,7 +2692,7 @@ function nukeUpdate(dt){
     for(const c of S.C)if(!c.wreck&&c!==S.drive&&Math.hypot(c.x-N.x,c.y-N.y)<170){c.wreck=true;c.v=0;c.smoke=10}
     for(let k=0;k<2600;k++){const a=rnd(0,7),d=Math.sqrt(Math.random())*90,X=R(N.x+Math.cos(a)*d),Y=R(N.y+Math.sin(a)*d*.7);if(!inOb(X,Y)){gx.fillStyle=d<40?(k&1?'#141010':'#1d1716'):(k&1?'#2a2220':'#3a2e28');gx.fillRect(X,Y,1,1)}}}
   if(N.t>3){shake=Math.max(shake,N.t<5?5:1.5);if(Math.random()<dt*40){const a=rnd(0,7),d=rnd(10,80);S.FX.push({x:N.x+Math.cos(a)*d,y:N.y+Math.sin(a)*d*.7,vx:rnd(-10,10),vy:rnd(-40,-10),life:rnd(.5,1.2),col:['#ffd25a','#ff7a1a','#5a4a44','#e23b2e'][Math.floor(Math.random()*4)]})}}
-  if(N.t>=8.2&&!N.done){N.done=1;victory()}
+  if(N.t>=8.2&&!N.done){N.done=1;victory('nuke')}
 }
 function drawNuke(ox,oy){
   const N=S.NUKE;if(!N)return;const X=N.x-ox,Y=N.y-oy,k=N.t;
@@ -2697,10 +2713,23 @@ function drawNuke(ox,oy){
   cx.fillStyle=`rgba(255,120,40,${.22*g*Math.max(0,1-Math.max(0,e-3.5)/1.7)})`;cx.fillRect(0,0,W,H);
   const fl=e<.3?1:Math.max(0,1-(e-.3)/1.4);if(fl>0){cx.fillStyle=`rgba(255,252,240,${fl})`;cx.fillRect(0,0,W,H)}
 }
+function finalDown(z){
+  if(S.FIN)return;const win=S.mode!=='endless'&&S.wave>=WIN_WAVE;S.FIN={x:z.x,y:z.y,t:0,win,k:0};S.queue.length=0;
+  banner(z.bs.name+' is dead',win?'the horde is collapsing':'the horde falters');banT=3;snd('roar');shake=12;S.L.push({x:z.x,y:z.y,r:220,t:.5});
+}
+function finTick(dt){const F=S.FIN;if(!F)return;F.t+=dt;
+  if(F.k<6&&F.t>F.k*.32){F.k++;const a=rnd(0,6.283),d=rnd(0,26);blast(F.x+Math.cos(a)*d,F.y+Math.sin(a)*d*.7,20,0);snd('boom');shake=Math.max(shake,8)}
+  if(F.t<2)for(let k=0;k<3;k++)S.FX.push({x:F.x+rnd(-14,14),y:F.y+rnd(-18,10),vx:rnd(-60,60),vy:rnd(-90,-20),life:rnd(.4,.9),col:['#ff3b2f','#5a2030','#e8dcc0','#2a1018'][k%4]});
+  if(F.win&&F.t>2.2&&!F.wiped){F.wiped=1;S.L.push({x:S.P.x,y:S.P.y,r:260,t:.6});for(let i=S.Z.length-1;i>=0;i--){const z=S.Z[i];blood(z.x,z.y,10,60);killZ(z,i)}S.RISE.length=0}
+  if(F.win&&F.t>3.6){S.FIN=null;victory('final')}
+  else if(!F.win&&F.t>2.5)S.FIN=null}
 function victory(why){
-  state='over';if(why!=='waves'&&!cheatRun())REC.nukes=(REC.nukes||0)+1;const b=REC.best[S.diff];endRun();checkAch();
+  if(state==='over')return;
+  state='over';if(why==='nuke'||!why){if(!cheatRun())REC.nukes=(REC.nukes||0)+1}
+  if(why==='final'&&!cheatRun()){REC.finals=REC.finals||{};REC.finals[S.diff]=(REC.finals[S.diff]||0)+1}const b=REC.best[S.diff];endRun();checkAch();
   $('overTitle').textContent='Victory';$('ovOver').classList.add('win');
-  $('overMsg').innerHTML=`${why==='waves'?`You held out for all ${WIN_WAVE} waves`:'The nuke wiped out the horde'} on ${MAPS[S.map].name}. ${DIFF[S.diff].label} · wave <b>${S.wave}</b> · <b>${S.kills}</b> kills · <b>${S.score}</b> points · <b>$${S.earned}</b> earned<br>Best: ${b} · ${REC.kills} total kills`;
+  $('ovOver').classList.toggle('final',why==='final');
+  $('overMsg').innerHTML=`${why==='final'?`<span class="finhead">The Hollow King has fallen</span>You beat the final boss and survived all ${WIN_WAVE} waves`:why==='waves'?`You held out for all ${WIN_WAVE} waves`:'The nuke wiped out the horde'} on ${MAPS[S.map].name}. ${DIFF[S.diff].label} · wave <b>${S.wave}</b> · <b>${S.kills}</b> kills · <b>${S.score}</b> points · <b>$${S.earned}</b> earned<br>Best: ${b} · ${REC.kills} total kills`;
   const nx=CHARS.find(c=>!REC.unlocked.includes(c.id));
   $('overUnl').hidden=!NEWUNL.length&&!nx;
   $('overUnl').innerHTML=NEWUNL.length?'Unlocked: <b>'+NEWUNL.map(c=>c.name).join(', ')+'</b>. Pick them under Character.':nx?`Next unlock: ${nx.name} at ${nx.kills} kills (${nx.kills-REC.kills} to go)`:'';NEWUNL=[];
@@ -2874,13 +2903,13 @@ function update(dt){
   if(MAG[P.cur]&&!(P.rl>0)&&!S.drive&&magOf(P.cur)<=0&&(P.cur==='pistol'||P.ammo[P.cur]>0))reload();
 
   // waves
-  cdTick(dt);cheatTick();abilityTick(dt);
+  cdTick(dt);cheatTick();abilityTick(dt);finTick(dt);if(state!=='play')return;
   if(S.CH.nospawn){S.queue.length=0;S.inter=Math.max(S.inter,.5)}
   if(S.inter>0){S.inter-=dt}
   else if(S.queue.length){
     S.spawnT-=dt;
     if(S.spawnT<=0){spawnZ(S.queue.shift());S.spawnT=Math.max(.22,1.15-S.wave*.07)*rnd(.6,1.3)}
-  }else if(!S.Z.length&&!S.RISE.length){
+  }else if(!S.Z.length&&!S.RISE.length&&!S.FIN){
     const bonus=20+S.wave*10;earn(bonus,P.x,P.y-12);
     for(const h of S.HELI)if(h.kind==='gun'&&h.st!=='out'&&--h.waves<=0)heliLeave(h);
     if(S.mode!=='endless'&&S.wave>=WIN_WAVE&&!S.NUKE){S.wave++;victory('waves');return}
@@ -2902,7 +2931,7 @@ function update(dt){
       if(b.toss)continue;
       for(let j=S.Z.length-1;j>=0;j--){
         const z=S.Z[j];if(b.hit&&b.hit.includes(z))continue;
-        if((b.x-z.x)**2+(b.y-z.y)**2<(z.r+1+(b.flame||b.frost?2:0)+(b.big?2:0))**2){
+        if((b.x-z.x)**2+(b.y-z.y)**2<((z.hr||z.r)+1+(b.flame||b.frost?2:0)+(b.big?2:0))**2){
           if(b.boom&&!b.big){dead=true;break}
           const arm=z.type==='riot'&&!b.energy&&!b.flame&&!b.big&&!b.frost;z.hp-=b.dmg*(arm?.45:1);z.flash=.08;const sp=Math.hypot(b.vx,b.vy);
           const kb=b.flame||b.frost?.2:(z.type==='boss'?.5:z.type==='brute'?2:4)*(b.big?3:1);z.kx+=b.vx/sp*kb*20;z.ky+=b.vy/sp*kb*20;
@@ -3511,15 +3540,15 @@ function render(){
       if(gh)cx.restore();
       if(P.rl>0){const k=1-P.rl/P.rlT,X=R(P.x-ox)-6,Y=R(P.y-oy)-12;cx.fillStyle='#000';cx.fillRect(X-1,Y-1,14,4);cx.fillStyle='#3a3a3a';cx.fillRect(X,Y,12,2);cx.fillStyle='#f5c542';cx.fillRect(X,Y,Math.round(12*k),2)}
     }else{
-      const z=a.z,d=ZT[z.type],sc=d.sc||1,sp=z.spr||SPR[z.type],hop=z.lpT>0?Math.sin((1-z.lpT/.32)*Math.PI)*6:0;
-      cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(R(z.x-z.r-ox),R(z.y+sp.h0*sc/2-2-oy),R(z.r*2),2);
+      const z=a.z,d=ZT[z.type],sc=z.sc||d.sc||1,sp=z.spr||SPR[z.type],hop=z.lpT>0?Math.sin((1-z.lpT/.32)*Math.PI)*6:0;
+      cx.fillStyle='rgba(0,0,0,.4)';{const sr=z.hr||z.r;cx.fillRect(R(z.x-sr-ox),R(z.y+sp.h0*sc/2-2-oy),R(sr*2),2)}
       drawSprite(sp,1+Math.floor(z.wt*4)%2,z.face,z.x-ox,z.y-oy-hop,sc,z.flash>0||(z.bs&&z.bs.rage&&Math.floor(t*6)%2?'red':false));
       if(z.frz>0){cx.globalAlpha=Math.min(.7,z.frz*.3);drawSprite(sp,1+Math.floor(z.wt*4)%2,z.face,z.x-ox,z.y-oy,sc,true);cx.globalAlpha=Math.min(.5,z.frz*.2);cx.fillStyle='#7fd0ff';
         cx.fillRect(R(z.x-ox-sp.w0*sc/2),R(z.y-oy-sp.h0*sc/2),R(sp.w0*sc),R(sp.h0*sc));cx.globalAlpha=1}
       if(z.bs&&z.bs.st==='wind'){const k=1-z.bs.t/DIFF[S.diff].boss.wind;cx.strokeStyle=`rgba(226,59,46,${.4+.5*k})`;cx.lineWidth=1;cx.beginPath();cx.arc(z.x-ox,z.y-oy,z.r+10-k*6,0,7);cx.stroke();
         cx.beginPath();cx.moveTo(z.x-ox,z.y-oy);cx.lineTo(z.x-ox+z.bs.ax*40*k,z.y-oy+z.bs.ay*40*k);cx.stroke()}
             if(z.type==='boss'||z.type==='brute'&&z.hp<z.max){
-        const w=z.type==='boss'?24:12;cx.fillStyle='#000';cx.fillRect(R(z.x-w/2-ox),R(z.y-sp.h0*sc/2-4-oy),w,2);
+        const w=z.fin?44:z.type==='boss'?24:12;cx.fillStyle='#000';cx.fillRect(R(z.x-w/2-ox),R(z.y-sp.h0*sc/2-4-oy),w,2);
         cx.fillStyle='#e23b2e';cx.fillRect(R(z.x-w/2-ox),R(z.y-sp.h0*sc/2-4-oy),Math.max(0,R(w*z.hp/z.max)),2);
       }
     }
@@ -3565,8 +3594,8 @@ function render(){
   drawHud2(P,ox,oy);
 }
 function drawEyes(list,ox,oy){
-  for(const z of list){if(z.type==='crawler'||z.type==='riot'||z.lpT>0)continue;
-    const d=ZT[z.type],sc=d.sc||1,sp=z.spr||SPR[z.type];
+  for(const z of list){if(z.type==='crawler'||z.type==='riot'||z.lpT>0||z.fin)continue;
+    const d=ZT[z.type],sc=z.sc||d.sc||1,sp=z.spr||SPR[z.type];
     const ex=RZ(z.x-ox-sp.w0*sc/2),ey=RZ(z.y-oy-sp.h0*sc/2)+2*sc;
     cx.fillStyle=z.type==='runner'||z.type==='boss'?'#ffdf3b':'#ff3b2f';
     const e1=z.type==='brute'||z.type==='boss'?4:2,e2=z.type==='brute'||z.type==='boss'?7:5;
