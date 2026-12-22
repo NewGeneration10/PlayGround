@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats switch off achievements). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -1330,6 +1330,11 @@ function buyArmory(id){
   const again=v&&REC.garage[id]&&inShift();
   if(a&&REC.arsenal[id])return;if(v&&REC.garage[id]&&!again)return;if(again&&vehWhy(id))return;if(u&&supWhy(id))return;
   const price=again?REDELIVER:it.price,free=cheatCash();
+  if(free&&!u&&!again){const P=S.P;
+    if(a){P.own[id]=1;P.ammo[id]=Math.max(P.ammo[id]||0,START_AMMO[id]);swap(id)}
+    else if(g){P.own[id]=1;P.ammo[id]=(P.ammo[id]||0)+g.n}
+    else if(v){if(vsWhy())return;const c=spawnVehicle(id,P.x,P.y);if(c)vsCount();evMsg(c?`${VEH[id].name} delivered for this shift`:'No room for it here','#b6e35a')}
+    snd('pick');if(state==='shop')renderShop();saveRun();hud(true);return}
   if(!free&&bank()<price){snd('click');return}
   if(!free)REC.spent=(+REC.spent||0)+price;
   if(a)REC.arsenal[id]=1;else if(g)REC.gear[id]=(REC.gear[id]||0)+g.n;else if(v)REC.garage[id]=1;
@@ -1365,7 +1370,9 @@ function readSlot(n){
       // a hand edit that keeps 'updated' but changes the data is what turns achievements off
       delete o.sig;let seal=null;try{seal=JSON.parse(localStorage.getItem(SEALKEY(k))||'null')}catch(e){}
       if(!seal&&o.cheat===OLDFLAG)o.cheat=''; // flags from the first version of this check were not reliable: lift them once
-      if(seal&&seal.u===o.updated&&seal.h!==sigOf('lamplit|'+JSON.stringify(o))&&!o.cheat)o.cheat=EDITED;return{...f,...o,ach:{...o.ach},modeKills:{...o.modeKills},modeBosses:{...o.modeBosses},slot:n,best:{...f.best,...o.best},wave:{...f.wave,...o.wave},maps:{...o.maps},settings:{...f.settings,...o.settings},unlocked:Array.isArray(o.unlocked)?o.unlocked:['survivor']}}}catch(e){}}
+      const tam=seal&&seal.u===o.updated&&seal.h!==sigOf('lamplit|'+JSON.stringify(o));
+      // the first cheat menu flagged the whole slot; cheats now only pause the shift, so that flag is lifted
+      if(o.cheat==='cheats were used')o.cheat=tam?EDITED:'';else if(tam&&!o.cheat)o.cheat=EDITED;return{...f,...o,ach:{...o.ach},modeKills:{...o.modeKills},modeBosses:{...o.modeBosses},slot:n,best:{...f.best,...o.best},wave:{...f.wave,...o.wave},maps:{...o.maps},settings:{...f.settings,...o.settings},unlocked:Array.isArray(o.unlocked)?o.unlocked:['survivor']}}}catch(e){}}
   return null;
 }
 const blankRec=()=>({...freshRec(),ach:{},modeKills:{},modeBosses:{},cheat:'',unlocked:['survivor'],char:'survivor',bosses:0,waves:0,earned:0,maps:{},run:null});
@@ -1447,7 +1454,8 @@ ACH.push(...[
 const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'},special:{label:'Special',unit:'nukes'}};
 const fmtN=n=>Number(n).toLocaleString('en-US');
 // lifetime counts: every finished shift, plus the shift being played (or saved) right now, which will count when it ends
-const liveRun=()=>S&&!S.ended&&!S.demo?{kills:S.kills,bosses:S.bosses||0,diff:S.diff}:!S&&REC.run?REC.run:null;
+const cheatRun=()=>!!(S&&!S.ended&&!S.demo&&S.CH&&S.CH.on);
+const liveRun=()=>cheatRun()?null:S&&!S.ended&&!S.demo?{kills:S.kills,bosses:S.bosses||0,diff:S.diff}:!S&&REC.run?REC.run:null;
 function lifeKills(){const r=liveRun();return(+REC.kills||0)+(r?r.kills||0:0)}
 function lifeBosses(){const r=liveRun();return(+REC.bosses||0)+(r?r.bosses||0:0)}
 function modeBosses(d){const r=liveRun();return((REC.modeBosses||{})[d]||0)+(r&&r.diff===d?r.bosses||0:0)}
@@ -1455,7 +1463,7 @@ const achVal=a=>a.cat==='kills'?lifeKills():a.cat==='boss'?lifeBosses():a.cat===
 const nextAch=(cat='kills')=>ACH.find(a=>a.cat===cat&&!(REC.ach&&REC.ach[a.id]));
 const ACHQ=[];let achShowing=0;
 function checkAch(quiet){
-  if(!ACTIVE||REC.cheat)return[];REC.ach=REC.ach||{};const got=[];
+  if(!ACTIVE||REC.cheat||cheatRun())return[];REC.ach=REC.ach||{};const got=[];
   for(const a of ACH)if(!REC.ach[a.id]&&achVal(a)>=a.k){REC.ach[a.id]=Date.now();got.push(a)}
   if(got.length){if(S&&!S.ended)saveRun();else writeSlot(REC);if(!quiet)for(const a of got)ACHQ.push(a);achPump();syncAchLbl()}
   return got;
@@ -1500,7 +1508,7 @@ checkAch();
 function markCheat(why){if(!ACTIVE||REC.cheat)return;REC.cheat=why||'cheats were used';writeSlot(REC)}
 const saveRec=()=>{if(ACTIVE)writeSlot(REC)};
 const saveCfg=()=>{const st={muted,shake:shakeOn,diff,map:mapId};try{localStorage.setItem('lamplit-cfg',JSON.stringify(st))}catch(e){}if(ACTIVE){REC.settings=st;writeSlot(REC)}};
-function runData(){const P=S.P;return{map:S.map,diff:S.diff,char:S.char,cash:S.CH&&S.CH.cash?(S.CH.cash0||0):S.cash,earned:S.earned,lv:{...P.lv},wave:S.wave,score:S.score,kills:S.kills,bosses:S.bosses||0,hp:Math.ceil(P.hp),armor:Math.round(P.armor),own:{...P.own},ammo:{...P.ammo},cur:P.cur,allies:(S.AL||[]).map(a=>({type:a.type,hp:Math.ceil(a.hp)})),at:Date.now()}}
+function runData(){const P=S.P;return{map:S.map,diff:S.diff,char:S.char,cash:S.CH&&S.CH.cash?(S.CH.cash0||0):S.cash,earned:S.earned,lv:{...P.lv},wave:S.wave,score:S.score,kills:S.kills,bosses:S.bosses||0,hp:Math.ceil(P.hp),armor:Math.round(P.armor),own:{...P.own},ammo:{...P.ammo},cur:P.cur,cheat:S.CH&&S.CH.on?1:0,allies:(S.AL||[]).map(a=>({type:a.type,hp:Math.ceil(a.hp)})),at:Date.now()}}
 function saveRun(){if(!ACTIVE||!S||S.ended||S.demo||S.P.hp<=0)return;REC.run=runData();writeSlot(REC)}
 function loadSlot(n){
   const o=readSlot(n);if(!o)return false;
@@ -1520,6 +1528,8 @@ function deleteSlot(n){
   syncMenu();
 }
 function settleRun(r){
+  // a shift played with cheats leaves the save as it was: nothing from it counts
+  if(r.cheat){REC.run=null;return}
   // a saved shift that the player chose to end: its kills now count
   REC.games++;REC.kills+=r.kills||0;REC.bosses=(REC.bosses||0)+(r.bosses||0);REC.waves=(REC.waves||0)+Math.max(0,(r.wave||1)-1);REC.earned=(REC.earned||0)+(r.earned||0);
   if(r.diff&&REC.wave[r.diff]!=null)REC.wave[r.diff]=Math.max(REC.wave[r.diff],r.wave||0);
@@ -1947,7 +1957,7 @@ function drawNuke(ox,oy){
   const fl=e<.3?1:Math.max(0,1-(e-.3)/1.4);if(fl>0){cx.fillStyle=`rgba(255,252,240,${fl})`;cx.fillRect(0,0,W,H)}
 }
 function victory(){
-  state='over';REC.nukes=(REC.nukes||0)+1;const b=REC.best[S.diff];endRun();checkAch();
+  state='over';if(!cheatRun())REC.nukes=(REC.nukes||0)+1;const b=REC.best[S.diff];endRun();checkAch();
   $('overTitle').textContent='Victory';$('ovOver').classList.add('win');
   $('overMsg').innerHTML=`The nuke wiped out the horde on ${MAPS[S.map].name}. ${DIFF[S.diff].label} · wave <b>${S.wave}</b> · <b>${S.kills}</b> kills · <b>${S.score}</b> points · <b>$${S.earned}</b> earned<br>Best: ${b} · ${REC.kills} total kills`;
   const nx=CHARS.find(c=>!REC.unlocked.includes(c.id));
@@ -2743,7 +2753,7 @@ function hud(force){
   $('arf').style.width=P.armor+'%';$('arn').textContent=P.armor;
   $('cs').textContent='$'+S.cash;
   $('wv').textContent=S.wave;$('sc').textContent=S.score;
-  if(S.score>REC.best[S.diff]){REC.best[S.diff]=S.score;saveRec()}
+  if(S.score>REC.best[S.diff]&&!cheatRun()){REC.best[S.diff]=S.score;saveRec()}
   $('bs').textContent=REC.best[S.diff];
   {const cur=GUNS[P.cur],am=P.cur==='pistol'?'∞':P.ammo[P.cur];
     $('wpnI').src=ICONURL[P.cur];$('wpnN').textContent=cur.name;$('wpnA').textContent=am+(P.lv[P.cur]?' · Lv'+(P.lv[P.cur]+1):'');
@@ -2782,7 +2792,7 @@ function buy(id){
   snd('pick');hud(true);renderShop(id);saveRun();
   const b=$('shopList').querySelector(`[data-id="${id}"]`);if(b){b.classList.add('bought');setTimeout(()=>b.classList.remove('bought'),250)}
 }
-/* ---------- cheats: any use switches off achievements for this save slot ---------- */
+/* ---------- cheats: pause achievements and saving for the current shift only ---------- */
 const cheatCash=()=>!!(S&&S.CH&&S.CH.cash&&!S.ended);
 function cheatTick(){const C=S.CH;if(C.cash)S.cash=999999;if(C.god){S.P.hp=100;S.P.armor=Math.max(S.P.armor,100)}
   if(C.ammo){const P=S.P;for(const g in P.own)if(P.own[g]&&g!=='pistol'&&P.ammo[g]<99)P.ammo[g]=99}}
@@ -2800,11 +2810,11 @@ function chWhySup(id){if(id==='nuke')return '';if(vsWhy())return vsWhy();
   if(id!=='strike'&&S.HELI.length>=4)return 'Four helicopters already up';
   if((id==='swat'||id==='army')&&S.AL.length>21)return 'Your squad is full (28 max)';return ''}
 function renderCheat(focus){
-  const C=S.CH,on=!!(C.on||REC.cheat);
-  $('chHead').innerHTML=on?`<b>Achievements are switched off for this save slot.</b> Vehicles and helicopters: ${vsWhy()||`${VLIMIT-S.VS.n} more before a ${VCOOL}s cooldown`}.`:
-    `Turning cheats on <b>switches off achievements for this save slot for good</b>. Your other slots are not touched.`;
+  const C=S.CH,on=!!C.on;
+  $('chHead').innerHTML=on?`<b>Achievements are paused for this shift.</b> Kills, cash and records from it won't be saved. Vehicles and helicopters: ${vsWhy()||`${VLIMIT-S.VS.n} more before a ${VCOOL}s cooldown`}.`:
+    `Turning cheats on <b>pauses achievements for this shift only</b>. Kills, cash and records from this shift won't be saved, and Armory items taken for free last only this shift. Your saved progress and achievements are safe.`;
   const b=(id,name,desc,o={})=>`<button class="si${o.on?' on':''}" data-ch="${id}" ${o.dis?'disabled':''}><b>${o.icon&&ICONURL[o.icon]?`<img src="${ICONURL[o.icon]}" alt="">`:''}${name}</b><em>${o.on?'ON':o.tag||''}</em><span>${desc}</span></button>`;
-  if(!on){$('chList').innerHTML=`<div class="sg">${b('enable','Turn on cheats','Switches off achievements for this save slot')}</div>`;return}
+  if(!on){$('chList').innerHTML=`<div class="sg">${b('enable','Turn on cheats','Pauses achievements for this shift only')}</div>`;return}
   const sec=(t,x)=>`<h4>${t}</h4><div class="sg">${x.join('')}</div>`;
   const wxNow=C.wx==null?'def':(CHWX.find(w=>w[2]===C.wx)||[])[0];
   $('chList').innerHTML=
@@ -2819,8 +2829,8 @@ function renderCheat(focus){
 }
 function cheat(id){
   const C=S.CH,P=S.P;
-  if(id==='enable'){C.on=1;markCheat('cheats were used');snd('pick');renderCheat();return}
-  if(!(C.on||REC.cheat))return;markCheat('cheats were used');
+  if(id==='enable'){C.on=1;snd('pick');renderCheat();saveRun();hud(true);return}
+  if(!C.on)return;
   const tog=k=>{C[k]=C[k]?0:1};
   if(id==='god')tog('god');
   else if(id==='ammo'){tog('ammo');if(!C.ammo)grantArsenal(P)}
@@ -2868,6 +2878,7 @@ function continueRun(){
 function restoreRun(r){
   newGame(r.wave||1,r.char);
   Object.assign(S.P,{hp:r.hp,armor:r.armor||0,own:{...S.P.own,...r.own},ammo:{...S.P.ammo,...r.ammo},cur:GUNS[r.cur]?r.cur:'pistol'});
+  if(r.cheat)S.CH.on=1;
   S.score=r.score||0;S.kills=r.kills||0;S.cash=r.cash||0;S.earned=r.earned||0;S.bosses=r.bosses||0;if(r.lv)S.P.lv={...S.P.lv,...r.lv};
   grantArsenal(S.P);if(!S.P.own[S.P.cur])S.P.cur='pistol';
   for(const a of r.allies||[])if(ALLYDEF[a.type]){let x,y,q=0;do{x=S.P.x+rnd(-30,30);y=S.P.y+rnd(-24,24);q++}while(!freeSpot(x,y,4)&&q<20);addAlly(a.type,x,y,a.hp)}
