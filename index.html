@@ -33,7 +33,7 @@ body.touch .use kbd{display:none}
 .use:active{transform:translate(calc(-50% + 2px),2px);box-shadow:1px 1px 0 #000}
 .bossbar:not([hidden])~.use{bottom:42px}
 .use.seat{left:calc(50% + clamp(92px,17cqi,130px));min-width:0;padding-left:8px;padding-right:8px}
-.use.vb{left:calc(50% + clamp(92px,17cqi,130px));min-width:0;padding-left:8px;padding-right:8px}.use.vb2{bottom:64px}.bossbar:not([hidden])~.use.vb2{bottom:96px}
+.use.vb{left:calc(50% + clamp(92px,17cqi,130px));min-width:0;padding-left:8px;padding-right:8px}.use.vb2{left:50%;transform:translateX(-50%);bottom:64px}.bossbar:not([hidden])~.use.vb2{bottom:96px}
 .use.vb.on{animation:sirenB .5s steps(1) infinite}.use.vb.go{background:linear-gradient(#ffb0a0,#e8604a);box-shadow:inset 0 -3px 0 #a83a28,3px 3px 0 #000}.use.vb.wait{opacity:.75}
 @keyframes sirenB{0%{box-shadow:inset 0 -3px 0 #c9b38f,0 0 0 3px #ff3b2f}50%{box-shadow:inset 0 -3px 0 #c9b38f,0 0 0 3px #3b7bff}}
 .use[hidden]{display:none}
@@ -250,7 +250,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Undead</h2>
         <p class="tag">Kill the hordes. Survive the silent world.</p>
-        <p class="ver" aria-label="Game version">v1.53</p>
+        <p class="ver" aria-label="Game version">v1.54</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
@@ -4556,9 +4556,9 @@ function hud(force){
   if(!S)return;
   const P=S.P,k=[S.mode,P.mag[P.cur],P.hp,P.armor,!!S.drive,S.drive?R(S.drive.hp):0,P.cur,P.ammo.smg,P.ammo.shotgun,P.own.smg,P.own.shotgun,S.wave,S.score,S.cash,JSON.stringify(P.lv),JSON.stringify(P.ammo),JSON.stringify(P.own)].join();
   if(!force&&k===hudKey)return;hudKey=k;
-  $('hpf').style.width=P.hp+'%';$('hpn').textContent=P.hp;
+  $('hpf').style.width=Math.max(0,Math.min(100,P.hp))+'%';$('hpn').textContent=P.hp;
   {const u=portraitImg(S.char);if($('ptI').getAttribute('src')!==u)$('ptI').src=u;$('pt').classList.toggle('low',P.hp<=30)}
-  $('arf').style.width=P.armor+'%';$('arn').textContent=P.armor;
+  $('arf').style.width=Math.max(0,Math.min(100,P.armor))+'%';$('arn').textContent=P.armor;
   $('cs').textContent='$'+S.cash;
   $('wv').textContent=S.mode==='endless'?S.wave:`${S.wave}/${WIN_WAVE}`;$('sc').textContent=S.score;
   if(S.score>REC.best[S.diff]&&!cheatRun()){REC.best[S.diff]=S.score;saveRec()}
@@ -4919,7 +4919,8 @@ function loop(now){
   if(banT>0){banT-=dt;$('ban').style.opacity=clamp(banT,0,1)}
   $('ban').style.visibility=$('evt').style.visibility=state==='play'?'visible':'hidden';
   render();hud();useBtn();bossBar();
-  const pzh=state!=='play';if($('pz').hidden!==pzh){$('pz').hidden=pzh;$('shb').hidden=pzh;$('chb').hidden=pzh;$('abl').hidden=pzh||!S||!S.AB;$('pt').hidden=pzh;$('rld').hidden=pzh;$('achb').hidden=pzh;$('wpn').hidden=pzh}
+  const pzh=state!=='play';if($('pz').hidden!==pzh){$('pz').hidden=pzh;$('shb').hidden=pzh;$('chb').hidden=pzh;$('abl').hidden=pzh||!S||!S.AB;$('pt').hidden=pzh;$('achb').hidden=pzh;$('wpn').hidden=pzh}
+  {const rh=pzh||!!(S&&S.drive);if($('rld').hidden!==rh)$('rld').hidden=rh}
   requestAnimationFrame(loop);
 }
 
