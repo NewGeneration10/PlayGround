@@ -250,7 +250,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Undead</h2>
         <p class="tag">Kill the hordes. Survive the silent world.</p>
-        <p class="ver" aria-label="Game version">v1.51</p>
+        <p class="ver" aria-label="Game version">v1.52</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
@@ -2031,10 +2031,10 @@ const VEH={
  van:{name:'Riot Van',price:5000,res:.5,L:8,cr:6.8,maxV:135,acc:1,ram:2.2,desc:'Armored van with a push bar and light bar. Takes half the damage of a car and ploughs through the horde'},
  apc:{name:'APC',price:12000,res:.3,L:8.5,cr:7.5,maxV:110,acc:.85,ram:1.8,turret:'mg',desc:'Eight-wheeled armored carrier. Left stick drives, right stick aims and fires its twin machine guns'},
  gun:{name:'Gun Truck',price:9000,res:.45,L:8,cr:6.8,maxV:125,acc:.9,ram:1.6,turret:'hmg',toff:-6,seats:2,desc:'Patrol truck with a heavy machine gun on the back. Two seats: one drives, one shoots. X or the seat button changes seats'},
- cruiser:{name:'Police Cruiser',price:4000,res:.7,L:7,cr:6.5,maxV:165,acc:1.15,ram:1.6,siren:'police',col:'#1b2130',desc:'Fast patrol car with a working siren. Siren button or G: nearby zombies head for the car, even after you step out'},
- ambulance:{name:'Ambulance',price:6000,res:.6,L:8,cr:7,maxV:135,acc:.95,ram:1.8,siren:'ems',doors:1,col:'#f2f0ea',desc:'Siren button or G lures nearby zombies. Back doors button or T drops medkits and armor behind it'},
- missile:{name:'Missile Launcher Truck',price:22000,res:.35,L:8.5,cr:7.5,maxV:115,acc:.85,ram:1.6,turret:'missile',toff:-5,col:'#55623a',desc:'Locks onto the biggest crowd. Fire button, G, Space or click sends 4 homing missiles, then reloads'},
- tank:{name:'Tank',price:18000,res:.18,L:9.5,cr:8.5,maxV:72,acc:.6,ram:3,track:1,turret:'cannon',desc:'Modern battle tank. Left stick drives, right stick turns the turret and fires the main gun'},
+ cruiser:{name:'Police Cruiser',price:2800,res:.7,L:7,cr:6.5,maxV:165,acc:1.15,ram:1.6,siren:'police',col:'#1b2130',desc:'Fast patrol car with a working siren. Siren button or G: nearby zombies head for the car, even after you step out'},
+ ambulance:{name:'Ambulance',price:2800,res:.6,L:8,cr:7,maxV:135,acc:.95,ram:1.8,siren:'ems',doors:1,col:'#f2f0ea',desc:'Siren button or G lures nearby zombies. Back doors button or T drops medkits and armor behind it'},
+ missile:{name:'Missile Launcher Truck',price:20000,res:.35,L:8.5,cr:7.5,maxV:115,acc:.85,ram:1.6,turret:'missile',toff:-5,col:'#55623a',desc:'Locks onto the biggest crowd. Fire button, G, Space or click sends 4 homing missiles, then reloads'},
+ tank:{name:'Tank',price:15000,res:.18,L:9.5,cr:8.5,maxV:72,acc:.6,ram:3,track:1,turret:'cannon',desc:'Modern battle tank. Left stick drives, right stick turns the turret and fires the main gun'},
  stank:{name:'Super Tank',price:35000,res:.07,L:11,cr:10,maxV:64,acc:.55,ram:4,track:1,turret:'super',col:'#4a4f56',desc:'Heavy assault tank: the horde barely scratches it, and its huge cannon levels whole crowds'},
 };
 /* ---------- sirens, missile truck, sentry guns and supply drops ---------- */
@@ -2067,7 +2067,7 @@ function vehTick(dt){
   for(const b of S.BOOMS)b.t+=dt;
   missileTick(dt);sentryTick(dt);dropTick(dt);placeTick();
 }
-function sirenToggle(){const c=S&&S.drive;if(state!=='play'||!c||!c.sirenT||c.wreck)return;c.sOn=c.sOn?0:1;snd('click');
+function sirenToggle(){const c=S&&S.drive;if(state!=='play'||!c||!c.sirenT||c.wreck)return;c.sOn=c.sOn?0:1;snd('click');if(c.sOn&&S.drive===c&&!c.ai)feat('siren');
   evMsg(c.sOn?`Siren on · nearby zombies are drawn to the ${c.vname.toLowerCase()}`:'Siren off · the zombies lose interest','#9cc4ff');hud(true)}
 function vehAct(n){const c=S&&S.drive;if(state!=='play'||!c||c.wreck)return;
   if(n===2){ambDoors();return}
@@ -2184,7 +2184,7 @@ function dropTick(dt){if(S.dropT>0){S.dropT-=dt;if(S.dropT<=0&&!S.ended)crateDro
     if(d.st==='land'){d.lt+=dt;const P=S.P;if(Math.hypot(P.x-d.x,P.y-d.y)<(S.drive?20:13)){d.o+=dt;if(d.o>=.7)openDrop(d)}else d.o=Math.max(0,d.o-dt*2);continue}
     d.ot+=dt;if(d.ot>10)S.DROP.splice(i,1)}
 }
-function openDrop(d){d.st='open';d.ot=0;snd('crate');snd('pick');const P=S.P;
+function openDrop(d){d.st='open';d.ot=0;feat('supply');snd('crate');snd('pick');const P=S.P;
   const guns=Object.keys(P.own).filter(g=>P.own[g]&&GUNS[g]&&!INF(g)&&PICK[g]),pool=guns.length?guns:['smg','shotgun'];
   const items=['hp','hp','armor',...[0,1,2].map(()=>pool[Math.floor(Math.random()*pool.length)])];
   items.forEach((type,k)=>{const a=k/items.length*6.283+rnd(-.2,.2);let x=d.x+Math.cos(a)*12,y=d.y+Math.sin(a)*9;if(!freeSpot(x,y,1)){x=d.x;y=d.y+6}S.PK.push({x,y,type,t:30})});
@@ -2376,9 +2376,9 @@ const SUPPORT=[
  {id:'strike',name:'Airstrike',price:1500,desc:'A jet bombs a line through the nearest crowd'},
  {id:'bomber',name:'Bomber run',price:2500,desc:'A heavy bomber crosses the whole map and carpet-bombs a line through the biggest crowd'},
  {id:'gunship',name:'Helicopter gunship',price:4000,desc:'Flies in, circles you and shreds zombies for 4 waves, then flies home'},
- {id:'swat',name:'SWAT team',price:3000,desc:'A helicopter drops 7 SWAT officers who fight beside you. Fallen allies stay dead'},
- {id:'army',name:'Army squad',price:3000,desc:'A helicopter drops 7 soldiers who fight beside you. Fallen allies stay dead'},
- {id:'nuke',name:'Nuke',price:250000,desc:'Wipes out everything and ends the shift in victory'},
+ {id:'swat',name:'SWAT team',price:1500,desc:'A helicopter drops 7 SWAT officers who fight beside you. Fallen allies stay dead'},
+ {id:'army',name:'Army squad',price:1500,desc:'A helicopter drops 7 soldiers who fight beside you. Fallen allies stay dead'},
+ {id:'nuke',name:'Nuke',price:400000,desc:'Wipes out everything and ends the shift in victory'},
 ];
 const GEAR=[{id:'grenade',price:600,n:5,desc:'Throw where you aim. Blows up where it lands'},{id:'molotov',price:800,n:5,desc:'Throw where you aim. Shatters into a patch of fire'},
  {id:'smoke',price:500,n:5,desc:'A thick cloud for 12s: zombies inside lose track of you and stumble around slowly'},
@@ -2509,7 +2509,7 @@ const SHOP_=[
   {id:'med',cat:'Healing',name:'Medkit',desc:'+30 health',cost:()=>30,ok:P=>P.hp<100,no:'Health is full',buy:P=>{P.hp=Math.min(100,P.hp+30)}},
   {id:'surgery',cat:'Healing',name:'Field surgery',desc:'Back to full health',cost:()=>70,ok:P=>P.hp<100,no:'Health is full',buy:P=>{P.hp=100}},
   {id:'vest',cat:'Healing',name:'Body armor',desc:'+50 armor',cost:()=>45,ok:P=>P.armor<100,no:'Armor is full',buy:P=>{P.armor=Math.min(100,P.armor+50)}},
-  {id:'sentry',cat:'Equipment',name:'Sentry gun',desc:P=>`Automatic turret, ${SENT_AMMO} rounds. Deploy it with the Deploy button or Y · you carry ${P.sentry||0} of ${SENT_CARRY}`,cost:()=>350,ok:P=>(P.sentry||0)<SENT_CARRY,no:`You carry the most you can (${SENT_CARRY})`,buy:P=>{P.sentry=(P.sentry||0)+1}},
+  {id:'sentry',cat:'Equipment',name:'Sentry gun',desc:P=>`Automatic turret, ${SENT_AMMO} rounds. Deploy it with the Deploy button or Y · you carry ${P.sentry||0} of ${SENT_CARRY}`,cost:()=>1000,ok:P=>(P.sentry||0)<SENT_CARRY,no:`You carry the most you can (${SENT_CARRY})`,buy:P=>{P.sentry=(P.sentry||0)+1}},
   {id:'supply',cat:'Equipment',name:'Supply drop',desc:'A crate of medkits, armor and ammo parachutes down near you',cost:()=>250,ok:()=>!(S.SCD.supply>0)&&S.DROP.filter(d=>d.st!=='open').length<2,no:()=>S.SCD.supply>0?`Next drop in ${Math.ceil(S.SCD.supply)}s`:'Open the crates already down first',buy:()=>{S.SCD.supply=60;crateDrop()}},
   ...ARMORY.map(({id})=>({id:'ammo_'+id,cat:'Special weapon ammo',name:GUNS[id].name+' ammo',desc:`+${AMMO_BUY[id][0]} ${AMMO_BUY[id][2]}`,cost:()=>AMMO_BUY[id][1],ok:P=>P.own[id],no:'Buy it in the Armory first',buy:P=>{P.ammo[id]+=AMMO_BUY[id][0]}})),
 ];
@@ -2582,10 +2582,10 @@ function buyArmory(id){
   if(!free&&bank()<price){snd('click');return}
   if(!free)REC.spent=(+REC.spent||0)+price;
   if(a)REC.arsenal[id]=1;else if(g)REC.gear[id]=(REC.gear[id]||0)+g.n;else if(v)REC.garage[id]=1;
-  saveRec();snd('pick');
+  saveRec();snd('pick');if(a||v)checkAch();
   if(S&&!S.ended&&!S.demo){grantArsenal(S.P);if(a)swap(id);
     if(v){const c=spawnVehicle(id,S.P.x,S.P.y);if(c){vsCount();if(again)S.SCD[id]=VEHCD}evMsg(c?`${v.name} delivered nearby`:`${v.name} will be waiting next shift`,'#b6e35a')}
-    if(u){if(id!=='nuke'){S.SCD[cdKey(id)]=SUPCD[id];if(id!=='strike')vsCount()}if(id==='strike')airstrike();else if(id==='bomber')bomberRun();else if(id==='gunship'){heliCall('gun');evMsg('Gunship inbound','#9cc4ff')}else if(id==='nuke')nukeStart();else{heliCall('drop',id);evMsg(`${id==='swat'?'SWAT team':'Army squad'} inbound`,'#9cc4ff')}
+    if(u){if(id==='strike'||id==='bomber')feat(id);if(id!=='nuke'){S.SCD[cdKey(id)]=SUPCD[id];if(id!=='strike')vsCount()}if(id==='strike')airstrike();else if(id==='bomber')bomberRun();else if(id==='gunship'){heliCall('gun');evMsg('Gunship inbound','#9cc4ff')}else if(id==='nuke')nukeStart();else{heliCall('drop',id);evMsg(`${id==='swat'?'SWAT team':'Army squad'} inbound`,'#9cc4ff')}
       if(state==='shop')closeShop()}
     saveRun();hud(true)}
   if(state==='shop')renderShop();if(view==='armory'&&state==='title')renderArmory();syncMenu();
@@ -2596,11 +2596,11 @@ function renderArmory(){$('armBank').textContent='$'+fmtN(bank());$('armList').i
 /* ---------- state ---------- */
 let mapId=0,S,state='title',muted=false,shakeOn=true,diff='normal',view='main',last=0,t=0,camX=160,camY=110,shake=0,banT=0;
 const DIFF={
-  easy:{label:'Easy',cash:1,n:.75,hp:.75,spd:.85,dmg:.6,desc:'Fewer, slower, softer zombies. Boss every 15 waves. Cash x1.',
+  easy:{label:'Easy',cash:1.5,n:.75,hp:.75,spd:.85,dmg:.6,desc:'Fewer, slower, softer zombies. Boss every 15 waves. Cash x1.5.',
     boss:{every:15,hp:.85,dmg:.85,spd:.9,cd:[7,10],wind:.95,rush:2,enrage:0}},
-  normal:{label:'Normal',cash:1.5,n:1,hp:1,spd:1,dmg:1,desc:'Boss every 10 waves. Cash x1.5.',
+  normal:{label:'Normal',cash:2.25,n:1,hp:1,spd:1,dmg:1,desc:'Boss every 10 waves. Cash x2.25.',
     boss:{every:10,hp:1.15,dmg:1,spd:1,cd:[4.5,6.5],wind:.75,rush:2.4,enrage:.35}},
-  hard:{label:'Hard',cash:2.25,n:1.3,hp:1.25,spd:1.15,dmg:1.4,desc:'More of them, faster, and they bite harder. Boss every 5 waves. Cash x2.25.',
+  hard:{label:'Hard',cash:3.25,n:1.3,hp:1.25,spd:1.15,dmg:1.4,desc:'More of them, faster, and they bite harder. Boss every 5 waves. Cash x3.25.',
     boss:{every:5,hp:1.35,dmg:1.2,spd:1.1,cd:[2.6,4],wind:.55,rush:2.8,enrage:.55}},
 };
 const freshRec=()=>({best:{easy:0,normal:0,hard:0},wave:{easy:0,normal:0,hard:0},kills:0,games:0});
@@ -2710,8 +2710,21 @@ for(const m of MAPS){const n=MAPACH[m.id]||[m.name+' Survivor',m.name+' Veteran'
  ACH.push({id:'gunsbasic',cat:'gun',list:basic,k:basic.length,n:'Full Rack',d:`Unlock every basic gun (${basic.map(g=>GUNS[g].name).join(', ')}).`},
   {id:'gunsmelee',cat:'gun',list:melee,k:melee.length,n:'Up Close',d:`Unlock every melee weapon (${melee.map(g=>GUNS[g].name).join(', ')}).`},
   {id:'gunsheavy',cat:'gun',list:heavy,k:heavy.length,n:'Heavy Hitter',d:`Unlock every heavy weapon, Armory specials included (${heavy.map(g=>GUNS[g].name).join(', ')}).`})}
-const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'},special:{label:'Special',unit:'nukes'},final:{label:'Final boss',unit:'wins'},collect:{label:'Collection',unit:'characters'},map:{label:'Maps',unit:''},gun:{label:'Weapons',unit:''}};
-const ACHEACH=c=>c==='bmode'||c==='final'||c==='map'||c==='gun';
+// feats: one-off achievements for things you buy or do
+const SHOPGUNS=()=>SHOP.filter(i=>i.id.startsWith('gun_')).map(i=>i.id);
+const STORE_ALL=()=>[...SHOPGUNS().map(i=>'s:'+i),...ARMORY.map(a=>'a:'+a.id),...Object.keys(VEH).map(v=>'v:'+v),'f:sentry'];
+const storeHas=k=>{const[t,id]=k.split(':');return t==='s'?!!(REC.shopGuns||{})[id]:t==='a'?!!(REC.arsenal||{})[id]:t==='v'?!!(REC.garage||{})[id]:!!(REC.feats||{})[id]};
+function feat(id){if(!ACTIVE||cheatRun()||(S&&S.CH&&S.CH.on))return;REC.feats=REC.feats||{};if(REC.feats[id])return;REC.feats[id]=Date.now();checkAch()}
+ACH.push(
+ {id:'ft_tank',cat:'fun',fv:()=>REC.garage&&(REC.garage.tank||REC.garage.stank)?1:0,k:1,n:'FEEL MY WRATH',d:'Own a tank. Parallel parking is now optional.'},
+ {id:'ft_guns',cat:'fun',fv:()=>SHOPGUNS().filter(i=>(REC.shopGuns||{})[i]).length,k:0,n:'Weapon Collector',d:'Own every gun sold in the shop at least once. Your gun cabinet needs a gun cabinet.'},
+ {id:'ft_all',cat:'fun',fv:()=>STORE_ALL().filter(storeHas).length,k:0,n:'The Store Is Closed',d:'Buy every shop gun, every Armory special weapon, every vehicle and a sentry gun. The cashier has gone home to cry.'},
+ {id:'ft_strike',cat:'fun',fv:()=>REC.feats&&REC.feats.strike?1:0,k:1,n:'Danger Close',d:'Call in an airstrike. Return to sender, express delivery.'},
+ {id:'ft_bomber',cat:'fun',fv:()=>REC.feats&&REC.feats.bomber?1:0,k:1,n:'Carpet Cleaning',d:'Call in a bomber run. The rug really tied the street together.'},
+ {id:'ft_supply',cat:'fun',fv:()=>REC.feats&&REC.feats.supply?1:0,k:1,n:'Signature Not Required',d:'Open a supply drop. It even came with bubble wrap.'},
+ {id:'ft_siren',cat:'fun',fv:()=>REC.feats&&REC.feats.siren?1:0,k:1,n:'Look Over There!',d:'Turn on the siren of a police cruiser or an ambulance. Weee-ooo, dinner is served.'});
+const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'},special:{label:'Special',unit:'nukes'},final:{label:'Final boss',unit:'wins'},collect:{label:'Collection',unit:'characters'},map:{label:'Maps',unit:''},gun:{label:'Weapons',unit:''},fun:{label:'Feats',unit:''}};
+const ACHEACH=c=>c==='bmode'||c==='final'||c==='map'||c==='gun'||c==='fun';
 const fmtN=n=>Number(n).toLocaleString('en-US');
 // lifetime counts: every finished shift, plus the shift being played (or saved) right now, which will count when it ends
 const cheatRun=()=>!!(S&&!S.ended&&!S.demo&&S.CH&&S.CH.on);
@@ -2719,13 +2732,14 @@ const liveRun=()=>cheatRun()?null:S&&!S.ended&&!S.demo?{kills:S.kills,bosses:S.b
 function lifeKills(){const r=liveRun();return(+REC.kills||0)+(r?r.kills||0:0)}
 function lifeBosses(){const r=liveRun();return(+REC.bosses||0)+(r?r.bosses||0:0)}
 function modeBosses(d){const r=liveRun();return((REC.modeBosses||{})[d]||0)+(r&&r.diff===d?r.bosses||0:0)}
-const achVal=a=>a.cat==='kills'?lifeKills():a.cat==='boss'?lifeBosses():a.cat==='special'?(+REC.nukes||0):a.cat==='final'?((REC.finals||{})[a.diff]||0):a.cat==='collect'?ALLCH.filter(c=>charOwned(c.id)).length:a.cat==='map'?mapVal(a):a.cat==='gun'?a.list.filter(gunVal).length:modeBosses(a.diff);
+const achVal=a=>a.cat==='fun'?a.fv():a.cat==='kills'?lifeKills():a.cat==='boss'?lifeBosses():a.cat==='special'?(+REC.nukes||0):a.cat==='final'?((REC.finals||{})[a.diff]||0):a.cat==='collect'?ALLCH.filter(c=>charOwned(c.id)).length:a.cat==='map'?mapVal(a):a.cat==='gun'?a.list.filter(gunVal).length:modeBosses(a.diff);
 function mapVal(a){const b=(REC.mapBest||{})[a.map]||{t:0,w:0},r=liveRun(),on=r&&MAPS[r.map]?.id===a.map;return a.kind==='t'?Math.max(b.t,on?r.time||0:0):Math.max(b.w,on?r.wave||0:0)}
 function gunVal(g){const r=liveRun();return(REC.gunsGot||{})[g]||(g==='axe'&&(REC.gunsGot||{}).chainsaw)||(r&&r.own&&r.own[g])?1:0}
 const fmtT=s=>`${Math.floor(s/60)}m ${String(Math.floor(s%60)).padStart(2,'0')}s`;
 const nextAch=(cat='kills')=>ACH.find(a=>a.cat===cat&&!(REC.ach&&REC.ach[a.id]));
 const ACHQ=[];let achShowing=0;
 function checkAch(quiet){
+  for(const a of ACH)if(a.cat==='fun'&&!a.k)a.k=a.id==='ft_guns'?SHOPGUNS().length:STORE_ALL().length;
   if(!ACTIVE||REC.cheat||cheatRun())return[];REC.ach=REC.ach||{};const got=[];
   for(const a of ACH)if(!REC.ach[a.id]&&achVal(a)>=a.k){REC.ach[a.id]=Date.now();got.push(a)}
   if(got.length){if(S&&!S.ended)saveRun();else writeSlot(REC);if(!quiet)for(const a of got)ACHQ.push(a);achPump();syncAchLbl()}
@@ -2734,7 +2748,7 @@ function checkAch(quiet){
 const trophySVG=(c='#f5c542',d='#b88a1c')=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="${c}" d="M3 1h6v1h2v3h-1v1H9v1H8v1H7v1h1v1h1v1H3v-1h1V9h1V8H4V7H3V6H2V5H1V2h2zM2 3v1h1V3zm8 0H9v1h1z"/><path fill="${d}" d="M7 2h1v4H7zM5 9h2v1H5z"/><path fill="#fff6c8" d="M4 2h1v2H4z"/></svg>`;
 // boss achievements get a skull badge in place of the trophy
 const skullSVG=(c='#e8d9ff',d='#6a4580')=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="${c}" d="M3 1h6v1h1v1h1v4h-1v1H9v2H8v1H4v-1H3V8H2V7H1V3h1V2h1z"/><path fill="${d}" d="M3 4h2v2H3zM7 4h2v2H7zM5 7h2v1H5zM4 9h1v1H4zM6 9h1v1H6z"/><path fill="#ff3b2f" d="M4 5h1v1H4zM8 5h1v1H8z"/></svg>`;
-const badge=a=>a.cat==='kills'?trophySVG():a.cat==='special'?trophySVG('#ff7a3a','#a0401a'):a.cat==='final'?trophySVG('#ffe27a','#c0392b'):a.cat==='collect'?trophySVG('#d8a0ff','#6a3a9a'):a.cat==='map'?trophySVG('#7fd0ff','#2f6aa8'):a.cat==='gun'?trophySVG('#c8f070','#4a7a20'):skullSVG();
+const badge=a=>a.cat==='kills'?trophySVG():a.cat==='special'?trophySVG('#ff7a3a','#a0401a'):a.cat==='final'?trophySVG('#ffe27a','#c0392b'):a.cat==='collect'?trophySVG('#d8a0ff','#6a3a9a'):a.cat==='map'?trophySVG('#7fd0ff','#2f6aa8'):a.cat==='gun'?trophySVG('#c8f070','#4a7a20'):a.cat==='fun'?trophySVG('#ff8ad8','#a02a7a'):skullSVG();
 function achPump(){
   if(achShowing||!ACHQ.length)return;const a=ACHQ.shift(),el=document.getElementById('achPop');if(!el)return;
   achShowing=1;const nx=ACHEACH(a.cat)?null:nextAch(a.cat);
@@ -2765,7 +2779,7 @@ function renderAch(head,list){
   $(list).innerHTML=Object.entries(ACHCAT).map(([cat,c])=>{
     const nx=nextAch(cat);
     return `<h4 class="acth">${c.label}</h4>`+ACH.filter(a=>a.cat===cat).map(a=>{const t=REC.ach[a.id],isN=!ACHEACH(cat)&&nx&&a.id===nx.id,v=achVal(a);
-      return `<div class="ac${t?' got':''}${isN?' next':''}">${badge(a)}<div><b>${a.n}</b><span>${a.d}</span><em>${t?'Unlocked '+fmtDate(t):cat==='map'?(a.kind==='t'?`Best ${fmtT(v)} / ${fmtT(a.k)}`:`Best wave ${v} / ${a.k}`):cat==='gun'?`${v} / ${a.k} unlocked`:cat==='bmode'||cat==='final'?`Not yet on ${DIFF[a.diff].label}`:isN?`${fmtN(v)} / ${fmtN(a.k)} ${c.unit}`:`Needs ${fmtN(a.k)} ${c.unit}`}</em></div></div>`}).join('')}).join('');
+      return `<div class="ac${t?' got':''}${isN?' next':''}">${badge(a)}<div><b>${a.n}</b><span>${a.d}</span><em>${t?'Unlocked '+fmtDate(t):cat==='map'?(a.kind==='t'?`Best ${fmtT(v)} / ${fmtT(a.k)}`:`Best wave ${v} / ${a.k}`):cat==='fun'?(a.k>1?`${v} / ${a.k} so far`:'Not yet'):cat==='gun'?`${v} / ${a.k} unlocked`:cat==='bmode'||cat==='final'?`Not yet on ${DIFF[a.diff].label}`:isN?`${fmtN(v)} / ${fmtN(a.k)} ${c.unit}`:`Needs ${fmtN(a.k)} ${c.unit}`}</em></div></div>`}).join('')}).join('');
 }
 checkAch();
 function markCheat(why){if(!ACTIVE||REC.cheat)return;REC.cheat=why||'cheats were used';writeSlot(REC)}
@@ -4568,6 +4582,7 @@ function openAch(){
 }
 function closeAch(){if(state!=='ach')return;if(achFrom==='pause'){state='pause';show('ovPause');focusFirst($('ovPause'))}else{state='play';show(null);au()}}
 function renderShop(focusId){
+  if(S&&S.P&&ACTIVE&&!cheatRun()&&!(S.CH&&S.CH.on)){REC.shopGuns=REC.shopGuns||{};let nw=0;for(const it of SHOP)if(it.id.startsWith('gun_')){const g={gun_sg:'shotgun'}[it.id]||it.id.slice(4);if(S.P.own[g]&&!REC.shopGuns[it.id]){REC.shopGuns[it.id]=1;nw=1}}if(nw)checkAch()}
   const P=S.P,cats=[...new Set(SHOP.map(i=>i.cat))];
   $('shopCash').textContent='$'+S.cash;$('shopBank').textContent='$'+fmtN(bank());
   $('shopList').innerHTML=cats.map(c=>`<h4>${c}</h4><div class="sg">`+SHOP.filter(i=>i.cat===c).map(i=>{
@@ -4581,6 +4596,7 @@ function buy(id){
   const it=SHOP.find(i=>i.id===id),P=S.P;if(!it||!it.ok(P))return;
   const c=it.cost(P);if(S.cash<c){snd('click');return}
   S.cash-=c;const a0={...P.ammo},h0=P.hp;it.buy(P);
+  if(ACTIVE&&!cheatRun()&&!(S.CH&&S.CH.on)){if(id.startsWith('gun_')){REC.shopGuns=REC.shopGuns||{};REC.shopGuns[id]=1;checkAch()}if(id==='sentry')feat('sentry')}
   if(CM.ammo)for(const g in P.ammo)if(P.ammo[g]>a0[g])P.ammo[g]=a0[g]+Math.round((P.ammo[g]-a0[g])*CM.ammo);
   if(CM.heal&&P.hp>h0)P.hp=Math.min(100,h0+Math.round((P.hp-h0)*CM.heal));
   snd('pick');hud(true);renderShop(id);saveRun();
