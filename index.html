@@ -250,7 +250,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Undead</h2>
         <p class="tag">Kill the hordes. Survive the silent world.</p>
-        <p class="ver" aria-label="Game version">v1.52</p>
+        <p class="ver" aria-label="Game version">v1.53</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
@@ -4621,10 +4621,10 @@ function chWhySup(id){if(id==='nuke')return '';if(vsWhy())return vsWhy();
   if((id==='swat'||id==='army')&&S.AL.length>21)return 'Your squad is full (28 max)';return ''}
 function renderCheat(focus){
   const C=S.CH,on=!!C.on;
-  $('chHead').innerHTML=on?`<b>Achievements are paused for this shift.</b> Kills, cash and records from it won't be saved. Vehicles and helicopters: ${vsWhy()||`${VLIMIT-S.VS.n} more before a ${VCOOL}s cooldown`}.`:
-    `Turning cheats on <b>pauses achievements for this shift only</b>. Kills, cash and records from this shift won't be saved, and Armory items taken for free last only this shift. Your saved progress and achievements are safe.`;
+  $('chHead').innerHTML=on?`<b>Achievements are paused for this session (you would have to start a new game to disable cheats).</b> Kills, cash and records from it won't be saved. Vehicles and helicopters: ${vsWhy()||`${VLIMIT-S.VS.n} more before a ${VCOOL}s cooldown`}.`:
+    `Turning cheats on <b>pauses achievements for this session only (you would have to start a new game to disable cheats)</b>. Kills, cash and records from this session won't be saved, and Armory items taken for free last only this session. Your saved progress and achievements are safe.`;
   const b=(id,name,desc,o={})=>`<button class="si${o.on?' on':''}" data-ch="${id}" ${o.dis?'disabled':''}><b>${o.icon&&ICONURL[o.icon]?`<img src="${ICONURL[o.icon]}" alt="">`:''}${name}</b><em>${o.on?'ON':o.tag||''}</em><span>${desc}</span></button>`;
-  if(!on){$('chList').innerHTML=`<div class="sg">${b('enable','Turn on cheats','Pauses achievements for this shift only')}</div>`;return}
+  if(!on){$('chList').innerHTML=`<div class="sg">${b('enable','Turn on cheats','Pauses achievements for this session only (you would have to start a new game to disable cheats)')}</div>`;return}
   const sec=(t,x)=>`<h4>${t}</h4><div class="sg">${x.join('')}</div>`;
   const wxNow=C.wx==null?'def':(CHWX.find(w=>w[2]===C.wx)||[])[0];
   $('chList').innerHTML=
