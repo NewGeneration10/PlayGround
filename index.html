@@ -239,7 +239,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Dead</h2>
         <p class="tag">Night shift. One street. Too many dead.</p>
-        <p class="ver" aria-label="Game version">v1.44</p>
+        <p class="ver" aria-label="Game version">v1.45</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
@@ -597,8 +597,24 @@ const ABICON={};
 }
 const CHSPR={survivor:SPR.player};
 function sideWalk(rows,l,k){const f1=rows.slice(),f2=rows.slice();f1[8]=`.${l}${l}..${l}${l}.`;f1[9]=`${k}${k}....${k}${k}`;f2[8]=`...${l}${l}...`;f2[9]=`..${k}${k}${k}...`;return[rows,f1,f2]}
+// back and side views worked out from a front view: hair or helmet over the face from behind,
+// a narrower body with the face on one side from the side
+function autoDirs(rows,pal,det){
+  const top=r=>{const n={};for(const ch of r)if(ch!=='.')n[ch]=(n[ch]||0)+1;return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||'.'};
+  const hc=top(rows[1]),B=rows.slice(),S=[];
+  B[2]=rows[2].replace(/[^.]/g,hc);
+  B[3]=pal.s&&rows[3].includes('s')?rows[3].replace(/[^.]/g,'s'):rows[3].replace(/[^.]/g,hc);
+  for(let r=0;r<4;r++)S[r]=B[r].slice(0,4)+rows[r].slice(4,8);
+  for(let r=4;r<8;r++){let q='..'+rows[r].slice(2,6)+'..';if((r===5||r===6)&&rows[r][0]!=='.')q='.'+rows[r][0]+q.slice(2);S[r]=q}
+  const l=rows[8].replace(/\./g,'')[0]||'p',k=rows[9].replace(/\./g,'')[0]||'k';S[8]=`..${l}${l}${l}${l}..`;S[9]=`..${k}${k}${k}${k}..`;
+  const eye=(det||[]).find(d=>d[1]>=4&&d[1]<=6&&d[0]>=6);
+  return{B,S,l,k,dS:eye&&rows[2].slice(4,7).includes('s')?[[11,5,eye[2]]]:[]}}
+function addDirs(sp,c){
+  if(c.rowsB){const l=c.rowsS[8].replace(/\./g,'')[0],k=c.rowsS[9].replace(/\./g,'')[0];sp.dirs={b:sheet(walk(c.rowsB,'.kk.....','.....kk.'),c.pal,c.detB||[]),s:sheet(sideWalk(c.rowsS,l,k),c.pal,c.detS||[])};return}
+  const a=autoDirs(c.rows,c.pal,c.det);sp.dirs={b:sheet(walk(a.B,'.kk.....','.....kk.'),c.pal,[]),s:sheet(sideWalk(a.S,a.l,a.k),c.pal,a.dS)}}
+addDirs(SPR.player,{rows:humanRows,pal:{h:'#3b2416',s:'#e3a982',j:'#d9822b',J:'#8f4f1c',p:'#2f3b52',k:'#16141a'},det:[[8,5,0x2a1a14+1],[11,5,0x2a1a14+1]]});
 for(const c of ALLCH)if(c.id!=='survivor'){CHSPR[c.id]=sheet(walk(c.rows,'.kk.....','.....kk.'),c.pal,c.det);
-  if(c.rowsB){const l=c.rowsS[8].replace(/\./g,'')[0],k=c.rowsS[9].replace(/\./g,'')[0];CHSPR[c.id].dirs={b:sheet(walk(c.rowsB,'.kk.....','.....kk.'),c.pal,c.detB||[]),s:sheet(sideWalk(c.rowsS,l,k),c.pal,c.detS||[])}}}
+  addDirs(CHSPR[c.id],c)}
 // characters drawn from the front, back or side by where they face
 function dirSheet(sp,a){const d=sp.dirs;if(!d)return sp;const sn=Math.sin(a);return sn>.6?sp:sn<-.6?d.b:d.s}
 const charById=id=>ALLCH.find(c=>c.id===id)||CHARS[0];
