@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Normal mode ends in victory after 200 waves; Endless mode never stops. Twenty maps including a Lunar Base, Abandoned Mall, Underground Bunker, Nuclear Power Plant, Redwood Forest, storm-tossed Cargo Ship, Warehouse, Research Lab, Mountain Observatory and Amusement Park. Normal mode ends at wave 200 with a giant final boss, The Hollow King, on every difficulty, and a victory screen when he falls. Achievements for surviving and reaching wave 25 on every map and for unlocking every weapon; a cheat jumps straight to the final wave. Two boss kinds, seven extra shop guns including an LMG, double barrel, minigun and sniper rifle, crawlers, leapers, acid spitters, bursting bloaters and armored riot zombies join the horde, and a two-seat gun truck lets one drive while the other works the machine gun. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Usual mode ends in victory after 200 waves; Endless mode never stops. Twenty maps including a Lunar Base, Abandoned Mall, Underground Bunker, Nuclear Power Plant, Redwood Forest, storm-tossed Cargo Ship, Warehouse, Research Lab, Mountain Observatory and Amusement Park. Usual mode ends at wave 200 with a giant final boss, The Hollow King, on every difficulty, and a victory screen when he falls. Achievements for surviving and reaching wave 25 on every map and for unlocking every weapon; a cheat jumps straight to the final wave. Two boss kinds, seven extra shop guns including an LMG, double barrel, minigun and sniper rifle, crawlers, leapers, acid retchers, bursting gasbags and armored riot zombies join the horde, and a two-seat gun truck lets one drive while the other works the machine gun. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -116,6 +116,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 .ov{overflow:auto;justify-content:safe center}
 .screen{container-type:inline-size}
+.ov.menu .ver{position:absolute;right:8px;bottom:6px;margin:0;font-size:9px;line-height:1;opacity:.55;letter-spacing:.5px;pointer-events:none}
 .ov.menu{background:radial-gradient(closest-side,rgba(20,4,8,.78),rgba(20,4,8,.3))}
 .ov h2.logo{font-size:clamp(22px,8cqi,60px);text-shadow:4px 4px 0 #6e0d10,7px 7px 0 #000}
 .tag{color:var(--acc)!important}
@@ -229,6 +230,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Dead</h2>
         <p class="tag">Night shift. One street. Too many dead.</p>
+        <p class="ver" aria-label="Game version">v1.40</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
@@ -280,7 +282,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
         <h3>New game</h3>
         <p class="hint" id="newrunMsg"></p>
         <nav class="mlist" aria-label="Choose a mode">
-          <button class="mi go" id="nrNew">Normal mode · 200 waves</button>
+          <button class="mi go" id="nrNew">Usual mode · 200 waves</button>
           <button class="mi go" id="nrEnd">Endless mode</button>
           <button class="mi" id="nrCont">Continue saved game</button>
           <button class="mi back">Back</button>
@@ -2102,7 +2104,7 @@ checkUnlocks();
 /* ---------- kill achievements ---------- */
 const ACH=[
  [10,'Rookie','Ten down. You are getting the hang of the night shift.'],
- [50,'First Blood','Fifty of the dead put back to rest.'],
+ [50,'Blood on the Pavement','Fifty of the dead put back to rest.'],
  [100,'Zombie Hunter','A hundred kills. The street is starting to learn your name.'],
  [250,'Deadeye','250 kills. Every round finds a home.'],
  [500,'Undead Slayer','500 fallen. The horde thins wherever you stand.'],
@@ -2126,7 +2128,7 @@ ACH.push(...[
  [5,'Heavyweight','Five bosses. You stand your ground when the big ones come.'],
  [10,'Titan Breaker','Ten bosses. Walls, cars and bullets: you use them all.'],
  [25,'Nightmare Ender','25 bosses. The worst of the night keeps ending at your feet.'],
- [50,'Kingslayer of the Dead','50 bosses. The horde keeps sending champions. You keep sending them back.'],
+ [50,'Crownbreaker','50 bosses. The horde keeps sending champions. You keep sending them back.'],
  [100,'Grave Breaker','100 bosses. The graveyard is running short of giants.'],
  [250,'Colossus Killer','250 bosses. Size has stopped meaning anything to you.'],
  [500,'Horde Overlord','500 bosses. Every boss on every street knows who rules here.'],
@@ -2137,18 +2139,19 @@ ACH.push(...[
  {id:'bhard',cat:'bmode',diff:'hard',k:1,n:'Against the Odds',d:'Kill a boss on Hard, where the first one comes at wave 5.'},
  {id:'nuked',cat:'special',k:1,n:'Nuked',d:'Call in the nuke and end a shift in victory.'},
  {id:'feasy',cat:'final',diff:'easy',k:1,n:'Crown of Bones',d:'Beat The Hollow King at wave 200 on Easy.'},
- {id:'fnormal',cat:'final',diff:'normal',k:1,n:'Kingslayer',d:'Beat The Hollow King at wave 200 on Normal.'},
+ {id:'fnormal',cat:'final',diff:'normal',k:1,n:'Regicide',d:'Beat The Hollow King at wave 200 on Normal.'},
+ {id:'allchars',cat:'collect',k:-1,n:'Collect much?',d:'Unlock every character, specialists included.'},
  {id:'fhard',cat:'final',diff:'hard',k:1,n:'Last One Standing',d:'Beat The Hollow King at wave 200 on Hard.'},
 );
-const MAP_T=600,MAP_W=25;
+const MAP_T=600,MAP_W=25;ACH.find(a=>a.id==='allchars').k=ALLCH.length;
 const MAPACH={street:['Street Lamp Vigil','Main Street Veteran'],downtown:['Concrete Jungle','Downtown Holdout'],gas:['Full Tank','Last Stop'],industrial:['Overtime','Heavy Industry'],
  motel:['Late Checkout','No Vacancy'],military:['Standing Guard','Last Line'],arctic:['Cold Endurance','Permafrost'],factory:['Rust Belt','Shut Down'],subway:['End of the Line','Third Rail'],
- desert:['Heatstroke','Sandstorm Survivor'],lunar:['Moonwalker','Dark Side'],mall:['Window Shopper','Closing Time'],bunker:['Deep Shelter','Lockdown'],nuclear:['Half-Life','Meltdown'],
+ desert:['Heatstroke','Sandstorm Survivor'],lunar:['Lunar Night Watch','Far Side'],mall:['Window Shopper','Closing Time'],bunker:['Deep Shelter','Lockdown'],nuclear:['Hot Zone Shift','Meltdown'],
  forest:['Among Giants','Deep Woods'],cargo:['Sea Legs','Storm Rider'],warehouse:['Stock Count','Inventory Clear'],lab:['Test Subject','Breach Contained'],observatory:['Stargazer','Summit'],park:['Last Ride','Park Closed']};
 for(const m of MAPS){const n=MAPACH[m.id]||[m.name+' Survivor',m.name+' Veteran'];
   ACH.push({id:'mt_'+m.id,cat:'map',map:m.id,kind:'t',k:MAP_T,n:n[0],d:`Survive ${MAP_T/60} minutes in one shift on ${m.name}.`},{id:'mw_'+m.id,cat:'map',map:m.id,kind:'w',k:MAP_W,n:n[1],d:`Reach wave ${MAP_W} on ${m.name}.`})}
 for(const g in GUNS)if(g!=='pistol')ACH.push({id:'gun_'+g,cat:'gun',gun:g,k:1,n:GUNS[g].name,d:`Unlock the ${GUNS[g].name}: buy it, pick it up or get it from the Armory.`});
-const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'},special:{label:'Special',unit:'nukes'},final:{label:'Final boss',unit:'wins'},map:{label:'Maps',unit:''},gun:{label:'Weapons',unit:''}};
+const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'},special:{label:'Special',unit:'nukes'},final:{label:'Final boss',unit:'wins'},collect:{label:'Collection',unit:'characters'},map:{label:'Maps',unit:''},gun:{label:'Weapons',unit:''}};
 const ACHEACH=c=>c==='bmode'||c==='final'||c==='map'||c==='gun';
 const fmtN=n=>Number(n).toLocaleString('en-US');
 // lifetime counts: every finished shift, plus the shift being played (or saved) right now, which will count when it ends
@@ -2157,7 +2160,7 @@ const liveRun=()=>cheatRun()?null:S&&!S.ended&&!S.demo?{kills:S.kills,bosses:S.b
 function lifeKills(){const r=liveRun();return(+REC.kills||0)+(r?r.kills||0:0)}
 function lifeBosses(){const r=liveRun();return(+REC.bosses||0)+(r?r.bosses||0:0)}
 function modeBosses(d){const r=liveRun();return((REC.modeBosses||{})[d]||0)+(r&&r.diff===d?r.bosses||0:0)}
-const achVal=a=>a.cat==='kills'?lifeKills():a.cat==='boss'?lifeBosses():a.cat==='special'?(+REC.nukes||0):a.cat==='final'?((REC.finals||{})[a.diff]||0):a.cat==='map'?mapVal(a):a.cat==='gun'?gunVal(a.gun):modeBosses(a.diff);
+const achVal=a=>a.cat==='kills'?lifeKills():a.cat==='boss'?lifeBosses():a.cat==='special'?(+REC.nukes||0):a.cat==='final'?((REC.finals||{})[a.diff]||0):a.cat==='collect'?ALLCH.filter(c=>charOwned(c.id)).length:a.cat==='map'?mapVal(a):a.cat==='gun'?gunVal(a.gun):modeBosses(a.diff);
 function mapVal(a){const b=(REC.mapBest||{})[a.map]||{t:0,w:0},r=liveRun(),on=r&&MAPS[r.map]?.id===a.map;return a.kind==='t'?Math.max(b.t,on?r.time||0:0):Math.max(b.w,on?r.wave||0:0)}
 function gunVal(g){const r=liveRun();return(REC.gunsGot||{})[g]||(r&&r.own&&r.own[g])?1:0}
 const fmtT=s=>`${Math.floor(s/60)}m ${String(Math.floor(s%60)).padStart(2,'0')}s`;
@@ -2172,11 +2175,11 @@ function checkAch(quiet){
 const trophySVG=(c='#f5c542',d='#b88a1c')=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="${c}" d="M3 1h6v1h2v3h-1v1H9v1H8v1H7v1h1v1h1v1H3v-1h1V9h1V8H4V7H3V6H2V5H1V2h2zM2 3v1h1V3zm8 0H9v1h1z"/><path fill="${d}" d="M7 2h1v4H7zM5 9h2v1H5z"/><path fill="#fff6c8" d="M4 2h1v2H4z"/></svg>`;
 // boss achievements get a skull badge in place of the trophy
 const skullSVG=(c='#e8d9ff',d='#6a4580')=>`<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="${c}" d="M3 1h6v1h1v1h1v4h-1v1H9v2H8v1H4v-1H3V8H2V7H1V3h1V2h1z"/><path fill="${d}" d="M3 4h2v2H3zM7 4h2v2H7zM5 7h2v1H5zM4 9h1v1H4zM6 9h1v1H6z"/><path fill="#ff3b2f" d="M4 5h1v1H4zM8 5h1v1H8z"/></svg>`;
-const badge=a=>a.cat==='kills'?trophySVG():a.cat==='special'?trophySVG('#ff7a3a','#a0401a'):a.cat==='final'?trophySVG('#ffe27a','#c0392b'):a.cat==='map'?trophySVG('#7fd0ff','#2f6aa8'):a.cat==='gun'?trophySVG('#c8f070','#4a7a20'):skullSVG();
+const badge=a=>a.cat==='kills'?trophySVG():a.cat==='special'?trophySVG('#ff7a3a','#a0401a'):a.cat==='final'?trophySVG('#ffe27a','#c0392b'):a.cat==='collect'?trophySVG('#d8a0ff','#6a3a9a'):a.cat==='map'?trophySVG('#7fd0ff','#2f6aa8'):a.cat==='gun'?trophySVG('#c8f070','#4a7a20'):skullSVG();
 function achPump(){
   if(achShowing||!ACHQ.length)return;const a=ACHQ.shift(),el=document.getElementById('achPop');if(!el)return;
   achShowing=1;const nx=ACHEACH(a.cat)?null:nextAch(a.cat);
-  el.innerHTML=badge(a)+`<div><em>${a.cat==='kills'?'ACHIEVEMENT UNLOCKED':a.cat==='final'?'FINAL BOSS DEFEATED':a.cat==='map'?'MAP ACHIEVEMENT UNLOCKED':a.cat==='gun'?'WEAPON ACHIEVEMENT UNLOCKED':'BOSS ACHIEVEMENT UNLOCKED'}</em><b>${a.n}</b>${a.d}${nx?`<br>Next: ${nx.n} at ${fmtN(nx.k)} ${ACHCAT[a.cat].unit}`:''}</div>`;
+  el.innerHTML=badge(a)+`<div><em>${a.cat==='kills'?'ACHIEVEMENT UNLOCKED':a.cat==='collect'?'ACHIEVEMENT UNLOCKED':a.cat==='final'?'FINAL BOSS DEFEATED':a.cat==='map'?'MAP ACHIEVEMENT UNLOCKED':a.cat==='gun'?'WEAPON ACHIEVEMENT UNLOCKED':'BOSS ACHIEVEMENT UNLOCKED'}</em><b>${a.n}</b>${a.d}${nx?`<br>Next: ${nx.n} at ${fmtN(nx.k)} ${ACHCAT[a.cat].unit}`:''}</div>`;
   el.classList.add('on');try{snd('ach')}catch(e){}
   setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{achShowing=0;achPump()},450)},3600);
 }
@@ -3941,7 +3944,7 @@ function renderCheat(focus){
   $('chList').innerHTML=
     sec('Player',[b('god','God mode','No damage, full health and armor',{on:C.god}),b('ammo','Infinite ammo','Every weapon and throwable never runs dry',{on:C.ammo}),b('cash','Infinite cash','Shop and Armory are free',{on:C.cash}),b('allguns','All weapons','Every gun and throwable, fully loaded')])+
     sec('Zombies',[b('frz','Freeze zombies','They stop where they stand',{on:C.frz}),b('nospawn','Stop spawns','No new zombies or waves',{on:C.nospawn}),b('zs','Zombie speed','Tap to change',{tag:'x'+(C.zs||1)}),
-      b('z_walker','Spawn 10 walkers','Near you'),b('z_runner','Spawn 10 runners','Near you'),b('z_brute','Spawn 5 brutes','Near you'),...['crawler','leaper','spitter','bloater','riot'].map(ty=>b('z_'+ty,'Spawn 5 '+(ty==='riot'?'riot zombies':ty+'s'),'Near you')),b('z_boss','Spawn a boss','Random kind, near you'),...Object.keys(BOSSV).map(v=>b('zb_'+v,'Spawn '+BOSSV[v].names[0],'Boss · near you')),b('kill','Kill all zombies','Clears the street'),b('wave','Next wave','Skip straight to it'),b('final','Final wave',S.mode==='endless'?'Normal mode only':S.wave>=WIN_WAVE?'You are on it':'Jump to wave '+WIN_WAVE+' and face The Hollow King',{dis:S.mode==='endless'||S.wave>=WIN_WAVE,tag:WIN_WAVE})])+
+      b('z_walker','Spawn 10 walkers','Near you'),b('z_runner','Spawn 10 runners','Near you'),b('z_brute','Spawn 5 brutes','Near you'),...['crawler','leaper','spitter','bloater','riot'].map(ty=>b('z_'+ty,'Spawn 5 '+(ty==='riot'?'riot zombies':ty==='spitter'?'retchers':ty==='bloater'?'gasbags':ty+'s'),'Near you')),b('z_boss','Spawn a boss','Random kind, near you'),...Object.keys(BOSSV).map(v=>b('zb_'+v,'Spawn '+BOSSV[v].names[0],'Boss · near you')),b('kill','Kill all zombies','Clears the street'),b('wave','Next wave','Skip straight to it'),b('final','Final wave',S.mode==='endless'?'Usual mode only':S.wave>=WIN_WAVE?'You are on it':'Jump to wave '+WIN_WAVE+' and face The Hollow King',{dis:S.mode==='endless'||S.wave>=WIN_WAVE,tag:WIN_WAVE})])+
     sec('Weather',[...CHWX.map(([id,n])=>b('wx_'+id,n,id==='def'?'Back to this map\'s own weather':'Changes the weather now',{on:wxNow===id})),b('storm','Storm','Heavier weather',{on:C.storm})])+
     sec('Weapons',[b('allguns','Add all weapons to inventory','Every gun and throwable at once, fully loaded',{tag:'ALL'}),...Object.keys(GUNS).filter(g=>g!=='pistol').map(g=>b('g_'+g,GUNS[g].name,S.P.own[g]?'Owned · tap to refill':'Spawn it in your hands',{icon:g}))])+
     sec(`Vehicles · cooldown after ${VLIMIT}`,CHVEH.map(([id,n])=>{const w=chWhyVeh();return b('v_'+id,n,w||'Spawns next to you',{dis:!!w,icon:VEH[id]?id:null})}))+
@@ -4011,7 +4014,7 @@ let NEWUNL=[];
 function endRun(){
   if(!S||S.ended)return;S.ended=true;
   settleRun(runData());
-  NEWUNL=checkUnlocks();saveRec();
+  NEWUNL=checkUnlocks();saveRec();checkAch();
 }
 function focusFirst(el){if(!coarse)el.querySelector('button:not([hidden])')?.focus({preventScroll:true})}
 function menuView(v){
@@ -4022,7 +4025,7 @@ function menuView(v){
   if(v==='achs'){$('achSlot').textContent=ACTIVE?'· slot '+ACTIVE:'';renderAch('achHead','achList')}
   if(v==='slots'){renderSlots();if(!coarse){document.querySelector('#slotList .sl.on .mi, #slotList .mi')?.focus({preventScroll:true});return}}
   if(v==='chars'&&!coarse){$('charList').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}
-  if(v==='newrun'){const r=REC.run;$('nrCont').hidden=!r;$('newrunMsg').textContent=(r?`You have a saved game: ${charById(r.char).name} on ${MAPS[r.map]?.name||'a map'}, ${DIFF[r.diff]?.label||''}, ${r.mode==='endless'?'endless':'normal'} mode, wave ${r.wave}, ${r.kills} kills. Starting a new game ends it, and its kills count toward unlocks. `:'')+`Normal mode ends in victory after wave ${WIN_WAVE}. Endless mode keeps going until you fall.`}
+  if(v==='newrun'){const r=REC.run;$('nrCont').hidden=!r;$('newrunMsg').textContent=(r?`You have a saved game: ${charById(r.char).name} on ${MAPS[r.map]?.name||'a map'}, ${DIFF[r.diff]?.label||''}, ${r.mode==='endless'?'endless':'usual'} mode, wave ${r.wave}, ${r.kills} kills. Starting a new game ends it, and its kills count toward unlocks. `:'')+`Usual mode ends in victory after wave ${WIN_WAVE}. Endless mode keeps going until you fall.`}
   if(v!=='slots')$('slotHint').textContent='Each slot keeps its own kills, characters, records, settings and saved shift.';
   if(v==='maps'){renderMaps();if(!coarse){$('mapList').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}}
   focusFirst(document.querySelector(`#ovStart [data-v="${v}"]`));
@@ -4093,7 +4096,7 @@ function specHTML(){
 function pickChar(id){
   const c=charById(id);
   if(isSpec(c)){if(!ACTIVE){menuView('slots');return}REC.specs=REC.specs||{};
-    if(!REC.specs[c.id]){if((REC.kills||0)<c.kills||bank()<c.price){snd('click');return}REC.spent=(+REC.spent||0)+c.price;REC.specs[c.id]=1}
+    if(!REC.specs[c.id]){if((REC.kills||0)<c.kills||bank()<c.price){snd('click');return}REC.spent=(+REC.spent||0)+c.price;REC.specs[c.id]=1;checkAch()}
     REC.char=c.id;saveRec();snd('pick');syncMenu();renderChars();return}
   if(!(REC.unlocked.includes(c.id)||c.kills===0)){snd('click');return}
   REC.char=c.id;saveRec();snd('pick');syncMenu();renderChars();
@@ -4140,8 +4143,8 @@ const HOW=[
   ['brute','Brute','Soaks bullets, hits hard. Often drops loot.'],
   ['crawler','Crawler','From wave 2. Lost its legs, not its appetite. Low, slow and easy to miss.'],
   ['leaper','Leaper','From wave 4. Lean and quick, it pounces from a few steps away.'],
-  ['spitter','Spitter','From wave 5. Keeps its distance and spits acid that leaves a burning puddle.'],
-  ['bloater','Bloater','From wave 6. Bursts into a toxic cloud when it dies. Kill it from range.'],
+  ['spitter','Retcher','From wave 5. Keeps its distance and spits acid that leaves a burning puddle.'],
+  ['bloater','Gasbag','From wave 6. Bursts into a toxic cloud when it dies. Kill it from range.'],
   ['riot','Riot zombie','From wave 8. Helmet and vest shrug off bullets; explosives, fire and energy hit it full.'],
   ['boss','Boss','Easy: every 15 waves. Normal: every 10. Hard: every 5. Roars, then charges. Make it hit a wall. Two kinds:'],
   ['boss_butcher','The Butcher','Charges more often and hits the hardest.'],
