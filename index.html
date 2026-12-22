@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in and fight beside you, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats switch off achievements). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats switch off achievements). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -918,7 +918,7 @@ const MAPS=[
     else if(k.st==='warn'){k.tm-=dt;if(k.tm<=0){k.st='run';k.x=k.dir>0?-L:WW;snd('train')}}
     else{k.x+=k.dir*SP*dt;const b=box(k);
       for(let i=S.Z.length-1;i>=0;i--){const z=S.Z[i];if(z.y+z.r>b.y0&&z.y-z.r<b.y1&&z.x>b.x0-2&&z.x<b.x1+2){blood(z.x,z.y,20,130);z.hp=0;killZ(z,i)}}
-      for(const a of S.AL)if(!(a.drop>0)&&a.y+a.r>b.y0&&a.y-a.r<b.y1&&a.x>b.x0-2&&a.x<b.x1+2)a.hp=0;
+      for(const a of S.AL)if(!(a.drop>0)&&!a.car&&a.y+a.r>b.y0&&a.y-a.r<b.y1&&a.x>b.x0-2&&a.x<b.x1+2)a.hp=0;
       for(const c of S.C)if(!c.wreck&&c.y+8>b.y0&&c.y-8<b.y1&&c.x>b.x0-12&&c.x<b.x1+12){c.hp=0;explode(c)}
       if(state==='play'&&P.y+P.r>b.y0&&P.y-P.r<b.y1&&P.x>b.x0-2&&P.x<b.x1+2){P.inv=0;blood(P.x,P.y,30,140);hurt(9999,P.x+k.dir*-10,P.y,'crush')}
       for(const q of S.B)if(q.y>b.y0&&q.y<b.y1&&q.x>b.x0&&q.x<b.x1)q.life=0;
@@ -1029,10 +1029,11 @@ function useCar(){
     const spots=[[nx*13*k,ny*13*k],[-nx*13*k,-ny*13*k],[-Math.cos(c.a)*20*k,-Math.sin(c.a)*20*k],[Math.cos(c.a)*20*k,Math.sin(c.a)*20*k]];
     let ok=spots[0];for(const sp of spots){const x=c.x+sp[0],y=c.y+sp[1];if(!inOb(x,y)&&x>8&&y>8&&x<WW-8&&y<WH-8){ok=sp;break}}
     P.x=c.x+ok[0];P.y=c.y+ok[1];S.drive=null;if($('ban').textContent.startsWith('Driving'))banT=Math.min(banT,.3);solid(P);P.inv=Math.max(P.inv,.4);snd('click');
-  }else{const c=nearCar();if(c){S.drive=c;P.moving=0;snd('door');banner('Driving','run them down · E to get out');banT=1.4}}
+  }else{const c=nearCar();if(c){if(c.ai)allyExit(c.ai);S.drive=c;P.moving=0;snd('door');banner('Driving','run them down · E to get out');banT=1.4}}
   hud(true);
 }
 function explode(c){
+  if(c.ai){const a=c.ai;allyExit(a);a.hp-=25;a.flash=.2}if(c.claim){c.claim.goCar=null;c.claim=null}
   c.wreck=true;c.v=0;c.smoke=6;shake=Math.max(shake,8);snd('boom');
   for(let i=0;i<50;i++){const a=rnd(0,7),sp=rnd(20,120);S.FX.push({x:c.x,y:c.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:rnd(.2,.7),col:['#ffd25a','#ff7a1a','#e23b2e','#3a3030'][i&3],decal:i%3?null:'#1d1716'})}
   S.L.push({x:c.x,y:c.y,r:110,t:.35});
@@ -1071,7 +1072,7 @@ function drawCar(c,ox,oy){
   cx.save();cx.translate(x,y);cx.rotate(c.a);
   cx.drawImage(c.wreck?c.wreckImg:im,-w/2,-h/2);
   if(c.hit>0&&!c.wreck){cx.fillStyle='rgba(255,255,255,.45)';cx.fillRect(-w/2,-h/2+1.5,w,h-3)}
-  if(!c.wreck&&S&&S.drive===c&&!c.kind){cx.fillStyle='#3b2416';cx.fillRect(1,-3,3,3);cx.fillStyle='#e3a982';cx.fillRect(2,-2,1,1)}
+  if(!c.wreck&&S&&(S.drive===c||c.ai)&&!c.kind){cx.fillStyle='#3b2416';cx.fillRect(1,-3,3,3);cx.fillStyle='#e3a982';cx.fillRect(2,-2,1,1)}
   if(c.kind==='van'&&!c.wreck){const on=Math.floor(t*6)%2;cx.fillStyle=on?'#ff3b2f':'#3b7bff';cx.fillRect(13,-5,3,4);cx.fillStyle=on?'#3b7bff':'#ff3b2f';cx.fillRect(13,1,3,4)}
   cx.restore();
   if(c.turret)drawTurret(c,x,y);
@@ -1768,13 +1769,25 @@ function allyUpdate(dt){
   S.AL.forEach((a,i)=>{
     a.flash-=dt;
     if(a.drop>0){a.drop-=dt;if(a.drop<=0){solid(a);snd('thud')}return}
+    if(a.car){a.x=a.car.x;a.y=a.car.y;return}
     a.cd-=dt;
     let tg=null,td=125;for(const z of S.Z){const d=Math.hypot(z.x-a.x,z.y-a.y);if(d<td){td=d;tg=z}}
-    const ang=i/n*6.283+t*.05,fx=clamp(P.x+Math.cos(ang)*26,8,WW-8),fy=clamp(P.y+Math.sin(ang)*20,8,WH-8);
+    // each ally keeps its own spot around you, from right at your shoulder to well out on the flank, and picks a new one now and then
+    a.spT=(a.spT||0)-dt;if(a.spT<=0||a.spR==null){a.spT=rnd(4,9);a.spA=rnd(0,6.283);a.spR=Math.random()<.3?rnd(8,18):rnd(22,68)}
+    // a free vehicle nearby? go and take it
+    a.carT=(a.carT||rnd(0,1))-dt;
+    if(a.carT<=0&&!a.goCar){a.carT=rnd(.8,1.6);let bc=null,bd=95;
+      for(const c of S.C){if(c.wreck||c.ai||c.claim||c===S.drive||c.hp<25)continue;const d=Math.hypot(c.x-a.x,c.y-a.y);if(d<bd&&Math.hypot(c.x-P.x,c.y-P.y)<150){bd=d;bc=c}}
+      if(bc){a.goCar=bc;bc.claim=a}}
+    if(a.goCar&&(a.goCar.wreck||a.goCar.ai||a.goCar===S.drive)){if(a.goCar.claim===a)a.goCar.claim=null;a.goCar=null}
+    let fx=clamp(P.x+Math.cos(a.spA)*a.spR,8,WW-8),fy=clamp(P.y+Math.sin(a.spA)*a.spR*.8,8,WH-8);
+    if(a.goCar){fx=a.goCar.x;fy=a.goCar.y;if(Math.hypot(fx-a.x,fy-a.y)<(a.goCar.cr||CR)+9){allyEnter(a,a.goCar);return}}
     let mx=fx-a.x,my=fy-a.y,md=Math.hypot(mx,my);
-    if(tg&&td<16){mx=a.x-tg.x;my=a.y-tg.y;md=99}
-    a.moving=md>8;
-    if(a.moving){const l=Math.hypot(mx,my)||1,sp=md>60?74:52;a.x+=mx/l*sp*dt;a.y+=my/l*sp*dt;solid(a);a.wt+=dt}
+    if(tg&&td<16&&!a.goCar){mx=a.x-tg.x;my=a.y-tg.y;md=99}
+    // keep a little room between allies
+    for(const o of S.AL)if(o!==a&&!o.car&&!(o.drop>0)){const ex=a.x-o.x,ey=a.y-o.y,ed=Math.hypot(ex,ey);if(ed<11&&ed>.01){a.x+=ex/ed*(11-ed)*dt*4;a.y+=ey/ed*(11-ed)*dt*4}}
+    a.moving=md>6;
+    if(a.moving){const l=Math.hypot(mx,my)||1,sp=a.goCar||md>60?76:md>20?54:34;a.x+=mx/l*sp*dt;a.y+=my/l*sp*dt;solid(a);a.wt+=dt}else solid(a)
     if(tg){a.a=Math.atan2(tg.y-a.y,tg.x-a.x);
       if(a.cd<=0){const D=ALLYDEF[a.type];a.cd=D.rate*rnd(.85,1.2);const aa=a.a+rnd(-D.spread,D.spread),gx0=a.x+Math.cos(a.a)*6,gy0=a.y-1+Math.sin(a.a)*6;
         S.B.push({x:gx0,y:gy0,vx:Math.cos(aa)*300,vy:Math.sin(aa)*300,life:.55,l0:.55,dmg:D.dmg,col:D.col,pierce:0,boom:0,ally:1});
@@ -1782,9 +1795,31 @@ function allyUpdate(dt){
     else if(a.moving)a.a=Math.atan2(my,mx);
     a.face=Math.cos(a.a)>=0?1:-1;
   });
-  for(let i=S.AL.length-1;i>=0;i--){const a=S.AL[i];if(a.hp<=0){S.AL.splice(i,1);blood(a.x,a.y,24,90);snd('die');evMsg(`${ALLYDEF[a.type].name} down. ${S.AL.length} left`,'#ff7a5a');saveRun()}}
+  for(let i=S.AL.length-1;i>=0;i--){const a=S.AL[i];if(a.hp<=0){if(a.car)a.car.ai=null;if(a.goCar&&a.goCar.claim===a)a.goCar.claim=null;S.AL.splice(i,1);blood(a.x,a.y,24,90);snd('die');evMsg(`${ALLYDEF[a.type].name} down. ${S.AL.length} left`,'#ff7a5a');saveRun()}}
 }
 /* ---------- helicopters: a gunship that stays 4 waves, or a transport that drops 7 allies then leaves ---------- */
+function allyEnter(a,c){if(c.claim===a)c.claim=null;a.goCar=null;a.car=c;c.ai=a;c.aiT=0;c.stuck=0;c.rev=0;c.ta=c.ta||c.a;snd('door')}
+function allyExit(a){const c=a.car;if(!c)return;c.ai=null;a.car=null;c.v*=.3;
+  const nx=-Math.sin(c.a),ny=Math.cos(c.a),k=(c.L||7)/7;let placed=false;
+  for(const[ox,oy]of[[nx*13*k,ny*13*k],[-nx*13*k,-ny*13*k],[-Math.cos(c.a)*20*k,-Math.sin(c.a)*20*k]]){if(freeSpot(c.x+ox,c.y+oy,4)){a.x=c.x+ox;a.y=c.y+oy;placed=true;break}}
+  if(!placed){a.x=c.x+nx*14;a.y=c.y+ny*14}solid(a);a.carT=4}
+// an ally behind the wheel: hunt the nearest zombie near you, ram it or hold range and use the turret, and never stray far from you
+function aiDrive(c,dt){
+  const P=S.P;let tg=null,td=170;
+  for(const z of S.Z){const d=Math.hypot(z.x-c.x,z.y-c.y);if(d<td&&Math.hypot(z.x-P.x,z.y-P.y)<200){td=d;tg=z}}
+  const pd=Math.hypot(P.x-c.x,P.y-c.y);let tx,ty,thr=0;
+  if(tg&&pd<190){tx=tg.x;ty=tg.y;thr=c.turret?(td>75?.7:td<40?-.5:0):1}
+  else{const off=c.ai?c.ai.spA||0:0;tx=P.x+Math.cos(off)*40;ty=P.y+Math.sin(off)*30;const d=Math.hypot(tx-c.x,ty-c.y);thr=d>30?Math.min(1,d/90):0}
+  let st=clamp(angDiff(Math.atan2(ty-c.y,tx-c.x),c.a)*2,-1,1);
+  // don't run you over
+  if(pd<26&&Math.cos(angDiff(Math.atan2(P.y-c.y,P.x-c.x),c.a))>.6&&!S.drive)thr=Math.min(thr,-.3);
+  if(c.rev>0){c.rev-=dt;thr=-.8;st=-st}
+  else if(thr>.3&&Math.abs(c.v)<8){c.stuck+=dt;if(c.stuck>1){c.stuck=0;c.rev=.9}}else c.stuck=0;
+  carUpdate(c,dt,thr,st);
+  if(c.turret){c.cd-=dt;if(tg){c.ta+=clamp(angDiff(Math.atan2(tg.y-c.y,tg.x-c.x),c.ta),-4*dt,4*dt);
+    if(c.cd<=0&&Math.abs(angDiff(Math.atan2(tg.y-c.y,tg.x-c.x),c.ta))<.15&&td<(c.turret==='cannon'?150:130)&&(c.turret!=='cannon'||Math.hypot(tg.x-P.x,tg.y-P.y)>36))turretFire(c)}
+    else c.ta+=clamp(angDiff(c.a,c.ta),-2*dt,2*dt)}
+}
 function heliCall(kind,troop){
   const P=S.P,side=P.x<WW/2?1:-1;
   const h={kind,troop,x:side>0?WW+60:-60,y:clamp(P.y+rnd(-60,60),30,WH-30),alt:80,a:side>0?Math.PI:0,st:'in',rot:0,t:0,waves:4,cd:0,rk:3,orb:rnd(0,7),dep:0,tilt:0};
@@ -1932,7 +1967,7 @@ function update(dt){
   const ms=stick(touch.move);
   const Dc=S.drive;
   for(const c of S.C){
-    if(c!==Dc){carUpdate(c,dt,0,0);continue}
+    if(c!==Dc){if(c.ai&&!c.wreck)aiDrive(c,dt);else carUpdate(c,dt,0,0);continue}
     let thr=-my,st=mx;
     if(ms.m>.15){
       const tg=Math.atan2(ms.y,ms.x),df=angDiff(tg,c.a);
@@ -2024,7 +2059,7 @@ function update(dt){
   }
 
   // car runs zombies over
-  if(S.drive){const c=S.drive,sp=Math.abs(c.v);
+  for(const c of S.C){if(c.wreck||(c!==S.drive&&!c.ai))continue;const sp=Math.abs(c.v);
     for(let i=S.Z.length-1;i>=0;i--){const z=S.Z[i];
       if(!carPts(c).some(q=>Math.hypot(z.x-q.x,z.y-q.y)<z.r+(c.cr||CR)+1))continue;
       if(sp>32&&!(z.ram>0)){
@@ -2042,7 +2077,8 @@ function update(dt){
     let tA=null;if(!lu&&S.AL.length){let bd=S.drive?1e9:Math.hypot(P.x-z.x,P.y-z.y);for(const a of S.AL){if(a.drop>0)continue;const dd=Math.hypot(a.x-z.x,a.y-z.y);if(dd<bd){bd=dd;tA=a}}}
     let dx=(lu?lu.x:tA?tA.x:P.x)-z.x,dy=(lu?lu.y:tA?tA.y:P.y)-z.y;const dist=Math.hypot(dx,dy)||1;dx/=dist;dy/=dist;
     const pd=lu||tA?Math.hypot(P.x-z.x,P.y-z.y):dist;
-    if(tA&&dist<z.r+tA.r+1.5&&z.atk<=0){z.atk=z.bs?z.bs.atk:.6;tA.hp-=d.dmg*DIFF[S.diff].dmg*(z.bs?z.bs.dmg:1)*.8;tA.flash=.12;blood(tA.x,tA.y,5,40);snd('thud')}
+    if(tA&&tA.car&&dist<z.r+13&&z.atk<=0){z.atk=.6;carHurt(tA.car,d.dmg*DIFF[S.diff].dmg*.45*(z.bs?z.bs.dmg:1));snd('thud');if(tA.car.hp<=0)explode(tA.car)}
+    else if(tA&&!tA.car&&dist<z.r+tA.r+1.5&&z.atk<=0){z.atk=z.bs?z.bs.atk:.6;tA.hp-=d.dmg*DIFF[S.diff].dmg*(z.bs?z.bs.dmg:1)*.8;tA.flash=.12;blood(tA.x,tA.y,5,40);snd('thud')}
     let sx=0,sy=0;
     for(const o of S.Z){if(o===z)continue;const ox=z.x-o.x,oy=z.y-o.y,od=ox*ox+oy*oy,rr=(z.r+o.r)*1.1;if(od<rr*rr&&od>0){const q=Math.sqrt(od);sx+=ox/q*(rr-q);sy+=oy/q*(rr-q)}}
     let vx=dx,vy=dy;
@@ -2467,7 +2503,7 @@ function render(){
   // y-sorted actors
   const actors=S.Z.map(z=>({y:z.y,z}));
   for(const c of S.C)actors.push({y:c.y,c});
-  for(const al of S.AL)actors.push({y:al.y,al});
+  for(const al of S.AL)if(!al.car)actors.push({y:al.y,al});
   if(state!=='over'&&!S.drive)actors.push({y:P.y,p:1});
   actors.sort((a,b)=>a.y-b.y);
   for(const a of actors){
@@ -2633,7 +2669,7 @@ function lightLayer(P,ox,oy){
   }
   if(S)for(const l of S.L)glow(l.x-ox,l.y-oy,l.r,1);
   if(S)for(const f of S.FIRES)glow(f.x-ox,f.y-oy,f.r*3,.85);
-  if(S)for(const a of S.AL)glow(a.x-ox,a.y-oy,24,.6);
+  if(S)for(const a of S.AL)glow(a.x-ox,a.y-oy,a.car?34:24,.6);
   if(S)for(const h of S.HELI)glow(h.x-ox,h.y-oy,34,.75);
   if(S&&S.drive&&S.drive.turret){const c=S.drive;glow(c.x+Math.cos(c.ta)*40-ox,c.y+Math.sin(c.ta)*40-oy,40,.7)}
   if(S)for(const b of S.B)if(b.energy||b.home)glow(b.x-ox,b.y-oy,14,.7);
