@@ -1041,7 +1041,11 @@ function explode(c){
   if(S.drive===c){useCar();S.P.inv=0;hurt(18,c.x,c.y,'blast')}
   else if(Math.hypot(S.P.x-c.x,S.P.y-c.y)<34){S.P.inv=0;hurt(18,c.x,c.y,'blast')}
 }
+// bullets dent vehicles; allies don't shoot up a vehicle someone is driving
+function shotCar(b,c){if(c.wreck||(b.ally&&(c===S.drive||c.ai)))return;carHurt(c,b.dmg*3*(b.flame?.3:1));
+  for(let k=0;k<2;k++)S.FX.push({x:b.x,y:b.y,vx:rnd(-40,40),vy:rnd(-40,40),life:.15,col:'#d8d2c4'});if(c.hp<=0)explode(c);else if(c===S.drive)hud(true)}
 function carUpdate(c,dt,thr,st){
+  if(c.wreck)c.wt=(c.wt||0)+dt;
   if(c.wreck){if(c.smoke>0){c.smoke-=dt;if(Math.random()<dt*14)S.FX.push({x:c.x+rnd(-6,6),y:c.y+rnd(-3,3),vx:rnd(-4,4),vy:rnd(-22,-10),life:rnd(.6,1.2),col:Math.random()<.3?'#ff7a1a':'#4a4442'})}return}
   const ac=c.acc||1;
   if(thr>0)c.v+=(c.v<0?240:105)*thr*dt*ac;
@@ -1067,7 +1071,12 @@ function carUpdate(c,dt,thr,st){
   if(c.hp<=0)explode(c);
 }
 function drawCar(c,ox,oy){
-  const x=R(c.x-ox),y=R(c.y-oy),im=c.img,w=im.width,h=im.height;
+  const x=R(c.x-ox),y=R(c.y-oy),im=c.img,w=im.width,h=im.height,fa=c.wreck&&c.wt>WRECKT-3?Math.max(0,(WRECKT-c.wt)/3):1;
+  if(fa<1){cx.save();cx.globalAlpha=fa;drawCar2(c,x,y,im,w,h);cx.restore();return}
+  drawCar2(c,x,y,im,w,h);
+}
+const WRECKT=12;
+function drawCar2(c,x,y,im,w,h){
   cx.save();cx.translate(x,y+2);cx.rotate(c.a);cx.fillStyle='rgba(0,0,0,.35)';cx.fillRect(-w/2,-h/2+1.5,w,h-2);cx.restore();
   cx.save();cx.translate(x,y);cx.rotate(c.a);
   cx.drawImage(c.wreck?c.wreckImg:im,-w/2,-h/2);
@@ -1975,6 +1984,8 @@ function update(dt){
     }
     carUpdate(c,dt,thr,st);
   }
+  // burnt-out wrecks fade away so they stop blocking the street
+  for(let i=S.C.length-1;i>=0;i--){const c=S.C[i];if(c.wreck&&c.wt>WRECKT&&c!==S.drive){if(c.claim){c.claim.goCar=null;c.claim=null}S.C.splice(i,1)}}
   if(Dc){
     P.x=Dc.x;P.y=Dc.y;P.moving=0;P.a=Dc.a;
     if(!S.drive)return;
@@ -2024,7 +2035,7 @@ function update(dt){
     if(b.big&&Math.random()<dt*30)S.FX.push({x:b.x,y:b.y,vx:rnd(-5,5),vy:rnd(-5,5),life:rnd(.2,.4),col:'#5a5452'});
     for(let s=0;s<3&&!dead;s++){
       b.x+=b.vx*dt/3;b.y+=b.vy*dt/3;
-      if((!b.air&&inOb(b.x,b.y,1))||b.x<0||b.y<0||b.x>WW||b.y>WH||!b.air&&S.C.some(c=>c!==b.src&&carPts(c).some(q=>(b.x-q.x)**2+(b.y-q.y)**2<(c.cr||CR)**2))){dead=true;evObHit(b);if(!b.flame)for(let k=0;k<3;k++)S.FX.push({x:b.x,y:b.y,vx:rnd(-30,30),vy:rnd(-30,30),life:.12,col:'#ffe9a8'});break}
+      if((!b.air&&inOb(b.x,b.y,1))||b.x<0||b.y<0||b.x>WW||b.y>WH||!b.air&&S.C.some(c=>c!==b.src&&carPts(c).some(q=>(b.x-q.x)**2+(b.y-q.y)**2<(c.cr||CR)**2)&&(shotCar(b,c),1))){dead=true;evObHit(b);if(!b.flame)for(let k=0;k<3;k++)S.FX.push({x:b.x,y:b.y,vx:rnd(-30,30),vy:rnd(-30,30),life:.12,col:'#ffe9a8'});break}
       evShot(b);
       if(b.toss)continue;
       for(let j=S.Z.length-1;j>=0;j--){
