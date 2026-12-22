@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -442,9 +442,9 @@ const CHARS=[
   pal:{h:'#1c1a1f',s:'#c98a64',j:'#ece8de',J:'#3f9c8f',p:'#3f9c8f',k:'#e8e4da'},
   det:[...dots('#2a1a14',[8,5],[11,5]),...dots('#9a5a40',[10,7]),...dots('#e23b2e',[8,10],[7,11],[8,11],[9,11],[8,12]),...dots('#8a8f99',[5,8],[11,8],[6,9],[10,9])]},
  {id:'police',name:'Police Officer',kills:100,perk:'Starts every shift with 50 body armor.',m:{armor0:50},
-  rows:['..hhhh..','.hhhhhh.','.oooooo.','..ssss..','.jjjjjj.','sjjjjjjs','sjjjjjjs','.bbbbbb.','.pp..pp.','.kk..kk.'],
-  pal:{h:'#1f2a4a',o:'#0e1220',s:'#d9a07a',j:'#7fa3d6',b:'#141414',p:'#1f2a4a',k:'#0e0e12'},
-  det:[...dots('#2a1a14',[8,6],[11,6]),...dots('#f5c542',[7,1],[8,1],[4,10],[5,10],[4,11],[5,11]),...dots('#c9cfd6',[8,14],[9,14]),...dots('#1f2a4a',[10,9],[11,9])]},
+  rows:['..hhhh..','.hhhhhh.','.esssse.','..ssss..','.jjjjjj.','sjjjjjjs','sjjjjjjs','.bbbbbb.','.pp..pp.','.kk..kk.'],
+  pal:{h:'#1f2a4a',e:'#3b2416',s:'#d9a07a',j:'#7fa3d6',b:'#141414',p:'#1f2a4a',k:'#0e0e12'},
+  det:[...dots('#2a1a14',[8,5],[11,5]),...dots('#9a5a40',[10,7]),...dots('#f5c542',[7,1],[8,1],[4,10],[5,10],[4,11],[5,11]),...dots('#c9cfd6',[8,14],[9,14]),...dots('#1f2a4a',[10,9],[11,9])]},
  {id:'swat',name:'SWAT Operator',kills:150,perk:'Masked and fully armored: takes 20% less damage, but moves 15% slower.',m:{armor0:100,res:.8,spd:.85},
   rows:['.hhhhhh.','hhhhhhhh','hvvvvvvh','.hmmmmh.','JjjjjjjJ','gjjjjjjg','gjjwwjjg','.jjjjjj.','.pp..pp.','.kk..kk.'],
   pal:{h:'#1b1d22',v:'#3c5468',m:'#2a2c32',s:'#c08a66',j:'#25282e',J:'#3a3e46',g:'#15161a',w:'#9aa0a8',p:'#1b1d22',k:'#0b0b0e'},
@@ -543,6 +543,7 @@ const ALLYDEF={
  swat:{name:'SWAT officer',hp:70,rate:.3,dmg:1,spread:.08,col:'#ffe27a',snd:'smg',rows:['..hhhh..','.hhhhhh.','.hvvvvh.','..ssss..','.jjjjjj.','sjjJJjjs','sjjjjjjs','.jbbbbj.','.pp..pp.','.kk..kk.'],pal:{h:'#1d1f24',v:'#4a6a8a',s:'#c98a64',j:'#252b3d',J:'#e8e2d0',b:'#151515',p:'#1d1f24',k:'#0d0d0d'}},
  army:{name:'Soldier',hp:80,rate:.45,dmg:1.6,spread:.04,col:'#fff2b0',snd:'shot',rows:['..hhhh..','.hHhhHh.','.hssssh.','..ssss..','.jjJjjj.','sjJjjJjs','sjjjJjjs','.jbbbbj.','.pp..pp.','.kk..kk.'],pal:{h:'#4f5e34',H:'#3a4626',s:'#b07a58',j:'#5c6b3a',J:'#3e4a26',b:'#2a2418',p:'#4a4a2a',k:'#2a2418'}},
 };
+const ALZSPR={};for(const k in ALLYDEF){const D=ALLYDEF[k];ALZSPR[k]=sheet(walk(D.rows,'.kk.....','.....kk.'),{...D.pal,s:'#7d9a5a',v:'#3a4a3a'},[...dots('#ff3b2f',[8,5],[11,5]),...dots('#5a1a14',[9,7],[10,7]),...dots('#7a1a14',[6,10],[11,12],[7,14])])}
 const ALSPR={};for(const k in ALLYDEF)ALSPR[k]=sheet(walk(ALLYDEF[k].rows,'.kk.....','.....kk.'),ALLYDEF[k].pal,[]);
 let CM={};
 const PICK={
@@ -976,7 +977,7 @@ const MAPS=[
     else if(k.st==='warn'){k.tm-=dt;if(k.tm<=0){k.st='run';k.x=k.dir>0?-L:WW;snd('train')}}
     else{k.x+=k.dir*SP*dt;const b=box(k);
       for(let i=S.Z.length-1;i>=0;i--){const z=S.Z[i];if(z.y+z.r>b.y0&&z.y-z.r<b.y1&&z.x>b.x0-2&&z.x<b.x1+2){blood(z.x,z.y,20,130);z.hp=0;killZ(z,i)}}
-      for(const a of S.AL)if(!(a.drop>0)&&!a.car&&a.y+a.r>b.y0&&a.y-a.r<b.y1&&a.x>b.x0-2&&a.x<b.x1+2)a.hp=0;
+      for(const a of S.AL)if(!(a.drop>0)&&!a.car&&a.y+a.r>b.y0&&a.y-a.r<b.y1&&a.x>b.x0-2&&a.x<b.x1+2){a.hp=0;a.crushed=1}
       for(const c of S.C)if(!c.wreck&&c.y+8>b.y0&&c.y-8<b.y1&&c.x>b.x0-12&&c.x<b.x1+12){c.hp=0;explode(c)}
       if(state==='play'&&P.y+P.r>b.y0&&P.y-P.r<b.y1&&P.x>b.x0-2&&P.x<b.x1+2){P.inv=0;blood(P.x,P.y,30,140);hurt(9999,P.x+k.dir*-10,P.y,'crush')}
       for(const q of S.B)if(q.y>b.y0&&q.y<b.y1&&q.x>b.x0&&q.x<b.x1)q.life=0;
@@ -1597,7 +1598,7 @@ checkAch();
 function markCheat(why){if(!ACTIVE||REC.cheat)return;REC.cheat=why||'cheats were used';writeSlot(REC)}
 const saveRec=()=>{if(ACTIVE)writeSlot(REC)};
 const saveCfg=()=>{const st={muted,shake:shakeOn,diff,map:mapId};try{localStorage.setItem('lamplit-cfg',JSON.stringify(st))}catch(e){}if(ACTIVE){REC.settings=st;writeSlot(REC)}};
-function runData(){const P=S.P;return{map:S.map,diff:S.diff,char:S.char,cash:S.CH&&S.CH.cash?(S.CH.cash0||0):S.cash,earned:S.earned,lv:{...P.lv},wave:S.wave,score:S.score,kills:S.kills,bosses:S.bosses||0,hp:Math.ceil(P.hp),armor:Math.round(P.armor),own:{...P.own},ammo:{...P.ammo},cur:P.cur,mag:{...P.mag},cheat:S.CH&&S.CH.on?1:0,allies:(S.AL||[]).map(a=>({type:a.type,hp:Math.ceil(a.hp)})),at:Date.now()}}
+function runData(){const P=S.P;return{map:S.map,diff:S.diff,char:S.char,cash:S.CH&&S.CH.cash?(S.CH.cash0||0):S.cash,earned:S.earned,lv:{...P.lv},wave:S.wave,score:S.score,kills:S.kills,bosses:S.bosses||0,hp:Math.ceil(P.hp),armor:Math.round(P.armor),own:{...P.own},ammo:{...P.ammo},cur:P.cur,mag:{...P.mag},cheat:S.CH&&S.CH.on?1:0,allies:(S.AL||[]).map(a=>({type:a.type,hp:Math.ceil(a.hp),inf:a.inf>0?Math.ceil(a.inf):0})),at:Date.now()}}
 function saveRun(){if(!ACTIVE||!S||S.ended||S.demo||S.P.hp<=0)return;REC.run=runData();writeSlot(REC)}
 function loadSlot(n){
   const o=readSlot(n);if(!o)return false;
@@ -1631,7 +1632,7 @@ function newGame(wave=1,ch){
   ch=charById(ch||(charOwned(REC.char)?REC.char:'survivor'));CM=ch.m;SPR.player=CHSPR[ch.id];
   S={char:ch.id,bosses:0,P:{x:MAP.start[0],y:MAP.start[1],r:3.5,hp:100,armor:CM.armor0||0,since:0,rg:0,inv:0,cd:0,cur:'pistol',mag:{},rl:0,rlT:1,rlw:'',trail:[],own:{pistol:1,smg:0,shotgun:0,rifle:0,launcher:0,flamer:0},ammo:{smg:0,shotgun:0,rifle:0,launcher:0,flamer:0},lv:{pistol:0,smg:0,shotgun:0,rifle:0,launcher:0,flamer:0},walkT:0,moving:0,a:0},
      C:CARSPEC.map(c=>({...c,v:0,hp:100,hit:0,wreck:false,smoke:0})),drive:null,
-     Z:[],B:[],FX:[],PK:[],L:[],ARC:[],FIRES:[],AL:[],HELI:[],JETS:[],NUKE:null,CH:{},SCD:{},VS:{n:0,cd:0},score:0,wave:wave,diff,ended:false,map:mapId,queue:[],spawnT:0,inter:2.2,kills:0,cash:0,earned:0,TX:[]};
+     Z:[],B:[],FX:[],PK:[],L:[],ARC:[],FIRES:[],RISE:[],AL:[],HELI:[],JETS:[],NUKE:null,CH:{},SCD:{},VS:{n:0,cd:0},score:0,wave:wave,diff,ended:false,map:mapId,queue:[],spawnT:0,inter:2.2,kills:0,cash:0,earned:0,TX:[]};
   for(const g in GUNS){if(!(g in S.P.own))S.P.own[g]=0;if(g!=='pistol'&&!(g in S.P.ammo))S.P.ammo[g]=0;if(!(g in S.P.lv))S.P.lv[g]=0}
   grantArsenal(S.P);
   for(const k in VEH)if((REC.garage||{})[k])spawnVehicle(k,MAP.start[0],MAP.start[1]);
@@ -1846,7 +1847,7 @@ function killZ(z,i){
   const d=ZT[z.type];
   S.Z.splice(i,1);S.score+=d.pts;S.kills++;if(z.type==='boss')S.bosses=(S.bosses||0)+1;if(!S.demo)checkAch();earn(CASH[z.type],z.x,z.y-8);
   blood(z.x,z.y,z.type==='boss'?60:z.type==='brute'?26:14,z.type==='boss'?110:70);
-  const sp=SPR[z.type],sc=d.sc||1;
+  const sp=z.spr||SPR[z.type],sc=d.sc||1;
   gx.globalAlpha=.85;gx.drawImage(sp.d,R(z.x-sp.w0*sc/2),R(z.y-sp.h0*sc/2+2),sp.w0*sc,sp.h0*sc);gx.globalAlpha=1;
   snd(z.type==='boss'?'boom':'die');if(z.type==='boss')shake=8;
   const ch=z.type==='boss'?1:z.type==='brute'?.45:.11;
@@ -1914,7 +1915,15 @@ function allyUpdate(dt){
     else if(a.moving)a.a=Math.atan2(my,mx);
     a.face=Math.cos(a.a)>=0?1:-1;
   });
-  for(let i=S.AL.length-1;i>=0;i--){const a=S.AL[i];if(a.hp<=0){if(a.car)a.car.ai=null;if(a.goCar&&a.goCar.claim===a)a.goCar.claim=null;S.AL.splice(i,1);blood(a.x,a.y,24,90);snd('die');evMsg(`${ALLYDEF[a.type].name} down. ${S.AL.length} left`,'#ff7a5a');saveRun()}}
+  for(const a of S.AL){if(!(a.inf>0)||a.drop>0)continue;a.inf-=dt;a.hp-=dt*1.2;if(Math.random()<dt*6)S.FX.push({x:a.x+rnd(-3,3),y:a.y-5,vx:rnd(-4,4),vy:rnd(-14,-6),life:rnd(.3,.6),col:Math.random()<.5?'#9cf06a':'#4a7a2a'});
+    if(a.inf<=0){if(a.car)allyExit(a);a.hp=0;a.turn=1}}
+  for(let i=S.AL.length-1;i>=0;i--){const a=S.AL[i];if(a.hp<=0){if(a.car){const c=a.car;allyExit(a);c.ai=null}if(a.goCar&&a.goCar.claim===a)a.goCar.claim=null;S.AL.splice(i,1);
+    const rise=!a.crushed&&(a.turn||a.inf>0||t-(a.bitT||-9)<1.5);
+    if(a.turn){S.RISE.push({x:a.x,y:a.y,type:a.type,t:1.6,T:1.6,face:a.face,quick:1});snd('groan');for(let k=0;k<16;k++)S.FX.push({x:a.x,y:a.y-3,vx:rnd(-30,30),vy:rnd(-30,10),life:rnd(.3,.6),col:k&1?'#9cf06a':'#5a1a14'});evMsg(`${ALLYDEF[a.type].name} turned! ${S.AL.length} left`,'#9cf06a')}
+    else{blood(a.x,a.y,24,90);snd('die');if(rise){S.RISE.push({x:a.x,y:a.y,type:a.type,t:0,T:2.4,face:a.face});evMsg(`${ALLYDEF[a.type].name} down · rising as a zombie! ${S.AL.length} left`,'#9cf06a')}else evMsg(`${ALLYDEF[a.type].name} down. ${S.AL.length} left`,'#ff7a5a')}
+    saveRun()}}
+  for(let i=S.RISE.length-1;i>=0;i--){const r=S.RISE[i];r.t+=dt;if(r.t>=r.T){S.RISE.splice(i,1);spawnZ('walker',{x:r.x,y:r.y});const z=S.Z[S.Z.length-1];z.x=r.x;z.y=r.y;
+    z.spr=ALZSPR[r.type];z.turned=r.type;z.hp=z.max=Math.ceil(z.max*2.2);z.spd*=1.35;z.r=3.5;snd('groan');for(let k=0;k<10;k++)S.FX.push({x:r.x,y:r.y,vx:rnd(-20,20),vy:rnd(-25,0),life:rnd(.3,.6),col:'#4a3a30'})}}
 }
 /* ---------- helicopters: a gunship that stays 4 waves, or a transport that drops 7 allies then leaves ---------- */
 function allyEnter(a,c){if(c.claim===a)c.claim=null;a.goCar=null;a.car=c;c.ai=a;c.aiT=0;c.stuck=0;c.rev=0;c.ta=c.ta||c.a;snd('door')}
@@ -2212,7 +2221,7 @@ function update(dt){
   else if(S.queue.length){
     S.spawnT-=dt;
     if(S.spawnT<=0){spawnZ(S.queue.shift());S.spawnT=Math.max(.22,1.15-S.wave*.07)*rnd(.6,1.3)}
-  }else if(!S.Z.length){
+  }else if(!S.Z.length&&!S.RISE.length){
     const bonus=20+S.wave*10;earn(bonus,P.x,P.y-12);
     for(const h of S.HELI)if(h.kind==='gun'&&h.st!=='out'&&--h.waves<=0)heliLeave(h);
     S.wave++;S.inter=3;P.hp=Math.min(100,P.hp+10);snd('wave');planWave(bonus);hud(true);saveRun();
@@ -2284,7 +2293,7 @@ function update(dt){
     let dx=(lu?lu.x:tA?tA.x:wand?z.wx:P.x)-z.x,dy=(lu?lu.y:tA?tA.y:wand?z.wy:P.y)-z.y;const dist=Math.hypot(dx,dy)||1;dx/=dist;dy/=dist;
     const pd=ghost?999:lu||tA?Math.hypot(P.x-z.x,P.y-z.y):dist;
     if(tA&&tA.car&&dist<z.r+13&&z.atk<=0){z.atk=.6;carHurt(tA.car,d.dmg*DIFF[S.diff].dmg*.45*(z.bs?z.bs.dmg:1));snd('thud');if(tA.car.hp<=0)explode(tA.car)}
-    else if(tA&&!tA.car&&dist<z.r+tA.r+1.5&&z.atk<=0){z.atk=z.bs?z.bs.atk:.6;tA.hp-=d.dmg*DIFF[S.diff].dmg*(z.bs?z.bs.dmg:1)*.8;tA.flash=.12;blood(tA.x,tA.y,5,40);snd('thud')}
+    else if(tA&&!tA.car&&dist<z.r+tA.r+1.5&&z.atk<=0){z.atk=z.bs?z.bs.atk:.6;tA.hp-=d.dmg*DIFF[S.diff].dmg*(z.bs?z.bs.dmg:1)*.8;tA.flash=.12;tA.bitT=t;blood(tA.x,tA.y,5,40);snd('thud');if(!tA.inf&&tA.hp>0&&Math.random()<(z.type==='boss'?1:.3)){tA.inf=rnd(12,18);tA.inf0=tA.inf;evMsg(`${ALLYDEF[tA.type].name} was bitten · infected!`,'#9cf06a')}}
     let sx=0,sy=0;
     for(const o of S.Z){if(o===z)continue;const ox=z.x-o.x,oy=z.y-o.y,od=ox*ox+oy*oy,rr=(z.r+o.r)*1.1;if(od<rr*rr&&od>0){const q=Math.sqrt(od);sx+=ox/q*(rr-q);sy+=oy/q*(rr-q)}}
     let vx=dx,vy=dy;
@@ -2712,15 +2721,21 @@ function render(){
   const actors=S.Z.map(z=>({y:z.y,z}));
   for(const c of S.C)actors.push({y:c.y,c});
   for(const al of S.AL)if(!al.car)actors.push({y:al.y,al});
+  for(const r of S.RISE)actors.push({y:r.y-2,ri:r});
   if(state!=='over'&&!S.drive)actors.push({y:P.y,p:1});
   actors.sort((a,b)=>a.y-b.y);
   for(const a of actors){
     if(a.c){drawCar(a.c,ox,oy);continue}
+    if(a.ri){const r=a.ri,k=r.t/r.T,sp=ALZSPR[r.type],X=r.x-ox,Y=r.y-oy;
+      if(k<.6&&!r.quick){cx.save();cx.translate(R(X),R(Y));cx.rotate(Math.PI/2*r.face);cx.globalAlpha=.9;drawSprite(sp,0,1,0,0,1,false);cx.restore();if(k>.3&&Math.floor(t*10)%2){cx.fillStyle='#9cf06a';cx.fillRect(R(X)-1,R(Y)-6,1,1)}}
+      else{const q=r.quick?k:(k-.6)/.4;cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(R(X)-3,R(Y)+4,7,2);cx.save();cx.beginPath();cx.rect(X-12,Y-20,24,14+q*16);cx.clip();drawSprite(sp,0,r.face,X,Y+(1-q)*8,1,Math.floor(t*14)%3===0);cx.restore()}
+      continue}
     if(a.al){const al=a.al,sp=ALSPR[al.type];
       if(al.drop>0){const h=al.drop/al.drop0*al.alt;cx.strokeStyle='rgba(30,26,22,.9)';cx.lineWidth=1;cx.beginPath();cx.moveTo(R(al.x-ox)+.5,R(al.y-oy-al.alt));cx.lineTo(R(al.x-ox)+.5,R(al.y-oy-h)-4);cx.stroke();
         cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(R(al.x-3-ox),R(al.y+4-oy),7,2);drawSprite(sp,0,al.face,al.x-ox,al.y-oy-h,1,false);continue}
       cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(R(al.x-3-ox),R(al.y+4-oy),7,2);
       drawSprite(sp,al.moving?1+Math.floor(al.wt*8)%2:0,al.face,al.x-ox,al.y-oy-1,1,al.flash>0);
+      if(al.inf>0){const k=1-al.inf/al.inf0;cx.fillStyle=`rgba(120,220,80,${.18+.3*k})`;cx.fillRect(R(al.x-ox)-3,R(al.y-oy)-6,7,4);cx.fillStyle='#9cf06a';cx.fillRect(R(al.x-ox)-1,R(al.y-oy)-14,3,1);cx.fillRect(R(al.x-ox),R(al.y-oy)-15,1,3)}
       const gc=Math.cos(al.a),gs=Math.sin(al.a),q=1/Z;cx.fillStyle='#2b2d33';for(let i=2;i<=6;i+=q)cx.fillRect(RZ(al.x-ox+gc*i),RZ(al.y-oy+gs*i),q*2,q*2);
       if(al.hp<al.max){cx.fillStyle='#000';cx.fillRect(R(al.x-ox)-5,R(al.y-oy)-10,10,2);cx.fillStyle=al.hp>al.max*.4?'#6fae2a':'#e23b2e';cx.fillRect(R(al.x-ox)-5,R(al.y-oy)-10,Math.max(0,R(10*al.hp/al.max)),2)}
       continue}
@@ -2738,7 +2753,7 @@ function render(){
       if(gh)cx.restore();
       if(P.rl>0){const k=1-P.rl/P.rlT,X=R(P.x-ox)-6,Y=R(P.y-oy)-12;cx.fillStyle='#000';cx.fillRect(X-1,Y-1,14,4);cx.fillStyle='#3a3a3a';cx.fillRect(X,Y,12,2);cx.fillStyle='#f5c542';cx.fillRect(X,Y,Math.round(12*k),2)}
     }else{
-      const z=a.z,d=ZT[z.type],sc=d.sc||1,sp=SPR[z.type];
+      const z=a.z,d=ZT[z.type],sc=d.sc||1,sp=z.spr||SPR[z.type];
       cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(R(z.x-z.r-ox),R(z.y+sp.h0*sc/2-2-oy),R(z.r*2),2);
       drawSprite(sp,1+Math.floor(z.wt*4)%2,z.face,z.x-ox,z.y-oy,sc,z.flash>0||(z.bs&&z.bs.rage&&Math.floor(t*6)%2?'red':false));
       if(z.frz>0){cx.globalAlpha=Math.min(.7,z.frz*.3);drawSprite(sp,1+Math.floor(z.wt*4)%2,z.face,z.x-ox,z.y-oy,sc,true);cx.globalAlpha=Math.min(.5,z.frz*.2);cx.fillStyle='#7fd0ff';
@@ -2792,7 +2807,7 @@ function render(){
 }
 function drawEyes(list,ox,oy){
   for(const z of list){
-    const d=ZT[z.type],sc=d.sc||1,sp=SPR[z.type];
+    const d=ZT[z.type],sc=d.sc||1,sp=z.spr||SPR[z.type];
     const ex=RZ(z.x-ox-sp.w0*sc/2),ey=RZ(z.y-oy-sp.h0*sc/2)+2*sc;
     cx.fillStyle=z.type==='runner'||z.type==='boss'?'#ffdf3b':'#ff3b2f';
     const e1=z.type==='brute'||z.type==='boss'?4:2,e2=z.type==='brute'||z.type==='boss'?7:5;
@@ -2998,7 +3013,7 @@ const PORTRAITS={
  medic:T=>{const s='#c98a64';T.torso('#ece8de',{vneck:'#3f9c8f'});T.p(18,32,4,8,'#3f9c8f');T.p(13,31,1,6,'#8a8f99');T.p(26,31,1,6,'#8a8f99');T.p(14,36,1,2,'#8a8f99');T.p(27,35,2,2,'#c9cfd6');
    T.p(25,32,3,1,'#e23b2e');T.p(26,31,1,3,'#e23b2e');T.neck(s);T.head(s);T.face(s,{brow:'#1c1a1f'});T.hair('#1c1a1f','short')},
  police:T=>{const s='#d9a07a';T.torso('#7fa3d6',{collar:'#5a7ab0'});T.p(19,29,2,11,'#1f2a4a');T.p(24,32,3,4,'#f5c542');T.p(25,33,1,2,'#c9962a');T.p(12,30,4,2,'#1f2a4a');T.p(24,30,4,2,'#1f2a4a');
-   T.neck(s);T.head(s);T.face(s);T.p(13,16,14,3,'#0e1220');T.p(19,16,2,1,'#2a3040');T.p(14,16,2,1,'#3a4a6a');T.p(23,16,2,1,'#3a4a6a');T.cap('#1f2a4a',{badge:'#f5c542'})},
+   T.neck(s);T.head(s);T.face(s,{brow:'#3b2416'});T.p(12,12,2,5,'#3b2416');T.p(26,12,2,5,'#3b2416');T.cap('#1f2a4a',{badge:'#f5c542'})},
  swat:T=>{const s='#c08a66';T.torso('#25282e',{collar:'#3a3e46'});T.p(12,30,6,10,'#3a3e46');T.p(22,30,6,10,'#3a3e46');T.p(17,33,6,3,'#9aa0a8');T.p(18,34,4,1,'#25282e');T.p(9,32,3,8,'#15161a');T.p(28,32,3,8,'#15161a');
    T.neck('#2a2c32');T.head('#2a2c32');for(let y=19;y<28;y+=2)T.row(y,15,24,'#30333a');T.p(17,22,6,3,'#44484f');T.p(18,23,1,1,'#16171b');T.p(21,23,1,1,'#16171b');T.p(19,25,2,2,'#16171b');
    T.p(12,15,16,4,'#3c5468');T.p(13,15,14,1,'#5a7a92');T.p(14,16,3,1,'#8fb8d8');T.p(23,16,2,1,'#8fb8d8');T.helmet('#1b1d22')},
@@ -3184,7 +3199,7 @@ function restoreRun(r){
   if(r.cheat)S.CH.on=1;if(r.mag)S.P.mag={...r.mag};
   S.score=r.score||0;S.kills=r.kills||0;S.cash=r.cash||0;S.earned=r.earned||0;S.bosses=r.bosses||0;if(r.lv)S.P.lv={...S.P.lv,...r.lv};
   grantArsenal(S.P);if(!S.P.own[S.P.cur])S.P.cur='pistol';
-  for(const a of r.allies||[])if(ALLYDEF[a.type]){let x,y,q=0;do{x=S.P.x+rnd(-30,30);y=S.P.y+rnd(-24,24);q++}while(!freeSpot(x,y,4)&&q<20);addAlly(a.type,x,y,a.hp)}
+  for(const a of r.allies||[])if(ALLYDEF[a.type]){let x,y,q=0;do{x=S.P.x+rnd(-30,30);y=S.P.y+rnd(-24,24);q++}while(!freeSpot(x,y,4)&&q<20);const n=addAlly(a.type,x,y,a.hp);if(a.inf){n.inf=n.inf0=a.inf}}
 }
 let NEWUNL=[];
 function endRun(){
