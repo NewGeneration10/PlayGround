@@ -137,7 +137,11 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
 [data-v="main"] .mlist .mi:not(.go) b{color:#ffe9a8}
 [data-v="main"] .mlist .mi:not(.go):hover,[data-v="main"] .mlist .mi:not(.go):focus-visible{border-color:var(--bone);filter:brightness(1.18)}
 #charBtn{background:#2f5fa8}#mapBtn{background:#24806f}#diffBtn{background:#b8602a}#armBtn{background:#a3302c}#achBtn{background:#a8841f}
-[data-v="main"] [data-go="how"]{background:#6a46a8}[data-v="main"] [data-go="opts"]{background:#4a5a72}[data-v="main"] [data-go="recs"]{background:#85553a}#slotBtn{background:#3a7a3e}
+[data-v="main"] [data-go="how"]{background:#4a5a72}[data-v="main"] [data-go="opts"]{background:#4a5a72}[data-v="main"] [data-go="recs"]{background:#85553a}#slotBtn{background:#3a7a3e}
+[data-v="main"] .mlist .mi.go{background:#3d8a2a;color:#fff;text-shadow:1px 1px 0 #000;border:2px solid #000}
+[data-v="main"] .mlist .mi.go:hover::before,[data-v="main"] .mlist .mi.go:focus-visible::before{color:#fff}
+[data-v="main"] .mlist .mi.go b{color:#ffe9a8}
+[data-v="main"] .mlist .mi.go:hover,[data-v="main"] .mlist .mi.go:focus-visible{border-color:var(--bone);filter:brightness(1.12)}
 .mi.go{background:var(--acc);color:#111;box-shadow:4px 4px 0 #000;margin-bottom:6px}
 .mi.go:hover,.mi.go:focus-visible{border-color:var(--bone)}
 .mi.go:hover::before,.mi.go:focus-visible::before{color:#111}
@@ -244,7 +248,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Undead</h2>
         <p class="tag">Kill the hordes. Survive the silent world.</p>
-        <p class="ver" aria-label="Game version">v1.46</p>
+        <p class="ver" aria-label="Game version">v1.47</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
@@ -2580,7 +2584,7 @@ let mapId=0,S,state='title',muted=false,shakeOn=true,diff='normal',view='main',l
 const DIFF={
   easy:{label:'Easy',cash:1,n:.75,hp:.75,spd:.85,dmg:.6,desc:'Fewer, slower, softer zombies. Boss every 15 waves. Cash x1.',
     boss:{every:15,hp:.85,dmg:.85,spd:.9,cd:[7,10],wind:.95,rush:2,enrage:0}},
-  normal:{label:'Normal',cash:1.5,n:1,hp:1,spd:1,dmg:1,desc:'The shift as intended. Boss every 10 waves. Cash x1.5.',
+  normal:{label:'Normal',cash:1.5,n:1,hp:1,spd:1,dmg:1,desc:'Boss every 10 waves. Cash x1.5.',
     boss:{every:10,hp:1.15,dmg:1,spd:1,cd:[4.5,6.5],wind:.75,rush:2.4,enrage:.35}},
   hard:{label:'Hard',cash:2.25,n:1.3,hp:1.25,spd:1.15,dmg:1.4,desc:'More of them, faster, and they bite harder. Boss every 5 waves. Cash x2.25.',
     boss:{every:5,hp:1.35,dmg:1.2,spd:1.1,cd:[2.6,4],wind:.55,rush:2.8,enrage:.55}},
