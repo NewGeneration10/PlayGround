@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lamplit Dead</title>
-<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Usual mode ends in victory after 200 waves; Endless mode never stops. Twenty maps including a Lunar Base, Abandoned Mall, Underground Bunker, Nuclear Power Plant, Redwood Forest, storm-tossed Cargo Ship, Warehouse, Research Lab, Mountain Observatory and Amusement Park. Usual mode ends at wave 200 with a giant final boss, The Hollow King, on every difficulty, and a victory screen when he falls. Achievements for surviving 10 minutes on every map and for unlocking every basic gun and every heavy weapon; a cheat jumps straight to the final wave. Two boss kinds, seven extra shop guns including an LMG, double barrel, minigun and sniper rifle, crawlers, leapers, acid retchers, bursting gasbags and armored riot zombies join the horde, and a two-seat gun truck lets one drive while the other works the machine gun. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
+<meta name="claude:search" content="Lamplit Dead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Usual mode ends in victory after 200 waves; Endless mode never stops. Twenty maps including a Lunar Base, Abandoned Mall, Underground Bunker, Nuclear Power Plant, Redwood Forest, storm-tossed Cargo Ship, Warehouse, Research Lab, Mountain Observatory and Amusement Park. Usual mode ends at wave 200 with a giant final boss, The Hollow King, on every difficulty, and a victory screen when he falls. Achievements for surviving 10 minutes on every map and for unlocking every basic gun, every melee weapon and every heavy weapon; melee weapons (baseball bat, machete, katana, sledgehammer, chainsaw) in the shop; a cheat jumps straight to the final wave. Two boss kinds, seven extra shop guns including an LMG, double barrel, minigun and sniper rifle, crawlers, leapers, acid retchers, bursting gasbags and armored riot zombies join the horde, and a two-seat gun truck lets one drive while the other works the machine gun. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -1823,6 +1823,12 @@ const GUNS={
   combat:{name:'Combat Shotgun',key:'',rate:.3,n:6,spread:.34,spd:250,life:.3,dmg:.9,shake:3,col:'#ffc46a',snd:'shotgun',len:8,tint:'#33363d'},
   lmg:{name:'LMG',key:'',rate:.085,n:1,spread:.09,spd:360,life:.7,dmg:1.8,shake:1.8,col:'#ffe27a',pierce:1,heavy:1,snd:'smg',len:9,tint:'#3a3f33'},
   sniper:{name:'Sniper Rifle',key:'',rate:1.1,n:1,spread:0,spd:620,life:.9,dmg:12,shake:3.5,col:'#ffffff',pierce:6,heavy:1,snd:'rifle',len:11,tint:'#3a4226'},
+  // melee: no ammo, hits every zombie in an arc in front of you
+  bat:{name:'Baseball Bat',key:'',rate:.42,n:0,dmg:3,melee:1,reach:13,arc:1.7,knock:95,shake:1.5,len:9,tint:'#b08050',grip:'#3a2a1a',snd:'swing'},
+  machete:{name:'Machete',key:'',rate:.3,n:0,dmg:3.4,melee:1,reach:14,arc:1.4,knock:40,shake:1,len:9,tint:'#c8ccd2',grip:'#2a2a2a',snd:'swing'},
+  katana:{name:'Katana',key:'',rate:.26,n:0,dmg:4.6,melee:1,reach:17,arc:1.6,knock:50,shake:1,len:11,tint:'#e8ecf0',grip:'#3a1a1a',snd:'swing'},
+  sledge:{name:'Sledgehammer',key:'',rate:.85,n:0,dmg:10,melee:1,reach:15,arc:2,knock:170,shake:4,len:9,tint:'#5a5e66',grip:'#8a6a40',head:1,snd:'swing'},
+  chainsaw:{name:'Chainsaw',key:'',rate:.07,n:0,dmg:.9,melee:1,reach:14,arc:1.15,knock:14,shake:.6,len:10,tint:'#9aa0a8',grip:'#d8a020',saw:1,snd:'saw'},
   minigun:{name:'Minigun',key:'',rate:.035,n:1,spread:.13,spd:360,life:.6,dmg:1.3,shake:1.6,col:'#ffe27a',heavy:1,spin:1,snd:'smg',len:9,tint:'#4a4a52'},
   // special weapons: bought in the Armory with banked cash, kept for good on the save slot
   rpg:{name:'Homing Launcher',key:7,rate:1.2,n:1,spread:.02,spd:150,life:1.7,dmg:12,shake:4,col:'#ff7a3a',boom:42,heavy:1,sp:1,home:1,snd:'launcher',len:9,tint:'#5c6b3a'},
@@ -1837,6 +1843,7 @@ const GUNS={
 };
 // magazine size and reload time (seconds) per gun; throwables have none
 const MAG={revolver:[6,1.6],dbarrel:[2,1.5],ar:[30,1.6],combat:[8,2],lmg:[100,3],sniper:[5,2],minigun:[200,3.2],pistol:[12,1],smg:[30,1.5],shotgun:[6,1.9],rifle:[8,1.7],launcher:[4,2.1],flamer:[80,2.2],rpg:[3,2.2],blaster:[24,1.5],shock:[10,1.8],freeze:[100,2],incen:[4,2.2],cannon:[2,2.4]};
+const INF=w=>w==='pistol'||!!(GUNS[w]&&GUNS[w].melee);
 const magCap=w=>!MAG[w]?0:w==='pistol'?MAG[w][0]:Math.min(MAG[w][0],S.P.ammo[w]||0);
 function magOf(w){const P=S.P;if(P.mag[w]==null)P.mag[w]=magCap(w);return Math.min(P.mag[w],w==='pistol'?99:P.ammo[w]||0)}
 function reload(){
@@ -1903,12 +1910,18 @@ const ICONSPEC={
   nuke:[[3,3,12,4,'#d8d2c4'],[15,4,3,2,'#c0392b'],[0,2,3,1,'#6f7b80'],[0,7,3,1,'#6f7b80'],[1,3,2,4,'#6f7b80'],[6,3,4,4,'#f5c542'],[7,4,2,2,'#1d1d1d']],
   molotov:[[7,4,6,6,'#3a7a3a'],[9,1,2,3,'#3a7a3a'],[9,0,2,1,'#e8e2d0'],[7,6,6,2,'#d8d2c4'],[8,8,4,2,'#c96a2b'],[11,0,2,1,'#ff9a2a'],[12,0,1,1,'#ffd25a'],[8,4,1,2,'#6fbf6f']],
 };
+Object.assign(ICONSPEC,{
+  bat:[[1,5,6,2,'#3a2a1a'],[7,4,8,4,'#b08050'],[15,3,5,6,'#c89a60'],[8,4,11,1,'#d8b080']],
+  machete:[[1,5,5,2,'#2a2a2a'],[6,4,1,4,'#5a5a5a'],[7,4,12,3,'#c8ccd2'],[7,4,12,1,'#eef2f6'],[19,5,1,2,'#c8ccd2']],
+  katana:[[0,5,6,2,'#3a1a1a'],[1,5,1,2,'#c9a640'],[4,5,1,2,'#c9a640'],[6,4,1,4,'#c9a640'],[7,5,13,1,'#e8ecf0'],[7,6,12,1,'#9aa0a8']],
+  sledge:[[1,5,12,2,'#8a6a40'],[13,1,6,10,'#5a5e66'],[13,1,6,2,'#8a8f99']],
+  chainsaw:[[1,3,8,6,'#d8a020'],[2,4,3,2,'#1b1a1c'],[9,4,11,3,'#9aa0a8'],[9,3,11,1,'#2b2d33'],[9,7,11,1,'#2b2d33']]});
 const ICONURL={},ICONCV={};
 for(const id in ICONSPEC){const c=document.createElement('canvas');c.width=22;c.height=12;const x=c.getContext('2d');
   x.fillStyle='#000';for(const[a,b,w,h]of ICONSPEC[id])x.fillRect(a,b,w+2,h+2);
   for(const[a,b,w,h,col]of ICONSPEC[id]){x.fillStyle=col;x.fillRect(a+1,b+1,w,h)}
   ICONCV[id]=c;ICONURL[id]=c.toDataURL()}
-const SHORT={revolver:'Rev',dbarrel:'2Brl',ar:'AR',combat:'Cmbt',lmg:'LMG',sniper:'Snpr',minigun:'Mini',pistol:'Pst',smg:'SMG',shotgun:'Shot',rifle:'Rifle',launcher:'Gren',flamer:'Fire',rpg:'RPG',blaster:'Blst',shock:'Shck',freeze:'Frz',incen:'Inc',cannon:'Cann',grenade:'Nade',molotov:'Molo'};
+const SHORT={bat:'Bat',machete:'Mach',katana:'Kat',sledge:'Sldg',chainsaw:'Saw',revolver:'Rev',dbarrel:'2Brl',ar:'AR',combat:'Cmbt',lmg:'LMG',sniper:'Snpr',minigun:'Mini',pistol:'Pst',smg:'SMG',shotgun:'Shot',rifle:'Rifle',launcher:'Gren',flamer:'Fire',rpg:'RPG',blaster:'Blst',shock:'Shck',freeze:'Frz',incen:'Inc',cannon:'Cann',grenade:'Nade',molotov:'Molo'};
 const AMMO_DROP={revolver:18,dbarrel:12,ar:60,combat:16,lmg:90,sniper:6,minigun:180,smg:70,shotgun:18,rifle:12,launcher:4,flamer:80,rpg:2,blaster:40,shock:8,freeze:80,incen:3,cannon:3};
 const ZT={
   walker:{hp:3,spd:19,r:4,dmg:10,pts:10},
@@ -1924,7 +1937,7 @@ const ZT={
 
 /* ---------- cash & shop ---------- */
 const CASH={walker:5,runner:8,brute:20,crawler:6,spitter:12,bloater:14,riot:18,leaper:12,boss:150};
-const UP_COST={revolver:[70,140,220],dbarrel:[90,170,260],ar:[110,190,290],combat:[120,200,300],lmg:[150,250,380],sniper:[140,240,360],minigun:[200,340,500],pistol:[50,110,190],smg:[80,150,240],shotgun:[90,170,260],rifle:[100,180,280],launcher:[120,200,300],flamer:[100,180,270],rpg:[300,500,800],blaster:[250,450,700],shock:[300,500,800],freeze:[250,450,700],incen:[300,500,800],cannon:[350,600,900]};
+const UP_COST={bat:[60,120,200],machete:[70,140,220],katana:[110,190,290],sledge:[100,180,280],chainsaw:[140,240,360],revolver:[70,140,220],dbarrel:[90,170,260],ar:[110,190,290],combat:[120,200,300],lmg:[150,250,380],sniper:[140,240,360],minigun:[200,340,500],pistol:[50,110,190],smg:[80,150,240],shotgun:[90,170,260],rifle:[100,180,280],launcher:[120,200,300],flamer:[100,180,270],rpg:[300,500,800],blaster:[250,450,700],shock:[300,500,800],freeze:[250,450,700],incen:[300,500,800],cannon:[350,600,900]};
 const AMMO_BUY={rpg:[4,90,'rockets'],blaster:[80,60,'cells'],shock:[20,70,'charges'],freeze:[150,60,'coolant'],incen:[6,90,'fire shells'],cannon:[6,100,'shells']};
 const UP_MAX=3;
 const SHOP=[
@@ -1952,6 +1965,11 @@ const SHOP=[
   {id:'ammo_lmg',cat:'Heavy weapons',name:'LMG rounds',desc:'+150 rounds',cost:()=>60,ok:P=>P.own.lmg,no:'Buy the lmg first',buy:P=>{P.ammo.lmg+=150}},
   {id:'ammo_sniper',cat:'Heavy weapons',name:'Sniper rifle rounds',desc:'+10 rounds',cost:()=>45,ok:P=>P.own.sniper,no:'Buy the sniper rifle first',buy:P=>{P.ammo.sniper+=10}},
   {id:'ammo_minigun',cat:'Heavy weapons',name:'Minigun rounds',desc:'+300 rounds',cost:()=>80,ok:P=>P.own.minigun,no:'Buy the minigun first',buy:P=>{P.ammo.minigun+=300}},
+  {id:'gun_bat',cat:'Melee weapons',name:'Baseball bat',desc:'Never runs out. Wide swing knocks zombies back',cost:()=>90,ok:P=>!P.own.bat,no:'Owned',buy:P=>{P.own.bat=1}},
+  {id:'gun_machete',cat:'Melee weapons',name:'Machete',desc:'Never runs out. Quick, sharp swings',cost:()=>130,ok:P=>!P.own.machete,no:'Owned',buy:P=>{P.own.machete=1}},
+  {id:'gun_katana',cat:'Melee weapons',name:'Katana',desc:'Never runs out. Longest reach and fast cuts',cost:()=>260,ok:P=>!P.own.katana,no:'Owned',buy:P=>{P.own.katana=1}},
+  {id:'gun_sledge',cat:'Melee weapons',name:'Sledgehammer',desc:'Never runs out. Slow, huge hits that send zombies flying',cost:()=>220,ok:P=>!P.own.sledge,no:'Owned',buy:P=>{P.own.sledge=1}},
+  {id:'gun_chainsaw',cat:'Melee weapons',name:'Chainsaw',desc:'Never runs out. Hold fire to keep cutting',cost:()=>380,ok:P=>!P.own.chainsaw,no:'Owned',buy:P=>{P.own.chainsaw=1}},
   {id:'med',cat:'Healing',name:'Medkit',desc:'+30 health',cost:()=>30,ok:P=>P.hp<100,no:'Health is full',buy:P=>{P.hp=Math.min(100,P.hp+30)}},
   {id:'surgery',cat:'Healing',name:'Field surgery',desc:'Back to full health',cost:()=>70,ok:P=>P.hp<100,no:'Health is full',buy:P=>{P.hp=100}},
   {id:'vest',cat:'Healing',name:'Body armor',desc:'+50 armor',cost:()=>45,ok:P=>P.armor<100,no:'Armor is full',buy:P=>{P.armor=Math.min(100,P.armor+50)}},
@@ -2150,8 +2168,9 @@ const MAPACH={street:['Street Lamp Vigil','Main Street Veteran'],downtown:['Conc
  forest:['Among Giants','Deep Woods'],cargo:['Sea Legs','Storm Rider'],warehouse:['Stock Count','Inventory Clear'],lab:['Test Subject','Breach Contained'],observatory:['Stargazer','Summit'],park:['Last Ride','Park Closed']};
 for(const m of MAPS){const n=MAPACH[m.id]||[m.name+' Survivor',m.name+' Veteran'];
   ACH.push({id:'mt_'+m.id,cat:'map',map:m.id,kind:'t',k:MAP_T,n:n[0],d:`Survive ${MAP_T/60} minutes in one shift on ${m.name}.`})}
-{const basic=Object.keys(GUNS).filter(g=>g!=='pistol'&&!GUNS[g].heavy&&!GUNS[g].toss),heavy=Object.keys(GUNS).filter(g=>GUNS[g].heavy);
+{const melee=Object.keys(GUNS).filter(g=>GUNS[g].melee),basic=Object.keys(GUNS).filter(g=>g!=='pistol'&&!GUNS[g].heavy&&!GUNS[g].toss&&!GUNS[g].melee),heavy=Object.keys(GUNS).filter(g=>GUNS[g].heavy);
  ACH.push({id:'gunsbasic',cat:'gun',list:basic,k:basic.length,n:'Full Rack',d:`Unlock every basic gun (${basic.map(g=>GUNS[g].name).join(', ')}).`},
+  {id:'gunsmelee',cat:'gun',list:melee,k:melee.length,n:'Up Close',d:`Unlock every melee weapon (${melee.map(g=>GUNS[g].name).join(', ')}).`},
   {id:'gunsheavy',cat:'gun',list:heavy,k:heavy.length,n:'Heavy Hitter',d:`Unlock every heavy weapon, Armory specials included (${heavy.map(g=>GUNS[g].name).join(', ')}).`})}
 const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'},special:{label:'Special',unit:'nukes'},final:{label:'Final boss',unit:'wins'},collect:{label:'Collection',unit:'characters'},map:{label:'Maps',unit:''},gun:{label:'Weapons',unit:''}};
 const ACHEACH=c=>c==='bmode'||c==='final'||c==='map'||c==='gun';
@@ -2292,11 +2311,11 @@ function snd(kind){
     f.frequency.value=kind==='thunder'?240:kind==='crash'?1500:kind==='shotgun'?1400:kind==='smg'?3200:kind==='rifle'?2800:kind==='launcher'?500:kind==='flamer'?900:2200;
     s.connect(f);f.connect(g);g.gain.value=kind==='thunder'?.35:kind==='smg'?.12:kind==='flamer'?.08:.2;s.start(n);return;
   }
-  if(kind==='surf'||kind==='wind'||kind==='geiger'){const len=kind==='surf'?2.6:kind==='wind'?2.2:.025;
+  if(kind==='surf'||kind==='wind'||kind==='geiger'||kind==='swing'){const len=kind==='surf'?2.6:kind==='wind'?2.2:kind==='swing'?.13:.025;
     const b=a.createBuffer(1,a.sampleRate*len,a.sampleRate),d=b.getChannelData(0);
     for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(kind==='geiger'?(1-i/d.length)**3:Math.sin(Math.PI*i/d.length)**2);
-    const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=kind==='surf'?650:kind==='wind'?420:5000;
-    s.connect(f);f.connect(g);g.gain.value=kind==='surf'?.16:kind==='wind'?.07:.05;s.start(n);return}
+    const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=kind==='surf'?650:kind==='wind'?420:kind==='swing'?1800:5000;
+    s.connect(f);f.connect(g);g.gain.value=kind==='surf'?.16:kind==='wind'?.07:kind==='swing'?.09:.05;s.start(n);return}
   const o=a.createOscillator();o.connect(g);
   const set=(type,f1,f2,dur,v)=>{o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+dur);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+dur);o.start(n);o.stop(n+dur)};
   if(kind==='hit')set('square',220,90,.06,.05);
@@ -2305,6 +2324,7 @@ function snd(kind){
   else if(kind==='pick')set('square',520,1040,.12,.07);
   else if(kind==='wave')set('triangle',330,660,.35,.1);
   else if(kind==='ach'){set('square',523,1046,.5,.08);const o2=a.createOscillator(),g2=a.createGain();o2.connect(g2);g2.connect(a.destination);o2.type='triangle';o2.frequency.setValueAtTime(784,n+.12);o2.frequency.setValueAtTime(1046,n+.24);g2.gain.setValueAtTime(.0001,n);g2.gain.setValueAtTime(.07,n+.12);g2.gain.exponentialRampToValueAtTime(.001,n+.6);o2.start(n);o2.stop(n+.6)}
+  else if(kind==='saw')set('sawtooth',120,96,.09,.03);
   else if(kind==='hum')set('sine',62,56,1.4,.05);
   else if(kind==='beep')set('square',1320,1300,.07,.022);
   else if(kind==='caw')set('sawtooth',640,380,.24,.03);
@@ -2396,7 +2416,7 @@ const STICK=46;
 const stick=(s,max=STICK)=>{if(!s)return{x:0,y:0,m:0};let dx=s.x-s.ox,dy=s.y-s.oy;const d=Math.hypot(dx,dy);if(d>max){dx*=max/d;dy*=max/d}return{x:dx/max,y:dy/max,m:Math.min(d/max,1)}};
 
 function swap(w){if(!S||!S.P.own[w]||S.P.cur===w)return;S.P.cur=w;S.P.cd=Math.max(S.P.cd,CM.rate?.03:.12);snd('click');hud(true)}
-function cycle(d){const o=Object.keys(GUNS).filter(w=>S.P.own[w]&&(w==='pistol'||S.P.ammo[w]>0));let i=o.indexOf(S.P.cur);swap(o[(i+d+o.length)%o.length])}
+function cycle(d){const o=Object.keys(GUNS).filter(w=>S.P.own[w]&&(INF(w)||S.P.ammo[w]>0));let i=o.indexOf(S.P.cur);swap(o[(i+d+o.length)%o.length])}
 
 /* ---------- game logic ---------- */
 /* ---------- bosses ---------- */
@@ -2476,6 +2496,7 @@ function spawnZ(type,at){
 function fire(){
   const P=S.P,g=GUNS[P.cur];
   if(P.rl>0)return;
+  if(g.melee){melee(P,g);return}
   if(P.cur!=='pistol'){if(P.ammo[P.cur]<=0){cycle(-1);return}}
   if(MAG[P.cur]){if(magOf(P.cur)<=0){reload();return}if(!S.CH.ammo)P.mag[P.cur]--}
   if(P.cur!=='pistol'&&!S.CH.ammo)P.ammo[P.cur]--;
@@ -2495,6 +2516,19 @@ function fire(){
   shake=Math.max(shake,g.shake);
   if(!(g.flame||g.frost)||(P.fs=(P.fs||0)+1)%4===0)snd(g.snd||(P.cur==='pistol'?'shot':P.cur));
   if(P.cur!=='pistol'&&P.ammo[P.cur]===0)setTimeout(()=>S&&cycle(-1),100);
+  hud(true);
+}
+function melee(P,g){
+  const lv=P.lv[P.cur]||0;P.cd=g.rate*(1-.1*lv)*(CM.rate||1)*(S.AB&&S.AB.id==='adren'&&S.AB.t>0?.65:1);
+  P.swT=P.swD=g.saw?.08:Math.min(.22,g.rate*.6);P.swW=P.cur;
+  let hit=0;const dmg=g.dmg*(1+.25*lv)*(CM.melee||1);
+  for(let i=S.Z.length-1;i>=0;i--){const z=S.Z[i],dx=z.x-P.x,dy=z.y-P.y,d=Math.hypot(dx,dy);
+    if(d>g.reach+(z.hr||z.r)||Math.abs(angDiff(Math.atan2(dy,dx),P.a))>g.arc/2+(d<8?1:0))continue;
+    z.hp-=dmg;z.flash=.08;hit++;const k=g.knock*(z.bs?.25:1);z.kx+=dx/(d||1)*k;z.ky+=dy/(d||1)*k;
+    blood(z.x,z.y,g.saw?3:6,g.head?90:60);if(z.hp<=0)killZ(z,i)}
+  if(hit){shake=Math.max(shake,g.shake);if(!g.saw||Math.random()<.3)snd('thud')}
+  if(!g.saw||(P.fs=(P.fs||0)+1)%3===0)snd(g.snd);
+  if(g.saw&&Math.random()<.5)S.FX.push({x:P.x+Math.cos(P.a)*10,y:P.y+Math.sin(P.a)*10,vx:rnd(-20,20),vy:rnd(-30,-5),life:.25,col:'#8a8f99'});
   hud(true);
 }
 function blood(x,y,n,spd=50,col){
@@ -2917,7 +2951,7 @@ function update(dt){
   if(!S.drive&&!P.moving){ // patch up a damaged car by standing beside it
     for(const c of S.C)if(!c.wreck&&c.hp<100&&Math.hypot(c.x-P.x,c.y-P.y)<20){c.hp=Math.min(100,c.hp+2.5*(CM.repair||1)*dt);if(Math.random()<dt*(CM.repair?9:4))S.FX.push({x:c.x+rnd(-8,8),y:c.y+rnd(-4,4),vx:rnd(-10,10),vy:rnd(-30,-15),life:.25,col:'#ffe9a8'});if(Math.random()<dt*(CM.repair?3:1.4))snd('click');break}
   }
-  reloadTick(dt);
+  reloadTick(dt);if(P.swT>0)P.swT-=dt;
   if(firing&&P.cd<=0)fire();
   if(MAG[P.cur]&&!(P.rl>0)&&!S.drive&&magOf(P.cur)<=0&&(P.cur==='pistol'||P.ammo[P.cur]>0))reload();
 
@@ -3679,6 +3713,14 @@ function drawGun(P,ox,oy){
   const g=GUNS[P.cur],len=g.len||{shotgun:7,smg:6,rifle:9,launcher:7,flamer:7}[P.cur]||5;
   const q=1/Z,tint=P.cur==='launcher'?'#3c4a2a':P.cur==='flamer'?'#7a1f17':g.tint;
   if(g.toss){cx.fillStyle=tint;cx.fillRect(RZ(bx+c*3)-q,RZ(by+s*3)-q,q*4,q*4);return}
+  if(g.melee){const sw=P.swT>0&&P.swW===P.cur?1-P.swT/P.swD:-1;
+    let a=P.a;if(sw>=0)a=g.saw?P.a+rnd(-.08,.08):P.a-g.arc/2+g.arc*sw;else if(!g.saw)a=P.a-.5;
+    const ca=Math.cos(a),sa=Math.sin(a),grip=g.head?len-2:Math.min(4,len*.4);
+    if(sw>=0&&!g.saw){cx.strokeStyle=`rgba(255,255,255,${.35*(1-sw)})`;cx.lineWidth=1;cx.beginPath();cx.arc(bx,by,len,P.a-g.arc/2,a);cx.stroke()}
+    for(let i=2;i<=len;i+=q){const head=i>grip;cx.fillStyle=head?(g.head?'#5a5e66':tint):g.grip;const w=head&&g.head?3:head&&(P.cur==='bat'&&i>len-3)?2.5:2;
+      cx.fillRect(RZ(bx+ca*i-sa*(w-2)/2),RZ(by+sa*i+ca*(w-2)/2),q*w,q*w)}
+    if(g.saw&&sw>=0){cx.fillStyle='#2b2d33';for(let i=grip;i<len;i+=1)if(((i+t*40)|0)%2)cx.fillRect(RZ(bx+ca*i+sa),RZ(by+sa*i-ca),q,q)}
+    return}
   if(tint){cx.fillStyle=tint;for(let i=3;i<=len-1;i+=q)cx.fillRect(RZ(bx+c*i+s*.8),RZ(by+s*i-c*.8),q*2,q*2)}
   for(let i=2;i<=len;i+=q){cx.fillStyle=i>=len-1?'#b0b5bf':i>=len-2?'#8a8f99':'#2b2d33';cx.fillRect(RZ(bx+c*i),RZ(by+s*i),q*2,q*2);if(i<len-1){cx.fillStyle='#4a4d55';cx.fillRect(RZ(bx+c*i),RZ(by+s*i),q,q)}}
 }
@@ -3881,14 +3923,14 @@ function hud(force){
   $('wv').textContent=S.mode==='endless'?S.wave:`${S.wave}/${WIN_WAVE}`;$('sc').textContent=S.score;
   if(S.score>REC.best[S.diff]&&!cheatRun()){REC.best[S.diff]=S.score;saveRec()}
   $('bs').textContent=REC.best[S.diff];
-  {const cur=GUNS[P.cur],am=MAG[P.cur]?`${magOf(P.cur)} / ${P.cur==='pistol'?'∞':Math.max(0,P.ammo[P.cur]-magOf(P.cur))}`:P.cur==='pistol'?'∞':P.ammo[P.cur];
+  {const cur=GUNS[P.cur],am=MAG[P.cur]?`${magOf(P.cur)} / ${P.cur==='pistol'?'∞':Math.max(0,P.ammo[P.cur]-magOf(P.cur))}`:INF(P.cur)?'∞':P.ammo[P.cur];
     $('wpnI').src=ICONURL[P.cur];$('wpnN').textContent=cur.name;$('wpnA').textContent=am+(P.lv[P.cur]?' · Lv'+(P.lv[P.cur]+1):'');
-    const avail=Object.keys(GUNS).filter(w=>P.own[w]&&(w==='pistol'||P.ammo[w]>0));
+    const avail=Object.keys(GUNS).filter(w=>P.own[w]&&(INF(w)||P.ammo[w]>0));
     $('wpnL').innerHTML=avail.map(w=>`<img src="${ICONURL[w]}" alt="" class="${w===P.cur?'on':''}">`).join('');
     $('wpn').setAttribute('aria-label',`Weapon: ${cur.name}, ammo ${am}. Tap to switch (${avail.indexOf(P.cur)+1} of ${avail.length})`)}
-  $('slots').innerHTML=Object.entries(GUNS).filter(([id,g])=>!(g.sp||g.gear)&&(!g.heavy||P.own[id])).map(([id,g])=>{
-    const own=P.own[id],am=(id==='pistol'?'∞':own?P.ammo[id]:'—')+(P.lv[id]?'<span class="lvl"> Lv'+(P.lv[id]+1)+'</span>':'');
-    return `<button data-w="${id}" title="${g.name}" aria-label="${g.name}${g.key!==''?', key '+g.key:''}" aria-pressed="${P.cur===id}" ${own&&(id==='pistol'||P.ammo[id]>0)?'':'disabled'}>${g.key} <span class="ln">${g.name}</span><span class="sn">${SHORT[id]||g.name}</span> <br>${am}</button>`;
+  $('slots').innerHTML=Object.entries(GUNS).filter(([id,g])=>!(g.sp||g.gear)&&(!(g.heavy||g.melee)||P.own[id])).map(([id,g])=>{
+    const own=P.own[id],am=(INF(id)?(own?'∞':'—'):own?P.ammo[id]:'—')+(P.lv[id]?'<span class="lvl"> Lv'+(P.lv[id]+1)+'</span>':'');
+    return `<button data-w="${id}" title="${g.name}" aria-label="${g.name}${g.key!==''?', key '+g.key:''}" aria-pressed="${P.cur===id}" ${own&&(INF(id)||P.ammo[id]>0)?'':'disabled'}>${g.key} <span class="ln">${g.name}</span><span class="sn">${SHORT[id]||g.name}</span> <br>${am}</button>`;
   }).join('');
 }
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&state==='play')swap(b.dataset.w)});
