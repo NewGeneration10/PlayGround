@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a10">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Lamplit Undead</title>
 <meta name="claude:search" content="Lamplit Undead is a top-down pixel-art zombie shooter played in the browser, with ten maps (Main Street, Downtown, Gas Station, Industrial Zone, Motel, Military Base, Arctic Base, Abandoned Factory, Subway Station and Desert Outpost), with snow, rain and sandstorm weather and deadly subway trains, opening on a main menu with map select, difficulty, settings, how-to-play and records screens over a street of shambling zombies. Move with WASD or a touch stick, aim with the mouse and fire a pistol, SMG or shotgun at waves of walkers, runners, brutes and bosses on a dark street lit by your flashlight. Hop into parked cars or armored patrol trucks to run zombies down, and pick up body armor to soak damage. Buy a rifle, grenade launcher or flamethrower in the shop, switch weapons from an icon switcher at the top left, and save up in the Armory for special weapons (homing launcher, energy blaster, shock rifle, freeze gun, incendiary launcher, heavy cannon) plus grenades and molotovs, a riot van, an APC and a tank with a turret you aim with the right stick, a helicopter gunship, SWAT and army squads that rappel in, spread out, fight beside you and drive any vehicle, but can be bitten, infected and turn, airstrikes, and a nuke that ends the shift in victory. Harder difficulties pay more cash. Usual mode ends in victory after 200 waves; Endless mode never stops. Twenty maps including a Lunar Base, Abandoned Mall, Underground Bunker, Nuclear Power Plant, Redwood Forest, storm-tossed Cargo Ship, Warehouse, Research Lab, Mountain Observatory and Amusement Park. Usual mode ends at wave 200 with a giant final boss, The Hollow King, on every difficulty, and a victory screen when he falls. Achievements for surviving 10 minutes on every map and for unlocking every basic gun, every melee weapon and every heavy weapon; melee weapons (baseball bat, machete, katana, sledgehammer, axe, combat knife, crowbar, shovel, pickaxe) in the shop; wave 100 brings a mid-game boss, The Siegebreaker, with a pack of bosses on every difficulty; a cheat jumps straight to the final wave. Two boss kinds, seven extra shop guns including an LMG, double barrel, minigun and sniper rifle, crawlers, leapers, acid retchers, bursting gasbags and armored riot zombies join the horde, and a two-seat gun truck lets one drive while the other works the machine gun. Five specialists (Adrenaline, Phantom, Cryo Specialist, Shock Trooper and Chrono) each have a timed ability, and every gun now has a magazine to reload. A cheat menu offers god mode, infinite ammo and cash, weather and zombie controls, and weapon, vehicle and helicopter spawning (cheats pause achievements for that shift only). Earn cash for kills and waves and spend it in a shop on ammo, healing and weapon upgrades. Pick from 15 unlockable survivors, chase 31 achievements for zombie and boss kills and a nuke victory, and keep progress in three save slots. A retro arcade twin-stick survival game in a blood-red cabinet frame, played in landscape; vehicle shop adds a police cruiser and ambulance with working sirens that lure zombies, ambulance back doors that drop medkits, a missile launcher truck firing homing salvos and a super tank; deployable sentry guns; supply crates parachute down with medkits and ammo; special guns: a plasma gun that melts zombies into goo, a disintegrator that crumbles them to glowing dust, and a laser beam that slices them in two; tanks and the APC reload after a set number of shots; more grenades: smoke that blinds zombies, flashbang stun, freeze grenade, toxic gas, cluster bomblets and a beeping decoy; snow, blizzards, sandstorms and rain slow players, allies, zombies and vehicles; five more characters drawn from the front, back and side: Construction Worker, Wildland Firefighter and Astronaut, plus specialists Hazmat Survivor (toxic purge) and Armored Knight (sweeping cleave); players catch fire and burn; zombies are also drawn from the front, back and side; green in-game HUD and colour-coded main menu buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}button,.pz,.use{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 :root{color-scheme:dark;--bg:#2a0a0e;--case:#10301b;--bone:#f4e9d8;--dim:#c9a99a;--acc:#b6e35a;--red:#e23b2e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--bone);font:16px/1.5 "Press Start 2P",monospace;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;align-items:center}
@@ -250,7 +253,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Undead</h2>
         <p class="tag">Kill the hordes. Survive the silent world.</p>
-        <p class="ver" aria-label="Game version">v1.54</p>
+        <p class="ver" aria-label="Game version">v1.55</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
@@ -2855,9 +2858,11 @@ function banner(a,b,lock){const now=performance.now();if(!lock&&banLock>now)retu
 /* ---------- audio ---------- */
 let ac=null;
 function au(){if(muted)return null;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
+const SNDT={};let sndWin=0,sndN=0;
 function snd(kind){
   if(kind==='cannon'){snd('launcher');snd('thud');return}
   const a=au();if(!a)return;const n=a.currentTime;
+  if(n-(SNDT[kind]||-1)<.045)return;if(n-sndWin>.25){sndWin=n;sndN=0}if(++sndN>7&&kind!=='boom'&&kind!=='pick')return;SNDT[kind]=n;
   const g=a.createGain();g.connect(a.destination);
   if(kind==='shot'||kind==='shotgun'||kind==='smg'||kind==='boom'||kind==='rifle'||kind==='launcher'||kind==='flamer'||kind==='thunder'||kind==='crash'){
     const len=kind==='thunder'?1.6:kind==='crash'?.35:kind==='shotgun'?.22:kind==='boom'?.4:kind==='rifle'?.16:kind==='launcher'?.18:kind==='flamer'?.2:.09;
@@ -2965,7 +2970,8 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 addEventListener('blur',()=>{keys.clear();mouse.down=false;if(state==='play')pause(true)});
-function toLocal(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H,r}}
+let cvR=null;const cvRect=()=>cvR||(cvR=cv.getBoundingClientRect());for(const ev of['resize','orientationchange','scroll'])addEventListener(ev,()=>{cvR=null},{passive:true});document.addEventListener('fullscreenchange',()=>{cvR=null});
+function toLocal(e){const r=cv.getBoundingClientRect();cvR=r;return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H,r}}
 cv.addEventListener('mousemove',e=>{const p=toLocal(e);mouse.x=p.x;mouse.y=p.y;mouse.used=true});
 cv.addEventListener('mousedown',e=>{if(e.button===0){mouse.down=true;au()}else if(e.button===2&&state==='play')useAbility()});
 addEventListener('mouseup',()=>mouse.down=false);
@@ -4139,7 +4145,7 @@ function mapLoot(){if(!MAP.loot||!S)return;const P=S.P;let n=S.PK.filter(k=>k.lo
     S.PK.push({x,y,type,t:45,loot:1});n++}}
 
 /* ---------- rendering ---------- */
-const dk=document.createElement('canvas');dk.width=W*Z;dk.height=H*Z;const dx=dk.getContext('2d');dx.setTransform(Z,0,0,Z,0,0);
+const dk=document.createElement('canvas');dk.width=W;dk.height=H;const dx=dk.getContext('2d'); // the soft darkness is drawn at half resolution and smoothed up: a quarter of the pixels
 function drawSprite(sp,frame,face,x,y,sc,flash){
   const set=flash==='red'?(face<0?sp.rl:sp.rr):flash?sp.w:face<0?sp.l:sp.r;const im=set[frame];
   cx.drawImage(im,RZ(x-sp.w0*sc/2)-.5*sc,RZ(y-sp.h0*sc/2)-.5*sc,(sp.w0+1)*sc,(sp.h0+1)*sc);
@@ -4320,7 +4326,7 @@ function drawHud2(P,ox,oy){
   }
   // touch sticks
   if(coarse&&state==='play'){
-    const r=cv.getBoundingClientRect(),k=W/r.width,rad=STICK*k;
+    const r=cvRect(),k=W/r.width,rad=STICK*k;
     const pads=[[touch.move,W*.16,H*.74,'#b6e35a'],[touch.aim,W*.84,H*.74,'#e23b2e']];
     cx.lineWidth=1;
     for(const[s,hx,hy,col]of pads){
@@ -4350,6 +4356,7 @@ function drawGun(P,ox,oy){
   if(tint){cx.fillStyle=tint;for(let i=3;i<=len-1;i+=q)cx.fillRect(RZ(bx+c*i+s*.8),RZ(by+s*i-c*.8),q*2,q*2)}
   for(let i=2;i<=len;i+=q){cx.fillStyle=i>=len-1?'#b0b5bf':i>=len-2?'#8a8f99':'#2b2d33';cx.fillRect(RZ(bx+c*i),RZ(by+s*i),q*2,q*2);if(i<len-1){cx.fillStyle='#4a4d55';cx.fillRect(RZ(bx+c*i),RZ(by+s*i),q,q)}}
 }
+const GLOW=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return c})();
 function lightLayer(P,ox,oy){
   let A=.8;
   if(MAP&&MAP.day){dayLayer(ox,oy);const d=S?evDim():0;if(d<=.01){lampPosts(ox,oy);return}A=.78*d}
@@ -4357,7 +4364,7 @@ function lightLayer(P,ox,oy){
   dx.globalCompositeOperation='source-over';dx.clearRect(0,0,W,H);
   dx.fillStyle=`rgba(8,5,18,${A})`;dx.fillRect(0,0,W,H);
   dx.globalCompositeOperation='destination-out';
-  const glow=(x,y,r,a)=>{const g=dx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');dx.fillStyle=g;dx.beginPath();dx.arc(x,y,r,0,7);dx.fill()};
+  const glow=(x,y,r,a)=>{if(x<-r||y<-r||x>W+r||y>H+r)return;dx.globalAlpha=a;dx.drawImage(GLOW,x-r,y-r,r*2,r*2);dx.globalAlpha=1};
   // street lamps
   LAMPS.forEach(([lx,ly],i)=>{const k=lampK(i);if(k>0)glow(lx-ox,ly-oy,52,.75*Math.min(1,k))});
   if(S)for(const c of S.C){if(c.wreck||c!==S.drive)continue;
@@ -4379,7 +4386,7 @@ function lightLayer(P,ox,oy){
   if(S&&S.drive&&S.drive.turret){const c=S.drive;glow(c.x+Math.cos(c.ta)*40-ox,c.y+Math.sin(c.ta)*40-oy,40,.7)}
   if(S)for(const b of S.B)if(b.energy||b.home)glow(b.x-ox,b.y-oy,14,.7);
   for(const e of evL())if(e.light)e.light(glow,ox,oy);
-  cx.drawImage(dk,0,0,W,H);
+  cx.imageSmoothingEnabled=true;cx.drawImage(dk,0,0,W,H);cx.imageSmoothingEnabled=false;
   lampPosts(ox,oy);
 }
 /* weather: snow, heavy rain or blowing sand over the whole view; events can make it heavier */
