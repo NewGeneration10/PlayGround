@@ -113,14 +113,15 @@ body.touch .use kbd{display:none}
 .slots span{color:inherit;font-size:inherit;margin:0;display:inline}.slots .sn{display:none}.stat{flex:none}
 .stat b.acc{color:var(--acc)}
 .screen{position:relative;border:3px solid #000;background:#000;line-height:0}
-canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;display:block;touch-action:none;cursor:crosshair}
+canvas{width:100%;aspect-ratio:var(--ar,16/9);image-rendering:pixelated;image-rendering:crisp-edges;display:block;touch-action:none;cursor:crosshair}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;line-height:1.6;background:rgba(4,22,10,.72);padding:16px}
 .ov[hidden]{display:none}
 .ov h2{font-size:clamp(18px,5cqi,38px);margin:0;color:var(--bone);text-shadow:3px 3px 0 #000;font-weight:400}
 .ov p{margin:0;font-size:clamp(8px,1.7cqi,11px);color:var(--dim);max-width:52ch}
 .tp{display:none}body.touch .tp{display:block}body.touch .kp{display:none}
 .case:fullscreen{display:flex;flex-direction:column;justify-content:center;border:0;overflow:auto}
-.case:fullscreen .screen{width:min(100%,calc((100vh - 130px)*16/9));margin:0 auto}
+.case:fullscreen .screen{width:min(100%,calc((100dvh - var(--overf,46px))*var(--ar,16/9)));margin:0 auto}
+.case:fullscreen{position:relative;padding:4px 6px;justify-content:flex-start}.case:fullscreen .hud{margin-bottom:4px;padding-right:212px;flex-wrap:nowrap}.case:fullscreen .hud span{margin-bottom:2px}.case:fullscreen .foot{position:absolute;top:4px;right:8px;bottom:auto;left:auto;margin:0;flex-direction:row;align-items:center}.case:fullscreen .foot>div{display:none}.case:fullscreen .foot>span{position:static;display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px}.case:fullscreen .foot .mute{display:inline-block;white-space:nowrap}.case:fullscreen .mute{padding:4px 8px;font-size:8px;min-height:0;width:auto}
 .ov p b{color:var(--acc);font-weight:400}
 .btn{display:none;font:inherit;font-size:13px;background:var(--acc);color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px 20px;min-height:44px;cursor:pointer}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
@@ -219,14 +220,14 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
 .hud{margin-bottom:8px}h1{margin:2px 0 8px}
 @media(min-height:541px){main{padding:8px 14px 10px}.case{padding:8px}.foot{margin-top:5px}}
 @media(min-width:1100px) and (min-height:541px){main{position:relative}.foot>span{position:absolute;top:12px;right:14px}}
-main{width:min(100%,calc((100dvh - var(--over,164px))*16/9 + 34px))}@media(min-width:1100px) and (min-height:541px){main{--over:146px}}
-@media(max-height:540px) and (min-aspect-ratio:17/10){main{width:min(100%,calc((100dvh - var(--overp,62px))*16/9 + 28px),100vw - 170px)}.hud span{margin-bottom:2px}.hud{margin-bottom:5px}}
+main{width:min(100%,calc((100dvh - var(--over,164px))*var(--ar,16/9) + 34px))}@media(min-width:1100px) and (min-height:541px){main{--over:146px}}
+@media(max-height:540px) and (min-aspect-ratio:17/10){main{width:min(100%,calc((100dvh - var(--overp,62px))*var(--ar,16/9) + 28px),100vw - 170px)}.hud span{margin-bottom:2px}.hud{margin-bottom:5px}}
 /* compact main menu whenever the game view is small (not only short windows), so the menu fits without scrolling */
-@media(orientation:landscape){@container (max-width:900px){.mlist.grid{grid-template-columns:repeat(3,1fr);width:min(100%,560px);gap:3px}.mlist.grid .go{grid-column:auto/span 3}.mlist.grid:has(#cont:not([hidden])) .go{grid-column:auto/span 3}.mlist.grid .mi:not(.go){font-size:8px;padding:4px 5px;min-height:32px}.ov h2.logo{font-size:20px;margin-bottom:0}.ov.menu{padding:8px}.view[data-v="main"]{gap:8px}}}
+html.mc .mlist.grid{grid-template-columns:repeat(3,1fr);width:min(100%,560px);gap:3px}html.mc .mlist.grid .go{grid-column:auto/span 3}html.mc .mlist.grid:has(#cont:not([hidden])) .go{grid-column:auto/span 3}html.mc .mlist.grid .mi:not(.go){font-size:8px;padding:4px 5px;min-height:32px}html.mc .ov h2.logo{font-size:20px;margin-bottom:0}html.mc .ov.menu{padding:8px}html.mc .view[data-v="main"]{gap:8px}
 /* main menu buttons: a little bigger at every size (last, so these win) */
 .ov.menu [data-v="main"] .mlist.grid{width:min(100%,680px);gap:7px}.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:clamp(11px,2.3cqi,16px);min-height:56px;padding:9px 12px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:clamp(12px,2.5cqi,17px);min-height:58px}
-@media(orientation:landscape){@container (max-width:1000px){.ov.menu .view[data-v="main"]{gap:8px}.ov.menu [data-v="main"] .mlist.grid{gap:6px}.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:15px;min-height:51px;padding:7px 10px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:16px;min-height:53px}}}
-@media(orientation:landscape){@container (max-width:900px){.ov.menu [data-v="main"] .mlist.grid{width:min(100%,700px);gap:5px}.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:11px;min-height:44px;padding:4px 6px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:13px;min-height:48px}}}
+html.mt .ov.menu .view[data-v="main"]{gap:8px}html.mt .ov.menu [data-v="main"] .mlist.grid{gap:6px}html.mt .ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:15px;min-height:51px;padding:7px 10px}html.mt .ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:16px;min-height:53px}
+html.mc .ov.menu [data-v="main"] .mlist.grid{width:min(100%,700px);gap:5px}html.mc .ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:11px;min-height:44px;padding:4px 6px}html.mc .ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:13px;min-height:48px}
 @media(max-height:540px){.ov.menu [data-v="main"] .mlist.grid{gap:4px}.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:10px;min-height:41px;padding:3px 5px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:12px;min-height:42px}.ov.menu .view[data-v="main"]{gap:5px}}
 @media(orientation:portrait){@container (max-width:560px){.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:11px;min-height:54px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:13px;min-height:54px}}}
 /* main menu on very short screens: room for the copyright and version in the bottom corners */
@@ -285,7 +286,7 @@ main{width:min(100%,calc((100dvh - var(--over,164px))*16/9 + 34px))}@media(min-w
         </nav>
         <p class="hint warn" id="saveWarn" hidden>This browser is not letting the game save. Progress will be lost when you close it.</p>
         <p class="hint" id="diffDesc"></p>
-        <div class="mfoot"><p class="copy">© 2026 Quillmoth Studios. All rights reserved.</p><p class="ver" aria-label="Game version">v1.62</p></div>
+        <div class="mfoot"><p class="copy">© 2026 Quillmoth Studios. All rights reserved.</p><p class="ver" aria-label="Game version">v1.63</p></div>
       </div>
       <div class="view" data-v="armory" hidden>
         <h3>Armory</h3>
@@ -412,7 +413,7 @@ main{width:min(100%,calc((100dvh - var(--over,164px))*16/9 + 34px))}@media(min-w
 </main>
 <script>
 {
-const W=224,H=126,WW=640,WH=400,Z=2; // W×H world units in view, drawn at Z device pixels per unit
+let W=224;const H=126,WW=640,WH=400,Z=2; // W×H world units in view, drawn at Z device pixels per unit
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 cx.imageSmoothingEnabled=false;
 const $=id=>document.getElementById(id);
@@ -4163,6 +4164,25 @@ function mapLoot(){if(!MAP.loot||!S)return;const P=S.P;let n=S.PK.filter(k=>k.lo
 
 /* ---------- rendering ---------- */
 const dk=document.createElement('canvas');dk.width=W;dk.height=H;const dx=dk.getContext('2d'); // the soft darkness is drawn at half resolution and smoothed up: a quarter of the pixels
+
+/* fit the game view to the window: wider screens see more of the street left and right (same zoom), so the picture fills the space */
+function fitView(){
+  const vw=innerWidth,vh=innerHeight,fs=!!document.fullscreenElement,portrait=vh>vw;
+  const phone=!fs&&vh<=540&&vw/vh>=1.7;
+  let aw,ah;
+  if(portrait){aw=16;ah=9}
+  else if(fs){aw=vw-12;ah=vh-46}
+  else if(phone){aw=vw-170-28;ah=vh-64}
+  else{aw=vw-34-28;ah=vh-(vw>=1100&&vh>=541?148:166)}
+  const ar=Math.max(16/9,Math.min(2.6,aw/Math.max(1,ah)));
+  const nw=Math.floor(H*ar);
+  document.documentElement.style.setProperty('--ar',String(nw/H));
+  if(nw!==W){W=nw;cv.width=W*Z;cv.height=H*Z;dk.width=W;dk.height=H;cx.imageSmoothingEnabled=false}
+  cvR=null;
+  /* menu density follows the game view's height (not its width, which now stretches) */
+  requestAnimationFrame(()=>{const h=cv.getBoundingClientRect().height,de=document.documentElement;const big=vw>vh&&vh>540;de.classList.toggle('mc',big&&h<500);de.classList.toggle('mt',big&&h<620)})}
+for(const ev of['resize','orientationchange'])addEventListener(ev,fitView);document.addEventListener('fullscreenchange',()=>{fitView();setTimeout(fitView,250)});
+fitView();
 function drawSprite(sp,frame,face,x,y,sc,flash){
   const set=flash==='red'?(face<0?sp.rl:sp.rr):flash?sp.w:face<0?sp.l:sp.r;const im=set[frame];
   cx.drawImage(im,RZ(x-sp.w0*sc/2)-.5*sc,RZ(y-sp.h0*sc/2)-.5*sc,(sp.w0+1)*sc,(sp.h0+1)*sc);
