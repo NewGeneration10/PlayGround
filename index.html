@@ -126,7 +126,7 @@ canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:cr
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 .ov{overflow:auto;justify-content:safe center}
 .screen{container-type:inline-size}
-.ov.menu .ver{position:absolute;right:8px;bottom:6px;margin:0;font-size:9px;line-height:1;opacity:.55;letter-spacing:.5px;pointer-events:none}
+.ov.menu .ver{position:absolute;right:8px;bottom:6px;margin:0;font-size:9px;line-height:1;opacity:.55;letter-spacing:.5px;pointer-events:none}.ov.menu .copy{position:absolute;left:8px;bottom:6px;margin:0;font-size:8px;line-height:1;opacity:.55;letter-spacing:.3px;pointer-events:none}.ov:not(.menu) .copy{display:none}
 .ov.menu{background:radial-gradient(closest-side,rgba(4,22,10,.78),rgba(4,22,10,.3))}
 .ov h2.logo{font-size:clamp(22px,8cqi,60px);text-shadow:4px 4px 0 #6e0d10,7px 7px 0 #000}
 .tag{color:var(--acc)!important}
@@ -253,7 +253,8 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
       <div class="view" data-v="main">
         <h2 class="logo">Lamplit Undead</h2>
         <p class="tag">Kill the hordes. Survive the silent world.</p>
-        <p class="ver" aria-label="Game version">v1.55</p>
+        <p class="ver" aria-label="Game version">v1.56</p>
+        <p class="copy">© 2026 Quillmoth Studios. All rights reserved.</p>
         <nav class="mlist grid" aria-label="Main menu">
           <button class="mi go" id="cont" hidden>Continue game <b id="contLbl"></b></button>
           <button class="mi go" id="play">New game</button>
