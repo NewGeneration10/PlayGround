@@ -216,8 +216,13 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
 @media(max-width:600px){.slots .ln{display:none}.slots .sn{display:inline}.slots{flex-wrap:wrap}main{padding:8px}.case{padding:6px}.hud{gap:8px 10px}.slots button{min-width:56px;padding:6px}}
 /* compact main menu whenever the game view is small (not only short windows), so the menu fits without scrolling */
 @media(orientation:landscape){@container (max-width:900px){.mlist.grid{grid-template-columns:repeat(3,1fr);width:min(100%,560px);gap:3px}.mlist.grid .go{grid-column:auto/span 3}.mlist.grid:has(#cont:not([hidden])) .go{grid-column:auto/span 3}.mlist.grid .mi:not(.go){font-size:8px;padding:4px 5px;min-height:32px}.ov h2.logo{font-size:20px;margin-bottom:0}.ov.menu{padding:8px}.view[data-v="main"]{gap:8px}}}
+/* main menu buttons: a little bigger at every size (last, so these win) */
+.ov.menu [data-v="main"] .mlist.grid{width:min(100%,600px);gap:6px}.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:clamp(10px,2.1cqi,14px);min-height:48px;padding:8px 10px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:clamp(11px,2.3cqi,15px);min-height:50px}
+@media(orientation:landscape){@container (max-width:900px){.ov.menu [data-v="main"] .mlist.grid{width:min(100%,640px);gap:4px}.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:10px;min-height:38px;padding:4px 6px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:12px;min-height:42px}}}
+@media(max-height:540px){.ov.menu [data-v="main"] .mlist.grid{gap:4px}.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:9px;min-height:37px;padding:3px 5px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:11px;min-height:38px}.ov.menu .view[data-v="main"]{gap:6px}}
+@media(orientation:portrait){@container (max-width:560px){.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:10px;min-height:46px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:12px;min-height:46px}}}
 /* main menu on very short screens: room for the copyright and version in the bottom corners */
-@media(max-height:340px){.ov.menu .view[data-v="main"]{gap:5px}.mfoot{padding-top:0}.mfoot .copy{line-height:1.1}[data-v="main"] .mlist.grid .mi:not(.go){min-height:25px;padding:2px 5px}[data-v="main"] .mlist.grid .mi.go{padding-top:4px;padding-bottom:4px}.ov.menu h2.logo{font-size:17px}.ov.menu .tag{margin:0}}
+@media(max-height:340px){.ov.menu .view[data-v="main"]{gap:5px}.mfoot{padding-top:0}.mfoot .copy{line-height:1.1}.ov.menu [data-v="main"] .mlist.grid .mi:not(.go){font-size:8px;min-height:27px;padding:2px 5px}.ov.menu [data-v="main"] .mlist.grid .mi.go{font-size:10px;min-height:35px;padding-top:3px;padding-bottom:3px}.ov.menu h2.logo{font-size:17px}.ov.menu .tag{margin:0}}
 </style>
 </head>
 <body>
@@ -272,7 +277,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
         </nav>
         <p class="hint warn" id="saveWarn" hidden>This browser is not letting the game save. Progress will be lost when you close it.</p>
         <p class="hint" id="diffDesc"></p>
-        <div class="mfoot"><p class="copy">© 2026 Quillmoth Studios. All rights reserved.</p><p class="ver" aria-label="Game version">v1.58</p></div>
+        <div class="mfoot"><p class="copy">© 2026 Quillmoth Studios. All rights reserved.</p><p class="ver" aria-label="Game version">v1.59</p></div>
       </div>
       <div class="view" data-v="armory" hidden>
         <h3>Armory</h3>
