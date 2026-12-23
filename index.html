@@ -214,6 +214,13 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
 @media(max-height:540px){.mlist.grid{grid-template-columns:repeat(3,1fr);width:min(100%,560px);gap:3px}.mlist.grid .go{grid-column:auto/span 3}.mlist.grid:has(#cont:not([hidden])) .go{grid-column:auto/span 3}.mlist.grid .mi:not(.go){font-size:8px;padding:4px 5px;min-height:32px}.ov h2.logo{font-size:20px;margin-bottom:0}.ov.menu{justify-content:safe center;padding:8px}.achhead,.achl{font-size:7px}.ac{padding:4px 6px}.achpop{padding:5px 8px;top:6px}.achpop svg{width:22px;height:22px}.use{min-height:40px;padding:4px 10px 4px 6px}.use svg{width:32px;height:18px}.chars .mc span{display:block;font-size:.95em}.chars .mc .perk{display:none}.sl dl{grid-template-columns:auto 1fr auto 1fr}.evt{padding:3px 6px;left:6px;top:6px}.slots .ln{display:none}.slots .sn{display:inline}.slots{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}.slots button{white-space:nowrap;padding:4px 4px;flex:none}.slots:has(button:nth-child(4)){flex:none;display:grid;grid-template-rows:1fr 1fr;grid-auto-flow:column;gap:2px 3px}.slots:has(button:nth-child(4)) br{display:none}.hud:has(.slots button:nth-child(4)){gap:4px 8px}.slots:has(button:nth-child(4)) button{min-height:0;padding:2px 3px;line-height:1.4}.slots .lvl{display:none}.hp{min-width:50px}.hud{gap:6px 8px}.stat:nth-last-child(2){display:none}#diffDesc{display:none}.maps{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.mc span,.mev{display:none}.sg{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.si{min-height:38px;padding:4px 6px}.tag{display:none}.ov{gap:8px}.view{gap:6px}.mi{min-height:36px;padding:5px 10px}.ov h2,.ov h2.logo{font-size:22px}.mlist{display:grid;grid-template-columns:1fr 1fr;width:min(100%,460px)}.mlist .go{grid-column:1/-1;margin-bottom:2px}.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cards div{padding:3px 6px}.cards img{width:20px;height:24px}main{width:min(100%,calc((100vh - 104px)*16/9 + 28px));padding:4px 8px}h1,.foot>div{display:none}.case{padding:6px}.hud{margin-bottom:6px;gap:6px 12px;font-size:9px}.hud span{margin-bottom:2px}.slots button{min-height:40px;min-width:0;padding:4px 6px;font-size:8px}.foot{margin-top:4px}.hud{flex-wrap:nowrap}.hp{flex:1 1 130px}.hp span{white-space:nowrap;margin-bottom:2px}.arl{margin-top:3px}.hp .bar{height:7px}.slots button{min-width:0;font-size:7px;line-height:1.5}.stat:last-child{display:none}.stat b{font-size:11px}.slots{gap:4px}}
 @media(max-height:540px) and (min-aspect-ratio:17/10){main{width:min(100%,calc((100dvh - 96px)*16/9 + 28px),100vw - 170px)}.foot{position:fixed;right:max(6px,env(safe-area-inset-right));bottom:8px;flex-direction:column;align-items:flex-end;margin:0;z-index:5}.foot span{display:flex;flex-direction:column;gap:6px}.foot .mute{width:76px;font-size:7px;padding:5px 3px}}
 @media(max-width:600px){.slots .ln{display:none}.slots .sn{display:inline}.slots{flex-wrap:wrap}main{padding:8px}.case{padding:6px}.hud{gap:8px 10px}.slots button{min-width:56px;padding:6px}}
+/* bigger game view: health and armor side by side on one row, tighter spacing, no fixed width cap */
+.hp{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:1fr;column-gap:16px}.hp .arl{margin-top:0}
+.hud{margin-bottom:8px}h1{margin:2px 0 8px}
+@media(min-height:541px){main{padding:8px 14px 10px}.case{padding:8px}.foot{margin-top:5px}}
+@media(min-width:1100px) and (min-height:541px){main{position:relative}.foot>span{position:absolute;top:12px;right:14px}}
+main{width:min(100%,calc((100dvh - var(--over,164px))*16/9 + 34px))}@media(min-width:1100px) and (min-height:541px){main{--over:146px}}
+@media(max-height:540px) and (min-aspect-ratio:17/10){main{width:min(100%,calc((100dvh - var(--overp,62px))*16/9 + 28px),100vw - 170px)}.hud span{margin-bottom:2px}.hud{margin-bottom:5px}}
 /* compact main menu whenever the game view is small (not only short windows), so the menu fits without scrolling */
 @media(orientation:landscape){@container (max-width:900px){.mlist.grid{grid-template-columns:repeat(3,1fr);width:min(100%,560px);gap:3px}.mlist.grid .go{grid-column:auto/span 3}.mlist.grid:has(#cont:not([hidden])) .go{grid-column:auto/span 3}.mlist.grid .mi:not(.go){font-size:8px;padding:4px 5px;min-height:32px}.ov h2.logo{font-size:20px;margin-bottom:0}.ov.menu{padding:8px}.view[data-v="main"]{gap:8px}}}
 /* main menu buttons: a little bigger at every size (last, so these win) */
@@ -278,7 +285,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
         </nav>
         <p class="hint warn" id="saveWarn" hidden>This browser is not letting the game save. Progress will be lost when you close it.</p>
         <p class="hint" id="diffDesc"></p>
-        <div class="mfoot"><p class="copy">© 2026 Quillmoth Studios. All rights reserved.</p><p class="ver" aria-label="Game version">v1.61</p></div>
+        <div class="mfoot"><p class="copy">© 2026 Quillmoth Studios. All rights reserved.</p><p class="ver" aria-label="Game version">v1.62</p></div>
       </div>
       <div class="view" data-v="armory" hidden>
         <h3>Armory</h3>
@@ -4208,7 +4215,7 @@ function render(){
       if(k<.6&&!r.quick){cx.save();cx.translate(R(X),R(Y));cx.rotate(Math.PI/2*r.face);cx.globalAlpha=.9;drawSprite(sp,0,1,0,0,1,false);cx.restore();if(k>.3&&Math.floor(t*10)%2){cx.fillStyle='#9cf06a';cx.fillRect(R(X)-1,R(Y)-6,1,1)}}
       else{const q=r.quick?k:(k-.6)/.4;cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(R(X)-3,R(Y)+4,7,2);cx.save();cx.beginPath();cx.rect(X-12,Y-20,24,14+q*16);cx.clip();drawSprite(sp,0,r.face,X,Y+(1-q)*8,1,Math.floor(t*14)%3===0);cx.restore()}
       continue}
-    if(a.al){const al=a.al,sp=ALSPR[al.type];
+    if(a.al){const al=a.al,cs=CHSPR[{swat:'swat',army:'military'}[al.type]],sp=cs?dirSheet(cs,al.a||0):ALSPR[al.type]; // backups wear their matching character's sprite: SWAT Operator, Military Soldier
       if(al.drop>0){const h=al.drop/al.drop0*al.alt;cx.strokeStyle='rgba(30,26,22,.9)';cx.lineWidth=1;cx.beginPath();cx.moveTo(R(al.x-ox)+.5,R(al.y-oy-al.alt));cx.lineTo(R(al.x-ox)+.5,R(al.y-oy-h)-4);cx.stroke();
         cx.fillStyle='rgba(0,0,0,.3)';cx.fillRect(R(al.x-3-ox),R(al.y+4-oy),7,2);drawSprite(sp,0,al.face,al.x-ox,al.y-oy-h,1,false);continue}
       cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(R(al.x-3-ox),R(al.y+4-oy),7,2);
