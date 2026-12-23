@@ -277,7 +277,7 @@ h3 .sub{font-size:.6em;color:var(--dim);font-weight:400}
         </nav>
         <p class="hint warn" id="saveWarn" hidden>This browser is not letting the game save. Progress will be lost when you close it.</p>
         <p class="hint" id="diffDesc"></p>
-        <div class="mfoot"><p class="copy">© 2026 Quillmoth Studios. All rights reserved.</p><p class="ver" aria-label="Game version">v1.59</p></div>
+        <div class="mfoot"><p class="copy">© 2026 Quillmoth Studios. All rights reserved.</p><p class="ver" aria-label="Game version">v1.60</p></div>
       </div>
       <div class="view" data-v="armory" hidden>
         <h3>Armory</h3>
@@ -484,8 +484,8 @@ const SPR={
   runner:sheet(walk(zRows,'.kk.....','.....kk.'),{g:'#c3cf8e',G:'#8d9a5c',e:'#ffdf3b',x:'#7a1010',c:'#b0392b',C:'#6e1d16',p:'#2b2b2b',k:'#111'}),
   brute:sheet(walk(bRows,'..kkk.......','.......kkk..'),{g:'#6f8f5e',G:'#4a633e',e:'#ff3b2f',x:'#7a1010',c:'#3f4f5c',C:'#28333d',p:'#4a3b2a',k:'#15120e'}),
   crawler:sheet(walk(crRows,'g.....gg','gg.....g'),{g:'#7f9a5a',G:'#5a7040',e:'#ff3b2f',x:'#7a1010',c:'#5a5048',C:'#3a332c'}),
-  spitter:sheet(walk(spRows,'.kk.....','.....kk.'),{g:'#a8b86a',G:'#75854a',e:'#d8ff4a',x:'#4a6a10',a:'#b6e35a',c:'#4a5a3a',C:'#2f3a24',p:'#3d3a2e',k:'#1b1a14'}),
-  bloater:sheet(walk(blRows,'..kkk.......','.......kkk..'),{g:'#9aaa5a',G:'#6a7a3a',e:'#ff3b2f',x:'#5a1a10',c:'#a8b04a',b:'#d8e070',p:'#4a3b2a',k:'#15120e'}),
+  retcher:sheet(walk(spRows,'.kk.....','.....kk.'),{g:'#a8b86a',G:'#75854a',e:'#d8ff4a',x:'#4a6a10',a:'#b6e35a',c:'#4a5a3a',C:'#2f3a24',p:'#3d3a2e',k:'#1b1a14'}),
+  gasbag:sheet(walk(blRows,'..kkk.......','.......kkk..'),{g:'#9aaa5a',G:'#6a7a3a',e:'#ff3b2f',x:'#5a1a10',c:'#a8b04a',b:'#d8e070',p:'#4a3b2a',k:'#15120e'}),
   riot:sheet(walk(rtRows,'.kk.....','.....kk.'),{h:'#1f2a3a',v:'#5a7a92',g:'#7f9f5a',e:'#ff3b2f',x:'#7a1010',V:'#2a2c32',c:'#2a3346',C:'#1a2030',p:'#1f2a3a',k:'#0e0e12'}),
   leaper:sheet(walk(lpRows,'.k....k.','k......k'),{g:'#8a9aa8',G:'#5a6a78',e:'#ffdf3b',x:'#6a1010',c:'#3a3a44',C:'#24242c',k:'#1a1a20'}),
   boss:sheet(walk(bRows,'..kkk.......','.......kkk..'),{g:'#9c6fb3',G:'#6a4580',e:'#ffef5a',x:'#5a0a0a',c:'#2a2030',C:'#120c16',p:'#3a1f1f',k:'#0c0808'}),
@@ -680,7 +680,7 @@ function zDirs(sp,noSide){
   f1[n-2]=at([q-1,q,w-q-1,w-q],l);f1[n-1]=at([q-2,q-1,w-q,w-q+1],k);
   f2[n-2]=at([h-1,h],l);f2[n-1]=at([h-2,h-1,h],k);
   return{b:back,s:sheet([S,f1,f2],pal)}}
-for(const k of ['walker','runner','brute','crawler','spitter','bloater','riot','leaper','boss','boss_butcher','boss_siege','boss_final','boss_warden'])SPR[k].dirs=zDirs(SPR[k],k==='crawler');
+for(const k of ['walker','runner','brute','crawler','retcher','gasbag','riot','leaper','boss','boss_butcher','boss_siege','boss_final','boss_warden'])SPR[k].dirs=zDirs(SPR[k],k==='crawler');
 for(const k in ALZSPR)ALZSPR[k].dirs=zDirs(ALZSPR[k]);
 const ALSPR={};for(const k in ALLYDEF)ALSPR[k]=sheet(walk(ALLYDEF[k].rows,'.kk.....','.....kk.'),ALLYDEF[k].pal,[]);
 let CM={};
@@ -2470,15 +2470,15 @@ const ZT={
   runner:{hp:2,spd:40,r:3.5,dmg:7,pts:15},
   brute:{hp:14,spd:13,r:6,dmg:22,pts:40},
   crawler:{hp:2,spd:13,r:3,dmg:8,pts:12},
-  spitter:{hp:4,spd:16,r:4,dmg:6,pts:25},
-  bloater:{hp:9,spd:10,r:6,dmg:14,pts:30},
+  retcher:{hp:4,spd:16,r:4,dmg:6,pts:25},
+  gasbag:{hp:9,spd:10,r:6,dmg:14,pts:30},
   riot:{hp:12,spd:16,r:4.5,dmg:12,pts:35},
   leaper:{hp:3,spd:27,r:3.5,dmg:10,pts:25},
   boss:{hp:110,spd:15,r:11,dmg:34,pts:300,sc:2},
 };
 
 /* ---------- cash & shop ---------- */
-const CASH={walker:5,runner:8,brute:20,crawler:6,spitter:12,bloater:14,riot:18,leaper:12,boss:150};
+const CASH={walker:5,runner:8,brute:20,crawler:6,retcher:12,gasbag:14,riot:18,leaper:12,boss:150};
 const UP_COST={plasma:[300,500,800],disint:[350,600,900],laser:[350,600,900],bat:[60,120,200],machete:[70,140,220],katana:[110,190,290],sledge:[100,180,280],axe:[100,180,280],knife:[50,100,170],crowbar:[70,140,220],shovel:[80,150,240],pickaxe:[110,190,290],revolver:[70,140,220],dbarrel:[90,170,260],ar:[110,190,290],combat:[120,200,300],lmg:[150,250,380],sniper:[140,240,360],minigun:[200,340,500],pistol:[50,110,190],smg:[80,150,240],shotgun:[90,170,260],rifle:[100,180,280],launcher:[120,200,300],flamer:[100,180,270],rpg:[300,500,800],blaster:[250,450,700],shock:[300,500,800],freeze:[250,450,700],incen:[300,500,800],cannon:[350,600,900]};
 const AMMO_BUY={rpg:[4,90,'rockets'],blaster:[80,60,'cells'],shock:[20,70,'charges'],freeze:[150,60,'coolant'],incen:[6,90,'fire shells'],cannon:[6,100,'shells'],plasma:[40,80,'plasma cells'],disint:[16,100,'charges'],laser:[200,90,'battery charge']};
 const UP_MAX=3;// weapon upgrades are gone; these prices only refund upgrades bought in an older saved shift
@@ -2732,7 +2732,7 @@ ACH.push(
  {id:'ft_guns',cat:'fun',fv:()=>SHOPGUNS().filter(i=>(REC.shopGuns||{})[i]).length,k:0,n:'Weapon Collector',d:'Own every gun sold in the shop at least once. Your gun cabinet needs a gun cabinet.'},
  {id:'ft_all',cat:'fun',fv:()=>STORE_ALL().filter(storeHas).length,k:0,n:'The Store Is Closed',d:'Buy every shop gun, every Armory special weapon, every vehicle and a sentry gun. The cashier has gone home to cry.'},
  {id:'ft_strike',cat:'fun',fv:()=>REC.feats&&REC.feats.strike?1:0,k:1,n:'Danger Close',d:'Call in an airstrike. Return to sender, express delivery.'},
- {id:'ft_bomber',cat:'fun',fv:()=>REC.feats&&REC.feats.bomber?1:0,k:1,n:'Carpet Cleaning',d:'Call in a bomber run. The rug really tied the street together.'},
+ {id:'ft_bomber',cat:'fun',fv:()=>REC.feats&&REC.feats.bomber?1:0,k:1,n:'Carpet Cleaning',d:'Call in a bomber run. The whole block got a deep clean, free of charge.'},
  {id:'ft_supply',cat:'fun',fv:()=>REC.feats&&REC.feats.supply?1:0,k:1,n:'Signature Not Required',d:'Open a supply drop. It even came with bubble wrap.'},
  {id:'ft_siren',cat:'fun',fv:()=>REC.feats&&REC.feats.siren?1:0,k:1,n:'Look Over There!',d:'Turn on the siren of a police cruiser or an ambulance. Weee-ooo, dinner is served.'});
 const ACHCAT={kills:{label:'Zombie kills',unit:'kills'},boss:{label:'Boss kills',unit:'bosses'},bmode:{label:'Bosses by difficulty',unit:'bosses'},special:{label:'Special',unit:'nukes'},final:{label:'Final boss',unit:'wins'},collect:{label:'Collection',unit:'characters'},map:{label:'Maps',unit:''},gun:{label:'Weapons',unit:''},fun:{label:'Feats',unit:''}};
@@ -2846,7 +2846,7 @@ function planWave(bonus){
   for(let i=0;i<n;i++){
     const r=Math.random();
     let ty=w>=3&&r<Math.min(.08+w*.015,.22)?'brute':w>=2&&r<Math.min(.3+w*.03,.55)?'runner':'walker';
-    const vs=[w>=2&&'crawler',w>=4&&'leaper',w>=5&&'spitter',w>=6&&'bloater',w>=8&&'riot'].filter(Boolean);
+    const vs=[w>=2&&'crawler',w>=4&&'leaper',w>=5&&'retcher',w>=6&&'gasbag',w>=8&&'riot'].filter(Boolean);
     if(vs.length&&Math.random()<Math.min(.06+w*.012,.35))ty=vs[Math.floor(Math.random()*vs.length)];
     q.push(ty);
   }
@@ -3125,7 +3125,7 @@ function blood(x,y,n,spd=50,col){
   for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),s=rnd(10,spd);S.FX.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.15,.45),col:col||(Math.random()<.5?'#a3171a':'#6e0d10'),decal:col?null:'#5a0c0e'})}
 }
 function killZ(z,i){
-  const d=ZT[z.type];if(z.type==='bloater'&&!S.demo)bloaterBurst(z);
+  const d=ZT[z.type];if(z.type==='gasbag'&&!S.demo)gasbagBurst(z);
   S.Z.splice(i,1);S.score+=d.pts*(z.fin?20:z.mid?8:1);S.kills++;if(z.mid&&!S.demo){banner('The Siegebreaker has fallen','+$500 bounty · halfway there',1);banT=2.6;earn(500,z.x,z.y-14);snd('roar');shake=10;S.L.push({x:z.x,y:z.y,r:160,t:.4})}if(z.fin&&!S.demo)finalDown(z);if(z.type==='boss')S.bosses=(S.bosses||0)+1;if(!S.demo)checkAch();earn(CASH[z.type],z.x,z.y-8);
   const sp=z.spr||SPR[z.type],sc=z.sc||d.sc||1;
   if(z.dk&&!z.big&&!S.demo)deathFX(z,sp,sc);
@@ -3491,9 +3491,9 @@ function abHud(){
   const n=act?Math.ceil(A.t):cd?Math.ceil(A.cd):'';if($('ablN').textContent!==String(n))$('ablN').textContent=n;
   el.setAttribute('aria-label',`${D.name}: ${act?'active':cd?'ready in '+Math.ceil(A.cd)+'s':'ready'}`);
 }
-/* ---------- acid spit, acid puddles and bloater bursts ---------- */
+/* ---------- acid spit, acid puddles and gasbag bursts ---------- */
 function acidPool(x,y,r,T){S.ACID.push({x,y,r,t:0,T,seed:Math.random()*99});if(S.ACID.length>24)S.ACID.shift()}
-function bloaterBurst(z){
+function gasbagBurst(z){
   const P=S.P;acidPool(z.x,z.y,22,4);snd('thud');snd('glass');shake=Math.max(shake,3);
   for(let k=0;k<34;k++){const a=rnd(0,6.283),sp=rnd(20,90);S.FX.push({x:z.x,y:z.y-2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:rnd(.4,.9),col:['#b6e35a','#d8e070','#6a7a3a'][k%3]})}
   if(!S.drive&&Math.hypot(P.x-z.x,P.y-z.y)<24)hurt(14,z.x,z.y,'blast');
@@ -3677,7 +3677,7 @@ function update(dt){
     if(z.bs){const r=bossAI(z,dt,pd);if(r){vx=r.vx;vy=r.vy;spm=r.m}}
     if(z.type==='leaper'){z.lc=(z.lc==null?rnd(1,2):z.lc)-dt;if(z.lpT>0){z.lpT-=dt;vx=z.ldx;vy=z.ldy;spm=5.2}
       else if(z.lc<=0&&!lu&&!(z.frz>1)&&!(z.stun>0)&&dist>16&&dist<60&&(tA||!ghost)){z.lc=rnd(2.6,3.6);z.lpT=.32;z.ldx=dx;z.ldy=dy;snd('groan')}}
-    if(z.type==='spitter'&&!lu&&(tA||!ghost)){z.spc=(z.spc==null?rnd(1,2):z.spc)-dt;
+    if(z.type==='retcher'&&!lu&&(tA||!ghost)){z.spc=(z.spc==null?rnd(1,2):z.spc)-dt;
       if(dist<88&&dist>24){if(dist<70){vx=0;vy=0}if(z.spc<=0&&!(z.frz>1)&&!(z.stun>0)){z.spc=rnd(2.4,3.2);S.SPIT.push({x:z.x,y:z.y-3,vx:dx*115,vy:dy*115,t:0});snd('drip')}}}
     if(z.stuck>0&&spm===1){vx+=-dy*z.side*1.4;vy+=dx*z.side*1.4;z.stuck-=dt}
     const vl=Math.hypot(vx,vy)||1;
@@ -4646,7 +4646,7 @@ function renderCheat(focus){
   $('chList').innerHTML=
     sec('Player',[b('god','God mode','No damage, full health and armor',{on:C.god}),b('ammo','Infinite ammo','Every weapon and throwable never runs dry',{on:C.ammo}),b('cash','Infinite cash','Shop and Armory are free',{on:C.cash}),b('allguns','All weapons','Every gun and throwable, fully loaded')])+
     sec('Zombies',[b('frz','Freeze zombies','They stop where they stand',{on:C.frz}),b('nospawn','Stop spawns','No new zombies or waves',{on:C.nospawn}),b('zs','Zombie speed','Tap to change',{tag:'x'+(C.zs||1)}),
-      b('z_walker','Spawn 10 walkers','Near you'),b('z_runner','Spawn 10 runners','Near you'),b('z_brute','Spawn 5 brutes','Near you'),...['crawler','leaper','spitter','bloater','riot'].map(ty=>b('z_'+ty,'Spawn 5 '+(ty==='riot'?'riot zombies':ty==='spitter'?'retchers':ty==='bloater'?'gasbags':ty+'s'),'Near you')),b('z_boss','Spawn a boss','Random kind, near you'),...Object.keys(BOSSV).map(v=>b('zb_'+v,'Spawn '+BOSSV[v].names[0],'Boss · near you')),b('kill','Kill all zombies','Clears the street'),b('wave','Next wave','Skip straight to it'),b('mid','Mid-game boss wave',S.wave>=MID_WAVE?'Already past it':'Jump to wave '+MID_WAVE+' and face The Siegebreaker',{dis:S.wave>=MID_WAVE,tag:MID_WAVE}),b('final','Final wave',S.mode==='endless'?'Usual mode only':S.wave>=WIN_WAVE?'You are on it':'Jump to wave '+WIN_WAVE+' and face The Hollow King',{dis:S.mode==='endless'||S.wave>=WIN_WAVE,tag:WIN_WAVE})])+
+      b('z_walker','Spawn 10 walkers','Near you'),b('z_runner','Spawn 10 runners','Near you'),b('z_brute','Spawn 5 brutes','Near you'),...['crawler','leaper','retcher','gasbag','riot'].map(ty=>b('z_'+ty,'Spawn 5 '+(ty==='riot'?'riot zombies':ty==='retcher'?'retchers':ty==='gasbag'?'gasbags':ty+'s'),'Near you')),b('z_boss','Spawn a boss','Random kind, near you'),...Object.keys(BOSSV).map(v=>b('zb_'+v,'Spawn '+BOSSV[v].names[0],'Boss · near you')),b('kill','Kill all zombies','Clears the street'),b('wave','Next wave','Skip straight to it'),b('mid','Mid-game boss wave',S.wave>=MID_WAVE?'Already past it':'Jump to wave '+MID_WAVE+' and face The Siegebreaker',{dis:S.wave>=MID_WAVE,tag:MID_WAVE}),b('final','Final wave',S.mode==='endless'?'Usual mode only':S.wave>=WIN_WAVE?'You are on it':'Jump to wave '+WIN_WAVE+' and face The Hollow King',{dis:S.mode==='endless'||S.wave>=WIN_WAVE,tag:WIN_WAVE})])+
     sec('Weather',[...CHWX.map(([id,n])=>b('wx_'+id,n,id==='def'?'Back to this map\'s own weather':'Changes the weather now',{on:wxNow===id})),b('storm','Storm','Heavier weather',{on:C.storm})])+
     sec('Weapons',[b('allguns','Add all weapons to inventory','Every gun and throwable at once, fully loaded',{tag:'ALL'}),...Object.keys(GUNS).filter(g=>g!=='pistol').map(g=>b('g_'+g,GUNS[g].name,S.P.own[g]?'Owned · tap to refill':'Spawn it in your hands',{icon:g}))])+
     sec(`Vehicles · cooldown after ${VLIMIT}`,CHVEH.map(([id,n])=>{const w=chWhyVeh();return b('v_'+id,n,w||'Spawns next to you',{dis:!!w,icon:VEH[id]?id:null})}))+
@@ -4856,8 +4856,8 @@ const HOW=[
   ['brute','Brute','Soaks bullets, hits hard. Often drops loot.'],
   ['crawler','Crawler','From wave 2. Lost its legs, not its appetite. Low, slow and easy to miss.'],
   ['leaper','Leaper','From wave 4. Lean and quick, it pounces from a few steps away.'],
-  ['spitter','Retcher','From wave 5. Keeps its distance and spits acid that leaves a burning puddle.'],
-  ['bloater','Gasbag','From wave 6. Bursts into a toxic cloud when it dies. Kill it from range.'],
+  ['retcher','Retcher','From wave 5. Keeps its distance and spits acid that leaves a burning puddle.'],
+  ['gasbag','Gasbag','From wave 6. Bursts into a toxic cloud when it dies. Kill it from range.'],
   ['riot','Riot zombie','From wave 8. Helmet and vest shrug off bullets; explosives, fire and energy hit it full.'],
   ['boss','Boss','Easy: every 15 waves. Normal: every 10. Hard: every 5. Roars, then charges. Make it hit a wall. Two kinds:'],
   ['boss_butcher','The Butcher','Charges more often and hits the hardest.'],
